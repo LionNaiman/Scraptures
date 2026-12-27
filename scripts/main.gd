@@ -14,6 +14,10 @@ var selected_scrapture: ScraptureRuntime #this is the scrapture that will be use
 var enemy_scrapture: ScraptureRuntime
 var _starting_battle: bool = false
 @onready var player: Player = $WorldSort/Player
+@onready var starting_position: Vector2 = player.global_position
+var retry_scene: PackedScene
+var retry_parent: Node
+var retry_position: Vector2
 @onready var battle: Battle = $Battle 
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
 
@@ -22,6 +26,7 @@ func _ready() -> void:
 	connect_module_pickup_signals() #connect the module pickup signals
 	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
+	battle.recovery_requested.connect(_on_recovery_requested)
 	battle.scrapture_captured.connect(_on_scrapture_captured) #scrapture captured signal connection
 	
 
@@ -51,8 +56,26 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 
 
 func _on_battle_ended() -> void:
+	retry_scene = null
+	retry_parent = null
 	player.set_movement_enabled(true)
 	print_party()
+
+
+func _on_recovery_requested() -> void:
+	player.return_to_start(starting_position)
+	for member in scrapture_party:
+		member.current_health = member.get_final_max_health()
+	inventory_screen.display_scrapture(selected_scrapture)
+	if retry_scene:
+		var encounter := retry_scene.instantiate() as EncounterTrigger
+		encounter.position = retry_position
+		encounter.monitoring = false
+		encounter.encounter_triggered.connect(_on_encounter_triggered)
+		retry_parent.add_child(encounter)
+		# Let physics apply the player's teleport before checking this area for contact.
+		await get_tree().physics_frame
+		encounter.set_deferred("monitoring", true)
 
 func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
 	if scrapture == null:
@@ -76,6 +99,12 @@ func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
 
 func _on_encounter_triggered(encounter: EncounterTrigger) -> void:
 	if start_battle(encounter.scrapture_definition):
+		retry_scene = PackedScene.new()
+		retry_scene.pack(encounter)
+		retry_parent = encounter.get_parent()
+		retry_position = encounter.spawn_position
+		# Release the original name even if recovery happens before frame cleanup.
+		encounter.name = "Consumed_" + str(encounter.get_instance_id())
 		encounter.queue_free()
 
 
@@ -143,6 +172,9 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		player.set_movement_enabled(
 			not inventory_screen.visible
 		)
+	if battle.current_state != Battle.BattleState.WAITING_FOR_PLAYER_ACTION:
+		return
+
 	if event.is_action_pressed("battle_basic_attack"):
 		battle.perform_basic_attack_round()
 	if event.is_action_pressed("battle_guard"):

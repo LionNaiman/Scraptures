@@ -1,13 +1,15 @@
 class_name Battle
 extends Node
 signal battle_ended
+signal recovery_requested
 signal scrapture_captured(scrapture: ScraptureRuntime)
 
 enum BattleState {
 	INACTIVE,
 	WAITING_FOR_PLAYER_ACTION,
 	RESOLVING,
-	ENDED
+	ENDED,
+	DEFEATED
 }
 
 enum BattleAction { 
@@ -39,6 +41,7 @@ var enemy_scrapture: ScraptureRuntime
 	$BattleUI/BattleScreen/ResultLabel
 )
 @onready var battle_ui: CanvasLayer = $BattleUI # UI layer for the battle UI 
+@onready var recover_button: Button = $BattleUI/BattleScreen/RecoverButton
 @onready var module_move_1_button: Button = ( 
 	$BattleUI/BattleScreen/ActionMenu/ModuleMove1Button
 )
@@ -135,7 +138,7 @@ func perform_basic_attack(
 	defender: ScraptureRuntime,
 	damage: int = BASIC_ATTACK_DAMAGE
 ) -> void:
-	if current_state == BattleState.ENDED:
+	if current_state == BattleState.ENDED or current_state == BattleState.DEFEATED:
 		return
 
 	defender.take_damage(damage)
@@ -181,14 +184,28 @@ func get_guarded_damage(damage: int) -> int:
 
 
 func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
-	current_state = BattleState.ENDED
+	var player_won := defeated_scrapture == enemy_scrapture
+	current_state = BattleState.ENDED if player_won else BattleState.DEFEATED
 	action_menu.visible = false
-	if defeated_scrapture == enemy_scrapture:
+	if player_won:
 		print("Player won the battle.")
 		result_label.text = "Victory!"
 	else:
 		print("Player lost the battle.")
-		result_label.text = "Defeat!"
+		result_label.text = "Defeat! Your party can recover at the starting point."
+		recover_button.show()
+		recover_button.grab_focus()
+		return
+	battle_ui.visible = false
+	battle_ended.emit()
+
+
+func _on_recover_button_pressed() -> void:
+	if current_state != BattleState.DEFEATED:
+		return
+	recover_button.hide()
+	recovery_requested.emit()
+	current_state = BattleState.ENDED
 	battle_ui.visible = false
 	battle_ended.emit()
 
@@ -277,7 +294,7 @@ func perform_round(
 				enemy_scrapture
 			)
 
-			if current_state != BattleState.ENDED:
+			if current_state == BattleState.RESOLVING:
 				perform_basic_attack(
 					enemy_scrapture,
 					player_scrapture
@@ -289,7 +306,7 @@ func perform_round(
 				player_scrapture
 			)
 
-			if current_state != BattleState.ENDED:
+			if current_state == BattleState.RESOLVING:
 				perform_basic_attack(
 					player_scrapture,
 					enemy_scrapture
@@ -380,7 +397,7 @@ func perform_round(
 				selected_move.damage
 			)
 
-			if current_state != BattleState.ENDED:
+			if current_state == BattleState.RESOLVING:
 				perform_basic_attack(
 					enemy_scrapture,
 					player_scrapture
@@ -392,7 +409,7 @@ func perform_round(
 				player_scrapture
 			)
 
-			if current_state != BattleState.ENDED:
+			if current_state == BattleState.RESOLVING:
 				print(
 					player_scrapture.definition.display_name,
 					" uses ",
@@ -419,7 +436,7 @@ func perform_round(
 
 	update_health_display()
 
-	if current_state != BattleState.ENDED:
+	if current_state == BattleState.RESOLVING:
 		current_state = BattleState.WAITING_FOR_PLAYER_ACTION
 
 func perform_granted_move_round(

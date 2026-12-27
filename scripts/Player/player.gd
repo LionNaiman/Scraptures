@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var is_moving: bool = false
+var movement_tween: Tween
 var movement_enabled: bool = true
 var facing_direction: Vector2 = Vector2.DOWN
 
@@ -58,6 +59,16 @@ func get_input_direction() -> Vector2:
 	return Vector2.ZERO
 
 
+func return_to_start(start_position: Vector2) -> void:
+	if movement_tween:
+		movement_tween.kill()
+	is_moving = false
+	global_position = start_position
+	force_update_transform()
+	reset_physics_interpolation()
+	play_idle_animation()
+
+
 func try_move_one_cell(direction: Vector2) -> void:
 	if is_moving:
 		return
@@ -68,16 +79,16 @@ func try_move_one_cell(direction: Vector2) -> void:
 		is_moving = true
 		play_walk_animation(direction)
 
-		var tween: Tween = create_tween()
+		movement_tween = create_tween()
 
-		tween.tween_property(
+		movement_tween.tween_property(
 			self,
 			"position",
 			next_position,
 			move_duration
 		)
 
-		tween.finished.connect(_on_move_finished)
+		movement_tween.finished.connect(_on_move_finished)
 	else:
 		play_idle_animation()
 

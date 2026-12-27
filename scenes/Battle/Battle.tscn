@@ -80,6 +80,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Module Move 2"
 
+[node name="RecoverButton" type="Button" parent="BattleUI/BattleScreen"]
+visible = false
+offset_left = 60.0
+offset_top = 62.0
+offset_right = 350.0
+offset_bottom = 106.0
+text = "Recover party and return to start"
+
 [node name="ResultLabel" type="Label" parent="BattleUI/BattleScreen" unique_id=1432090024]
 layout_mode = 0
 offset_left = 60.0
@@ -125,6 +133,7 @@ custom_minimum_size = Vector2(180, 18)
 layout_mode = 2
 show_percentage = false
 
+[connection signal="pressed" from="BattleUI/BattleScreen/RecoverButton" to="." method="_on_recover_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/BasicAttackButton" to="." method="_on_basic_attack_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/GuardButton" to="." method="_on_guard_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/CaptureButton" to="." method="_on_capture_button_pressed"]
