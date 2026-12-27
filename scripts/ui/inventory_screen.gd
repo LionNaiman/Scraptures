@@ -62,6 +62,7 @@ func display_inventory(inventory: ModuleInventory) -> void:
 	selected_module = inventory.get_modules()[0]
 
 func display_scrapture(scrapture: ScraptureRuntime) -> void: # Function to display the scrapture
+	party_option_button.select(displayed_scraptures.find(scrapture))
 	loadout_panel.display_scrapture(scrapture)
 
 	equipped_modules_option_button.clear()

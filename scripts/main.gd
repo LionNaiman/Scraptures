@@ -33,7 +33,9 @@ func _ready() -> void:
 	
 
 	# Display the scrapture and inventory 
-	inventory_screen.display_scrapture(selected_scrapture) # Display the scrapture in the inventory screen
+	inventory_screen.display_party(scrapture_party)
+	if selected_scrapture != null:
+		inventory_screen.display_scrapture(selected_scrapture)
 	inventory_screen.display_inventory(module_inventory)
 	inventory_screen.equip_requested.connect(_on_equip_requested) #connect the equip requested signal to the _on_equip_requested function
 	inventory_screen.unequip_requested.connect(_on_unequip_requested) #connect the unequip requested signal to the _on_unequip_requested function
@@ -58,6 +60,7 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 func _on_battle_ended() -> void:
 	retry_scene = null
 	retry_parent = null
+	inventory_screen.display_scrapture(selected_scrapture)
 	player.set_movement_enabled(true)
 	print_party()
 
@@ -66,7 +69,6 @@ func _on_recovery_requested() -> void:
 	player.return_to_start(starting_position)
 	for member in scrapture_party:
 		member.current_health = member.get_final_max_health()
-	inventory_screen.display_scrapture(selected_scrapture)
 	if retry_scene:
 		var encounter := retry_scene.instantiate() as EncounterTrigger
 		encounter.position = retry_position
@@ -86,6 +88,7 @@ func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
 
 	scrapture_party.append(scrapture)
 	inventory_screen.display_party(scrapture_party)
+	inventory_screen.display_scrapture(selected_scrapture)
 
 	print(
 		"Added to party: ",
