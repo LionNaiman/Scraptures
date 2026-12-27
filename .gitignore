@@ -11,3 +11,7 @@ exports/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Local Repowise runtime, index, and reports
+/.repowise/
+
+debug.log

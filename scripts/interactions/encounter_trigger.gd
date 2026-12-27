@@ -1,9 +1,7 @@
 class_name EncounterTrigger
 extends Area2D
 
-signal encounter_triggered(
-	scrapture_definition: ScraptureDefinition
-)
+signal encounter_triggered(encounter: EncounterTrigger)
 
 @export var scrapture_definition: ScraptureDefinition
 
@@ -53,7 +51,7 @@ func is_position_blocked_by_map(
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("player"):
+	if is_queued_for_deletion() or not body.is_in_group("player"):
 		return
 
 	if scrapture_definition == null:
@@ -62,8 +60,7 @@ func _on_body_entered(body: Node2D) -> void:
 		)
 		return
 
-	encounter_triggered.emit(scrapture_definition)
-	queue_free()
+	encounter_triggered.emit(self)
 
 
 func _on_wander_timer_timeout() -> void:

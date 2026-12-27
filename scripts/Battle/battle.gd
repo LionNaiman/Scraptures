@@ -73,34 +73,8 @@ func initialize(
 	action_menu.visible = true
 	player_scrapture = player
 	enemy_scrapture = enemy
-	player_battle_sprite.sprite_frames = (
-	player_scrapture.definition.battle_sprite_frames
-	)	
-	print(
-		"Definition frames: ",
-		player_scrapture.definition.battle_sprite_frames
-	)
-
-	print(
-		"Sprite frames after assignment: ",
-		player_battle_sprite.sprite_frames
-	)
-
-	print(
-		"Has battle_idle: ",
-		player_battle_sprite.sprite_frames.has_animation("battle_idle")
-	)
-	print(
-	"Animations in resource: ",
-	player_battle_sprite.sprite_frames.get_animation_names()
-	)
-	player_battle_sprite.play("battle_idle")
-
-	enemy_battle_sprite.sprite_frames = (
-		enemy_scrapture.definition.battle_sprite_frames
-	)
-
-	enemy_battle_sprite.play("battle_idle")
+	_set_battle_sprite(player_battle_sprite, player.definition.battle_sprite_frames)
+	_set_battle_sprite(enemy_battle_sprite, enemy.definition.battle_sprite_frames)
 	
 	update_module_move_buttons()
 	battle_ui.visible = true
@@ -122,6 +96,12 @@ func initialize(
 	update_health_display()
 	result_label.text = ""
 
+
+
+func _set_battle_sprite(sprite: AnimatedSprite2D, frames: SpriteFrames) -> void:
+	sprite.sprite_frames = frames
+	if frames != null and frames.has_animation("battle_idle"):
+		sprite.play("battle_idle")
 
 
 func is_active() -> bool:

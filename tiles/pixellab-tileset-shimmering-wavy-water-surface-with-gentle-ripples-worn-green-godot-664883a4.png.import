@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nwogrnx8gdb"
-path="res://.godot/imported/pixellab-tileset-compact-reclaimed-dirt-path-earthy-brown-soil-lush-reclaimed-godot-73ddb201.png-e05ac393a6a54f2afd6d9dece7544121.ctex"
+uid="uid://b5oyxhjndgoaf"
+path="res://.godot/imported/pixellab-tileset-shimmering-wavy-water-surface-with-gentle-ripples-worn-green-godot-664883a4.png-ee5958b07aa41d808b427686822879b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tiles/pixellab-tileset-compact-reclaimed-dirt-path-earthy-brown-soil-lush-reclaimed-godot-73ddb201.png"
-dest_files=["res://.godot/imported/pixellab-tileset-compact-reclaimed-dirt-path-earthy-brown-soil-lush-reclaimed-godot-73ddb201.png-e05ac393a6a54f2afd6d9dece7544121.ctex"]
+source_file="res://tiles/pixellab-tileset-shimmering-wavy-water-surface-with-gentle-ripples-worn-green-godot-664883a4.png"
+dest_files=["res://.godot/imported/pixellab-tileset-shimmering-wavy-water-surface-with-gentle-ripples-worn-green-godot-664883a4.png-ee5958b07aa41d808b427686822879b1.ctex"]
 
 [params]
 
