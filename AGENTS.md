@@ -38,7 +38,7 @@ Avoid open-world systems, multiplayer, breeding, procedural generation, large st
 
 ## Developer and collaboration
 
-The developer is a solo Computer Science student. Explain important gameplay, architectural and Godot decisions concisely in Hebrew; keep code, identifiers and documentation in English. Teach in depth when requested.
+The developer is a solo Computer Science student. Explain important gameplay, architectural and Godot decisions concisely in English; keep code, identifiers and documentation in English too. Teach in depth when requested.
 
 Codex may implement core rules and repetitive work: stats, module validation, Attachment Capacity, damage, turn order, battle states, capture, party/inventory ownership and UI. No manual coding or approval required for every step. The developer focuses on direction, important decisions and playtesting.
 

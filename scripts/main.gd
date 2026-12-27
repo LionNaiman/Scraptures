@@ -167,6 +167,10 @@ func create_enemy_scrapture(
 	)
 
 func _unhandled_input(event: InputEvent) -> void: #this is the function that will be called when the input is received
+	if battle.current_state == Battle.BattleState.AWAITING_CONTINUE and event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		battle.acknowledge_result()
+		return
 	if event.is_action_pressed("inventory"):
 		if battle.is_active():
 			return

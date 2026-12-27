@@ -40,6 +40,7 @@ func capture_wild(definition: ScraptureDefinition) -> ScraptureRuntime:
 	var enemy := main.battle.enemy_scrapture
 	enemy.current_health = 1
 	main.battle.perform_capture_attempt()
+	main.battle.acknowledge_result()
 	return enemy
 
 

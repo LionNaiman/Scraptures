@@ -74,6 +74,7 @@ func _run() -> void:
 	check(enemy.current_health < enemy.get_final_max_health(), "Attack did not damage the enemy")
 	enemy.take_damage(enemy.current_health - 1)
 	battle.perform_capture_attempt()
+	battle.acknowledge_result()
 	check(not battle.is_active() and player.movement_enabled, "Capture failed to restore exploration")
 	check(main.scrapture_party.size() == 2 and main.scrapture_party.has(enemy), "Capture did not add the enemy once")
 
@@ -97,6 +98,7 @@ func _run() -> void:
 		check(battle.player_scrapture == enemy, "Battle ignored the selected captured Scrapture")
 		battle.enemy_scrapture.take_damage(battle.enemy_scrapture.current_health - 1)
 		battle.perform_basic_attack_round()
+		battle.acknowledge_result()
 		check(not battle.is_active() and player.movement_enabled, "Victory failed to restore exploration")
 		check(main.scrapture_party.size() == 2, "Victory added an uncaptured enemy")
 

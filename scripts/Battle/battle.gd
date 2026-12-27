@@ -9,7 +9,8 @@ enum BattleState {
 	WAITING_FOR_PLAYER_ACTION,
 	RESOLVING,
 	ENDED,
-	DEFEATED
+	DEFEATED,
+	AWAITING_CONTINUE
 }
 
 enum BattleAction { 
@@ -42,6 +43,7 @@ var enemy_scrapture: ScraptureRuntime
 )
 @onready var battle_ui: CanvasLayer = $BattleUI # UI layer for the battle UI 
 @onready var recover_button: Button = $BattleUI/BattleScreen/RecoverButton
+@onready var continue_button: Button = $BattleUI/BattleScreen/ContinueButton
 var module_move_buttons: Array[Button] = []
 
 @onready var action_menu: VBoxContainer = (
@@ -145,18 +147,20 @@ func perform_basic_attack(
 	defender: ScraptureRuntime,
 	damage: int = BASIC_ATTACK_DAMAGE
 ) -> void:
-	if current_state == BattleState.ENDED or current_state == BattleState.DEFEATED:
+	if current_state != BattleState.RESOLVING:
 		return
 
+	var previous_health := defender.current_health
 	defender.take_damage(damage)
 
 	if not result_label.text.is_empty():
 		result_label.text += "\n"
 
 	result_label.text += (
-		attacker.definition.display_name
+		("Your " if attacker == player_scrapture else "Wild ")
+		+ attacker.definition.display_name
 		+ " dealt "
-		+ str(damage)
+		+ str(previous_health - defender.current_health)
 		+ " damage to "
 		+ defender.definition.display_name
 		+ "."
@@ -191,18 +195,32 @@ func get_guarded_damage(damage: int) -> int:
 
 
 func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
+	if current_state != BattleState.RESOLVING:
+		return
 	var player_won := defeated_scrapture == enemy_scrapture
-	current_state = BattleState.ENDED if player_won else BattleState.DEFEATED
-	action_menu.visible = false
 	if player_won:
-		print("Player won the battle.")
-		result_label.text = "Victory!"
+		_show_completed_result(result_label.text + "\nVictory! %s was defeated." % enemy_scrapture.definition.display_name)
 	else:
-		print("Player lost the battle.")
-		result_label.text = "Defeat! Your party can recover at the starting point."
+		current_state = BattleState.DEFEATED
+		action_menu.hide()
+		result_label.text += "\nDefeat! Your party can recover at the starting point."
 		recover_button.show()
 		recover_button.grab_focus()
+
+
+func _show_completed_result(message: String) -> void:
+	current_state = BattleState.AWAITING_CONTINUE
+	action_menu.hide()
+	result_label.text = message
+	continue_button.show()
+	continue_button.grab_focus()
+
+
+func acknowledge_result() -> void:
+	if current_state != BattleState.AWAITING_CONTINUE:
 		return
+	current_state = BattleState.ENDED
+	continue_button.hide()
 	battle_ui.visible = false
 	battle_ended.emit()
 
@@ -504,22 +522,11 @@ func perform_capture_attempt() -> void:
 		return
 
 	if not can_capture_enemy():
-		print("Capture failed. Weaken the enemy first.")
+		result_label.text = "Capture failed. Weaken %s first." % enemy_scrapture.definition.display_name
 		return
 
-	current_state = BattleState.ENDED
-	action_menu.visible = false
-	print(
-		"Captured ",
-		enemy_scrapture.definition.display_name,
-		"!"
-	)
-
-	result_label.text = "Captured!"
-
+	_show_completed_result("Captured %s! Added to your party." % enemy_scrapture.definition.display_name)
 	scrapture_captured.emit(enemy_scrapture)
-	battle_ui.visible = false
-	battle_ended.emit()
 
 func perform_granted_move_at_index(index: int) -> void:
 	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:

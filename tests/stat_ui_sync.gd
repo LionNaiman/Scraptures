@@ -54,6 +54,7 @@ func run() -> void:
 	enemy.take_damage(enemy.current_health - 1)
 	check(battle.enemy_health_bar.value == 1, "Battle enemy HP")
 	battle.perform_capture_attempt()
+	battle.acknowledge_result()
 	check_panel(starter)
 	for i in range(3):
 		screen.party_option_button.item_selected.emit(0)

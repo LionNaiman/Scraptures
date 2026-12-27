@@ -91,6 +91,7 @@ func run() -> void:
 	check(player.current_health == hp, "Removed slot still active")
 	enemy.current_health = 1
 	battle.perform_capture_attempt()
+	battle.acknowledge_result()
 	main.inventory_screen.scrapture_selected.emit(enemy)
 	check(main.start_battle(encounter.scrapture_definition), "Start battle with captured creature")
 	check_menu([])

@@ -63,19 +63,27 @@ text = "Basic Attack"
 [node name="GuardButton" type="Button" parent="BattleUI/BattleScreen/ActionMenu" unique_id=151897702]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
-text = "GuardButton"
+text = "Guard"
 
 [node name="CaptureButton" type="Button" parent="BattleUI/BattleScreen/ActionMenu" unique_id=264168664]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Capture"
 
+[node name="ContinueButton" type="Button" parent="BattleUI/BattleScreen"]
+visible = false
+offset_left = 60.0
+offset_top = 156.0
+offset_right = 260.0
+offset_bottom = 200.0
+text = "Continue (Enter)"
+
 [node name="RecoverButton" type="Button" parent="BattleUI/BattleScreen"]
 visible = false
 offset_left = 60.0
-offset_top = 62.0
+offset_top = 156.0
 offset_right = 350.0
-offset_bottom = 106.0
+offset_bottom = 200.0
 text = "Recover party and return to start"
 
 [node name="ResultLabel" type="Label" parent="BattleUI/BattleScreen" unique_id=1432090024]
@@ -123,6 +131,7 @@ custom_minimum_size = Vector2(180, 18)
 layout_mode = 2
 show_percentage = false
 
+[connection signal="pressed" from="BattleUI/BattleScreen/ContinueButton" to="." method="acknowledge_result"]
 [connection signal="pressed" from="BattleUI/BattleScreen/RecoverButton" to="." method="_on_recover_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/BasicAttackButton" to="." method="_on_basic_attack_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/GuardButton" to="." method="_on_guard_button_pressed"]

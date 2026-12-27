@@ -80,7 +80,9 @@ func run() -> void:
 					player.get_final_max_health() - battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE), label)
 				2: check(hp - enemy.current_health == ENGINE.granted_move.damage, label)
 				3: check(hp - enemy.current_health == BATTERY.granted_move.damage, label)
-				4: check(not battle.is_active() and main.scrapture_party.has(enemy), label)
+				4:
+					battle.acknowledge_result()
+					check(not battle.is_active() and main.scrapture_party.has(enemy), label)
 	if not failed:
 		print("PASS: battle input mappings, keyboard actions, and mouse controls")
 	quit(1 if failed else 0)

@@ -36,6 +36,7 @@ func run() -> void:
 	var captured := battle.enemy_scrapture
 	captured.current_health = 1
 	battle.perform_capture_attempt()
+	battle.acknowledge_result()
 	await settle()
 
 	for attempt in range(2):
