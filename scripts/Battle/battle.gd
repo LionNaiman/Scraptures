@@ -20,11 +20,13 @@ enum BattleAction {
 }
 
 const BASIC_ATTACK_DAMAGE: int = 4
+const HEAVY_ATTACK_DAMAGE: int = 6
 const GUARDED_DAMAGE: int = 2
 
 var current_state: BattleState = BattleState.INACTIVE
 var player_scrapture: ScraptureRuntime
 var enemy_scrapture: ScraptureRuntime
+var enemy_turn: int = 0
 @onready var player_health_label: Label = (
 	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerHealthLabel
 )
@@ -82,6 +84,7 @@ func initialize(
 	player_scrapture = player
 	player_scrapture.changed.connect(update_module_move_buttons)
 	enemy_scrapture = enemy
+	enemy_turn = 0
 	for member: ScraptureRuntime in [player, enemy]:
 		member.changed.connect(update_health_display)
 		member.health_changed.connect(update_health_display)
@@ -107,6 +110,7 @@ func initialize(
 		print("Granted move: ", move.display_name)
 	update_health_display()
 	result_label.text = ""
+	_show_enemy_intent()
 
 
 
@@ -124,14 +128,26 @@ func is_active() -> bool:
 
 
 
-func choose_enemy_action() -> BattleAction:
-	var half_health: float = enemy_scrapture.get_final_max_health() / 2.0
+func choose_enemy_action() -> ScraptureDefinition.EnemyAction:
+	var pattern := enemy_scrapture.definition.enemy_pattern
+	if pattern.is_empty():
+		return ScraptureDefinition.EnemyAction.ATTACK
+	return pattern[enemy_turn % pattern.size()]
 
-	if enemy_scrapture.current_health <= half_health:
-		return BattleAction.GUARD
 
-	return BattleAction.BASIC_ATTACK
-	
+func get_enemy_damage(action: ScraptureDefinition.EnemyAction) -> int:
+	if action == ScraptureDefinition.EnemyAction.HEAVY_ATTACK:
+		return HEAVY_ATTACK_DAMAGE
+	return BASIC_ATTACK_DAMAGE
+
+
+# Heavy hits are announced one turn ahead so the player can respond.
+func _show_enemy_intent() -> void:
+	if choose_enemy_action() != ScraptureDefinition.EnemyAction.HEAVY_ATTACK:
+		return
+	if not result_label.text.is_empty():
+		result_label.text += "\n"
+	result_label.text += "%s is winding up a heavy hit!" % enemy_scrapture.definition.display_name
 
 
 func get_first_scrapture() -> ScraptureRuntime: # trun order function which decides who gets the first move
@@ -259,7 +275,9 @@ func perform_round(
 	result_label.text = ""
 	current_state = BattleState.RESOLVING
 
-	var enemy_action: BattleAction = choose_enemy_action()
+	var enemy_action := choose_enemy_action()
+	var enemy_damage := get_enemy_damage(enemy_action)
+	enemy_turn += 1
 
 
 	# Player Guard / Brace message
@@ -291,7 +309,7 @@ func perform_round(
 
 
 	# Enemy Guard message
-	if enemy_action == BattleAction.GUARD:
+	if enemy_action == ScraptureDefinition.EnemyAction.GUARD:
 		print(
 			enemy_scrapture.definition.display_name,
 			" guards."
@@ -309,7 +327,7 @@ func perform_round(
 	# Basic Attack vs Basic Attack
 	if (
 		player_action == BattleAction.BASIC_ATTACK
-		and enemy_action == BattleAction.BASIC_ATTACK
+		and enemy_action != ScraptureDefinition.EnemyAction.GUARD
 	):
 		var first_scrapture: ScraptureRuntime = get_first_scrapture()
 
@@ -322,13 +340,15 @@ func perform_round(
 			if current_state == BattleState.RESOLVING:
 				perform_basic_attack(
 					enemy_scrapture,
-					player_scrapture
+					player_scrapture,
+					enemy_damage
 				)
 
 		else:
 			perform_basic_attack(
 				enemy_scrapture,
-				player_scrapture
+				player_scrapture,
+				enemy_damage
 			)
 
 			if current_state == BattleState.RESOLVING:
@@ -341,7 +361,7 @@ func perform_round(
 	# Basic Attack vs Enemy Guard
 	elif (
 		player_action == BattleAction.BASIC_ATTACK
-		and enemy_action == BattleAction.GUARD
+		and enemy_action == ScraptureDefinition.EnemyAction.GUARD
 	):
 		perform_basic_attack(
 			player_scrapture,
@@ -353,19 +373,19 @@ func perform_round(
 	# Player Guard vs Enemy Basic Attack
 	elif (
 		player_action == BattleAction.GUARD
-		and enemy_action == BattleAction.BASIC_ATTACK
+		and enemy_action != ScraptureDefinition.EnemyAction.GUARD
 	):
 		perform_basic_attack(
 			enemy_scrapture,
 			player_scrapture,
-			get_guarded_damage(BASIC_ATTACK_DAMAGE)
+			get_guarded_damage(enemy_damage)
 		)
 
 
 	# Module Move vs Enemy Guard
 	elif (
 		player_action == BattleAction.GRANTED_MOVE
-		and enemy_action == BattleAction.GUARD
+		and enemy_action == ScraptureDefinition.EnemyAction.GUARD
 	):
 		print(
 			player_scrapture.definition.display_name,
@@ -394,7 +414,7 @@ func perform_round(
 	# Module Move vs Enemy Basic Attack
 	elif (
 		player_action == BattleAction.GRANTED_MOVE
-		and enemy_action == BattleAction.BASIC_ATTACK
+		and enemy_action != ScraptureDefinition.EnemyAction.GUARD
 	):
 		var first_scrapture: ScraptureRuntime = get_first_scrapture()
 
@@ -425,13 +445,15 @@ func perform_round(
 			if current_state == BattleState.RESOLVING:
 				perform_basic_attack(
 					enemy_scrapture,
-					player_scrapture
+					player_scrapture,
+					enemy_damage
 				)
 
 		else:
 			perform_basic_attack(
 				enemy_scrapture,
-				player_scrapture
+				player_scrapture,
+				enemy_damage
 			)
 
 			if current_state == BattleState.RESOLVING:
@@ -461,6 +483,7 @@ func perform_round(
 
 	if current_state == BattleState.RESOLVING:
 		current_state = BattleState.WAITING_FOR_PLAYER_ACTION
+		_show_enemy_intent()
 
 func perform_granted_move_round(
 	move: MoveDefinition = null
@@ -523,6 +546,7 @@ func perform_capture_attempt() -> void:
 
 	if not can_capture_enemy():
 		result_label.text = "Capture failed. Weaken %s first." % enemy_scrapture.definition.display_name
+		_show_enemy_intent()
 		return
 
 	_show_completed_result("Captured %s! Added to your party." % enemy_scrapture.definition.display_name)

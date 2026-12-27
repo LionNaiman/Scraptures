@@ -13,4 +13,5 @@ base_speed = 3
 overworld_texture = ExtResource("3_tp1ny")
 battle_texture = ExtResource("1_j6dv8")
 battle_sprite_frames = ExtResource("1_b21fb")
+enemy_pattern = Array[int]([2, 1])
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

@@ -31,8 +31,8 @@ No full manual playthrough has been done.
 | --- | --- | --- |
 | 1 | No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
 | 2 | Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
-| 3 | Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
-| 4 | Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
+| 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
+| 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
 | 5 | Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
 | 6 | The active map is flat grass with no paths, objects, collisions or boundaries; the player can walk off it | `WorldMap.tscn` |
 | 7 | The camera limits (768x512) are smaller than the view (960x540), so empty space shows | `player.tscn` |
@@ -48,9 +48,9 @@ Each step is one branch and one reviewable change. A milestone is done only when
 
 ### 2. Finish the core loop
 
-- [ ] 2.4 Battle feedback: commit the finished work (tests pass)
-- [ ] 2.5 Fix enemy behavior (problem 3) and add between-battle healing (problem 4)
-- [ ] 2.6 Make modules a real choice (problems 1 and 2): costs, stats, a distinct effect for Brace
+- [x] 2.4 Battle feedback
+- [x] 2.5 Enemy patterns with announced heavy hits, and a repair station (problems 3 and 4). Tests pass; needs a manual playtest
+- [ ] 2.6 Make modules a real choice (problems 1 and 2): costs, stats, a distinct effect for Brace. Also rebalance Guard: attacking through a heavy hit currently beats guarding it
 - [ ] 2.7 Make Fast Wild visible in battle (problem 5)
 - [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
 
@@ -122,8 +122,8 @@ Steam constraints (confirm in Steamworks before committing to dates):
 | --- | --- |
 | Module costs | **Decided 2026-12-27:** Engine 2, Battery 2, Armor Plate 1, starter capacity 3, so Engine and Battery cannot be combined |
 | Module identity | Engine: act first and hit hard. Battery: ignores guard. Armor Plate: Brace blocks more than Guard |
-| Enemy behavior | Each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
-| Healing | A repair station on the route, which also teaches loadout changes |
+| Enemy behavior | **Decided 2026-12-27:** each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
+| Healing | **Decided 2026-12-27:** a repair station on the route, which also teaches loadout changes |
 | Boss | A larger, modified Scrapture with its own equipped modules, showing the main idea of the game |
 | Save system | None for the friends build; reconsider for Steam |
 

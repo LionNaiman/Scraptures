@@ -2,6 +2,12 @@ class_name ScraptureDefinition # egisters a globally recognized Godot type. Othe
 extends Resource # A Resource is a data container that can be saved to a file and loaded from a file.
 
 
+enum EnemyAction {
+	ATTACK,
+	HEAVY_ATTACK,
+	GUARD
+}
+
 @export var display_name: String = ""
 @export var base_max_health: int = 10
 @export var base_speed: int = 5
@@ -9,3 +15,6 @@ extends Resource # A Resource is a data container that can be saved to a file an
 @export var overworld_texture: Texture2D 
 @export var battle_texture: Texture2D
 @export var battle_sprite_frames: SpriteFrames
+
+# Actions a wild Scrapture repeats in order. Empty means it always attacks.
+@export var enemy_pattern: Array[EnemyAction] = []

@@ -32,6 +32,7 @@ func check_panel(member: ScraptureRuntime) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
+	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
 	screen = main.inventory_screen
 	var starter: ScraptureRuntime = main.selected_scrapture
 	var battle: Battle = main.battle

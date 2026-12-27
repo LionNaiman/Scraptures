@@ -48,6 +48,7 @@ func click(button: Button) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
+	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
 	battle = main.battle
 	var player: ScraptureRuntime = main.selected_scrapture
 	var encounter: EncounterTrigger = main.get_node("FinalEncounter")

@@ -67,8 +67,7 @@ func _on_battle_ended() -> void:
 
 func _on_recovery_requested() -> void:
 	player.return_to_start(starting_position)
-	for member in scrapture_party:
-		member.current_health = member.get_final_max_health()
+	heal_party()
 	if retry_scene:
 		var encounter := retry_scene.instantiate() as EncounterTrigger
 		encounter.position = retry_position
@@ -78,6 +77,21 @@ func _on_recovery_requested() -> void:
 		# Let physics apply the player's teleport before checking this area for contact.
 		await get_tree().physics_frame
 		encounter.set_deferred("monitoring", true)
+
+func heal_party() -> bool:
+	var healed := false
+	for member in scrapture_party:
+		if member.current_health < member.get_final_max_health():
+			member.current_health = member.get_final_max_health()
+			healed = true
+	return healed
+
+
+func _on_repair_requested(station: RepairStation) -> void:
+	if battle.is_active():
+		return
+	station.show_message("Party repaired!" if heal_party() else "Party is at full health.")
+
 
 func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
 	if scrapture == null:

@@ -16,4 +16,5 @@ base_speed = 8
 attachment_capacity = 2
 overworld_texture = SubResource("AtlasTexture_d2lv3")
 battle_texture = ExtResource("1_lw7fb")
+enemy_pattern = Array[int]([0, 0, 2])
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

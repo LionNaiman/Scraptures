@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://s08wpii7loi5" path="res://scenes/interactions/EncounterTrigger.tscn" id="12_eb6dy"]
 [ext_resource type="Resource" uid="uid://bphuqqy7w2hbs" path="res://resources/scraptures/slow_wild_scrapture.tres" id="13_trceg"]
 [ext_resource type="PackedScene" uid="uid://b5qks4bceake0" path="res://scenes/WorldMap.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/RepairStation.tscn" id="15_repair"]
 
 [node name="Main" type="Node2D" unique_id=339090113]
 y_sort_enabled = true
@@ -56,6 +57,9 @@ scrapture_definition = ExtResource("13_trceg")
 [node name="Polygon2D" parent="FinalEncounter" index="2" unique_id=766951619]
 color = Color(0.78039217, 0, 0.08627451, 1)
 
+[node name="RepairStation" parent="." instance=ExtResource("15_repair")]
+position = Vector2(132, 171)
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=327907425]
 layer = 10
 
@@ -87,6 +91,7 @@ scrapture_definition = ExtResource("13_trceg")
 [connection signal="encounter_triggered" from="EncounterTrigger" to="." method="_on_encounter_triggered"]
 [connection signal="encounter_triggered" from="FinalEncounter" to="." method="_on_encounter_triggered"]
 [connection signal="encounter_triggered" from="WorldSort/SlowWildEncounter" to="." method="_on_encounter_triggered"]
+[connection signal="repair_requested" from="RepairStation" to="." method="_on_repair_requested"]
 
 [editable path="Battle"]
 [editable path="EncounterTrigger"]
