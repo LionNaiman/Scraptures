@@ -1,0 +1,32 @@
+# Scraptures Art
+
+All new visuals go here. The old art in `animations/`, `sprites/`, `tiles/` and `pixellab/` stays until nothing uses it.
+
+| Folder | Contents | Canvas size |
+| --- | --- | --- |
+| `style_test/` | The first three images, used to agree on the style | See below |
+| `player/` | Player `idle` and `walk`, one folder per direction | 32x32 |
+| `scraptures/<name>/battle/` | Battle sprite and its animations | 128x128 |
+| `scraptures/<name>/overworld/` | Map sprite and its animations | 32x32 |
+| `modules/` | Engine, Battery and Armor Plate; used as pickups and menu icons | 32x32 |
+| `world/tiles/` | Ground, paths, water, cliffs | 32x32 per tile |
+| `world/props/` | Trees, rocks, wrecks, fences | Multiples of 32 |
+| `world/interactables/` | Repair station, gate, signs | Multiples of 32 |
+| `battle/backgrounds/` | Battle backgrounds | 480x270 |
+| `battle/effects/` | Hit sparks, electric arc, guard shield | 32x32 or 64x64 |
+| `ui/` | Icons, panels, title screen art | Icons 32x32 |
+| `store/` | Steam capsules and screenshots; Godot ignores this folder | Set by Steam |
+
+The sizes are proposed until the style test is approved.
+
+## Animations
+
+- An animation is a folder of numbered frames: `battle/idle/frame_000.png`, `frame_001.png`, and so on.
+- Every frame of a character has the same canvas size, with the feet in the same place.
+- The Godot `SpriteFrames` file (`.tres`) that plays the frames sits next to them, for example `scraptures/starter/battle/starter_battle_frames.tres`.
+- `idle` comes first for every Scrapture. `attack` and `hit` are optional, because simple movement and flashes can be done in Godot.
+
+## Naming
+
+Lowercase English with underscores, no spaces: `battle_background.png`, not `Battle Background.png`.
+Do not resize images by hand. The game shows all art at exactly 2x.
