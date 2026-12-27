@@ -12,6 +12,7 @@ var starter_scrapture: ScraptureRuntime #this is the scrapture that will be used
 var scrapture_party: Array[ScraptureRuntime] = []
 var selected_scrapture: ScraptureRuntime #this is the scrapture that will be used to store the selected scrapture
 var enemy_scrapture: ScraptureRuntime
+var _starting_battle: bool = false
 @onready var player: Player = $WorldSort/Player
 @onready var battle: Battle = $Battle 
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
@@ -73,15 +74,9 @@ func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
 		scrapture_party.size()
 	)
 
-func _on_encounter_triggered(
-	scrapture_definition: ScraptureDefinition
-) -> void:
-	print(
-		"Main received encounter: ",
-		scrapture_definition.display_name
-	)
-
-	start_battle(scrapture_definition)
+func _on_encounter_triggered(encounter: EncounterTrigger) -> void:
+	if start_battle(encounter.scrapture_definition):
+		encounter.queue_free()
 
 
 
@@ -242,20 +237,20 @@ func print_party() -> void:
 
 func start_battle(
 	enemy_definition: ScraptureDefinition
-) -> void:
-	if battle.is_active():
-		return
+) -> bool:
+	if _starting_battle or battle.is_active() or enemy_definition == null:
+		return false
 
 	if selected_scrapture == null:
 		push_warning("No Scrapture selected for battle.")
-		return
+		return false
 
 	if selected_scrapture.is_defeated():
 		print("Selected Scrapture is defeated and cannot battle.")
-		return
+		return false
 
-	inventory_screen.visible = false
-
+	# Initializing the battle UI can emit signals before Battle becomes active.
+	_starting_battle = true
 	create_enemy_scrapture(enemy_definition)
 
 	battle.initialize(
@@ -263,4 +258,9 @@ func start_battle(
 		enemy_scrapture
 	)
 
-	player.set_movement_enabled(false)
+	var accepted := battle.is_active()
+	if accepted:
+		inventory_screen.visible = false
+		player.set_movement_enabled(false)
+	_starting_battle = false
+	return accepted

@@ -1,0 +1,5 @@
+[mcp_servers.repowise]
+command = 'C:\Users\lion1\anaconda3\python.exe'
+args = ['-S', 'C:\Users\lion1\Documents\Wiremane\Scraptures\scraptures\.repowise\launch.py', 'mcp']
+startup_timeout_sec = 60
+tool_timeout_sec = 120
