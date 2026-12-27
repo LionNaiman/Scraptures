@@ -1,9 +1,15 @@
 class_name ScraptureRuntime
 extends Resource
 
+signal health_changed
+
 
 var definition: ScraptureDefinition
-var current_health: int = 0 
+var current_health: int = 0:
+	set(value):
+		if current_health != value:
+			current_health = value
+			health_changed.emit()
 var equipped_modules: Array[ModuleDefinition] = [] #this is the array that will be used to store the equipped modules
 
 func initialize(scrapture_definition: ScraptureDefinition) -> void:

@@ -60,6 +60,14 @@ var module_move_buttons: Array[Button] = []
 
 func _ready() -> void:  #godot calls this func auto once battle.tcn enters the scene tree
 	battle_ui.visible = false
+	battle_ended.connect(_disconnect_combatants)
+
+
+func _disconnect_combatants() -> void:
+	player_scrapture.changed.disconnect(update_module_move_buttons)
+	for member: ScraptureRuntime in [player_scrapture, enemy_scrapture]:
+		member.changed.disconnect(update_health_display)
+		member.health_changed.disconnect(update_health_display)
 
 
 
@@ -69,11 +77,12 @@ func initialize(
 	enemy: ScraptureRuntime
 ) -> void:
 	action_menu.visible = true
-	if player_scrapture != null:
-		player_scrapture.changed.disconnect(update_module_move_buttons)
 	player_scrapture = player
 	player_scrapture.changed.connect(update_module_move_buttons)
 	enemy_scrapture = enemy
+	for member: ScraptureRuntime in [player, enemy]:
+		member.changed.connect(update_health_display)
+		member.health_changed.connect(update_health_display)
 	_set_battle_sprite(player_battle_sprite, player.definition.battle_sprite_frames)
 	_set_battle_sprite(enemy_battle_sprite, enemy.definition.battle_sprite_frames)
 	
@@ -431,8 +440,6 @@ func perform_round(
 					selected_move.damage
 				)
 
-
-	update_health_display()
 
 	if current_state == BattleState.RESOLVING:
 		current_state = BattleState.WAITING_FOR_PLAYER_ACTION

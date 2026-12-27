@@ -39,6 +39,7 @@ var displayed_modules: Array[ModuleDefinition] = []
 var selected_equipped_module: ModuleDefinition
 var displayed_equipped_modules: Array[ModuleDefinition] = []
 var displayed_scraptures: Array[ScraptureRuntime] = []
+var displayed_scrapture: ScraptureRuntime
 
 func show_feedback(message: String) -> void:
 	feedback_label.text = message
@@ -62,11 +63,25 @@ func display_inventory(inventory: ModuleInventory) -> void:
 	selected_module = inventory.get_modules()[0]
 
 func display_scrapture(scrapture: ScraptureRuntime) -> void: # Function to display the scrapture
+	if displayed_scrapture != scrapture:
+		if displayed_scrapture != null:
+			displayed_scrapture.health_changed.disconnect(_refresh_stats)
+			displayed_scrapture.changed.disconnect(_refresh_equipment)
+		displayed_scrapture = scrapture
+		scrapture.health_changed.connect(_refresh_stats)
+		scrapture.changed.connect(_refresh_equipment)
 	party_option_button.select(displayed_scraptures.find(scrapture))
-	loadout_panel.display_scrapture(scrapture)
+	_refresh_equipment()
 
+
+func _refresh_stats() -> void:
+	loadout_panel.display_scrapture(displayed_scrapture)
+
+
+func _refresh_equipment() -> void:
+	_refresh_stats()
 	equipped_modules_option_button.clear()
-	displayed_equipped_modules = scrapture.equipped_modules
+	displayed_equipped_modules = displayed_scrapture.equipped_modules
 
 	if displayed_equipped_modules.is_empty():
 		selected_equipped_module = null
