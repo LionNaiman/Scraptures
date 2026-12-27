@@ -15,6 +15,7 @@ func equip_module(module: ModuleDefinition) -> bool:
 		return false
 
 	equipped_modules.append(module)
+	emit_changed()
 	return true
 
 
@@ -38,6 +39,7 @@ func unequip_module(module: ModuleDefinition) -> bool: #this is the function tha
 
 	equipped_modules.erase(module)
 	current_health = min(current_health, get_final_max_health()) #this is the command that will be sent to the current health variable
+	emit_changed()
 	return true 
 
 func get_final_speed() -> int: #this is the function that will be called to get the final speed

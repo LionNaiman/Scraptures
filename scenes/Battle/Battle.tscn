@@ -70,16 +70,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Capture"
 
-[node name="ModuleMove1Button" type="Button" parent="BattleUI/BattleScreen/ActionMenu" unique_id=1224242716]
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "Module Move"
-
-[node name="ModuleMove2Button" type="Button" parent="BattleUI/BattleScreen/ActionMenu" unique_id=986066031]
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "Module Move 2"
-
 [node name="RecoverButton" type="Button" parent="BattleUI/BattleScreen"]
 visible = false
 offset_left = 60.0
@@ -137,5 +127,3 @@ show_percentage = false
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/BasicAttackButton" to="." method="_on_basic_attack_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/GuardButton" to="." method="_on_guard_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/CaptureButton" to="." method="_on_capture_button_pressed"]
-[connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/ModuleMove1Button" to="." method="_on_module_move_1_button_pressed"]
-[connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/ModuleMove2Button" to="." method="_on_module_move_2_button_pressed"]

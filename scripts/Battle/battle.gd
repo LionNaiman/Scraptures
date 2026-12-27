@@ -42,12 +42,7 @@ var enemy_scrapture: ScraptureRuntime
 )
 @onready var battle_ui: CanvasLayer = $BattleUI # UI layer for the battle UI 
 @onready var recover_button: Button = $BattleUI/BattleScreen/RecoverButton
-@onready var module_move_1_button: Button = ( 
-	$BattleUI/BattleScreen/ActionMenu/ModuleMove1Button
-)
-@onready var module_move_2_button: Button = (
-	$BattleUI/BattleScreen/ActionMenu/ModuleMove2Button
-)
+var module_move_buttons: Array[Button] = []
 
 @onready var action_menu: VBoxContainer = (
 	$BattleUI/BattleScreen/ActionMenu
@@ -74,7 +69,10 @@ func initialize(
 	enemy: ScraptureRuntime
 ) -> void:
 	action_menu.visible = true
+	if player_scrapture != null:
+		player_scrapture.changed.disconnect(update_module_move_buttons)
 	player_scrapture = player
+	player_scrapture.changed.connect(update_module_move_buttons)
 	enemy_scrapture = enemy
 	_set_battle_sprite(player_battle_sprite, player.definition.battle_sprite_frames)
 	_set_battle_sprite(enemy_battle_sprite, enemy.definition.battle_sprite_frames)
@@ -567,24 +565,19 @@ func update_health_display() -> void:
 	)
 
 func update_module_move_buttons() -> void:
-	var granted_moves: Array[MoveDefinition] = (
-		player_scrapture.get_granted_moves()
-	)
+	for button in module_move_buttons:
+		action_menu.remove_child(button)
+		button.queue_free()
+	module_move_buttons.clear()
 
-	module_move_1_button.visible = false
-	module_move_2_button.visible = false
-
-	if granted_moves.size() >= 1:
-		module_move_1_button.visible = true
-		module_move_1_button.text = (
-			granted_moves[0].display_name
-		)
-
-	if granted_moves.size() >= 2:
-		module_move_2_button.visible = true
-		module_move_2_button.text = (
-			granted_moves[1].display_name
-		)
+	for move in player_scrapture.get_granted_moves():
+		var button := Button.new()
+		button.name = "ModuleMove%dButton" % (module_move_buttons.size() + 1)
+		button.text = move.display_name
+		button.add_theme_font_size_override("font_size", 8)
+		button.pressed.connect(perform_granted_move_round.bind(move))
+		action_menu.add_child(button)
+		module_move_buttons.append(button)
 
 func _on_basic_attack_button_pressed() -> void:
 	perform_basic_attack_round()
@@ -595,11 +588,3 @@ func _on_guard_button_pressed() -> void:
 
 func _on_capture_button_pressed() -> void:
 	perform_capture_attempt()
-
-
-func _on_module_move_1_button_pressed() -> void:
-	perform_granted_move_at_index(0)
-
-
-func _on_module_move_2_button_pressed() -> void:
-	perform_granted_move_at_index(1)

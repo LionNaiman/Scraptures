@@ -186,6 +186,8 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		battle.perform_granted_move_at_index(0)
 	if event.is_action_pressed("battle_module_move_2"):
 		battle.perform_granted_move_at_index(1)	
+	if event.is_action_pressed("battle_module_move_3"):
+		battle.perform_granted_move_at_index(2)
 	if event.is_action_pressed("battle_capture"):
 		battle.perform_capture_attempt()
 
