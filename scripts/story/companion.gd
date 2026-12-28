@@ -4,10 +4,10 @@ extends Node2D
 
 signal arrived
 
-const FOLLOW_DISTANCE: float = 32.0
+const FOLLOW_DISTANCE: float = 26.0
 const TELEPORT_DISTANCE: float = 48.0 # No walking player moves this far in one frame.
-const WALK_CYCLE_DISTANCE: float = 52.0 # One walk animation covers this many pixels.
-const CARRY_GAP: float = 6.0
+const WALK_CYCLE_DISTANCE: float = 36.0 # One walk animation covers this many pixels.
+const CARRY_GAP: float = -2.0
 
 var player: Player # Set while following.
 var trail: Array[Vector2] = [] # Where the player walked, oldest first.
