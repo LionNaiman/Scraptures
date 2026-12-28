@@ -80,6 +80,18 @@ Proposed route:
 
 **Done when:** a new player finishes the route without help in roughly 15-20 minutes.
 
+### 3b. Game feel (decided 2026-12-28)
+
+Smooth, breathing pixel art with a warm golden hour mood. Movement stays on the grid. Rules do not change.
+
+- [x] 3b.1 Continuous walking with no stop between tiles, newest direction key wins, Shift to run, gliding camera, dust and shadow
+- [ ] 3b.2 Living world: wind, water, golden hour light, particles, breathing Scraptures, animated pickups, station and gate
+- [ ] Playtest and tune 3b.1 and 3b.2 with the developer before continuing
+- [ ] 3b.3 Transitions into and out of battles and menus
+- [ ] 3b.4 Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
+
+**Done when:** the developer has played it and likes how it moves.
+
 ### 4. Polish, then lock scope
 
 - [ ] 4.1 One UI theme: readable text, colored health bars, rebuilt battle and loadout layouts

@@ -19,8 +19,8 @@ func check(ok: bool, message: String) -> void:
 
 func walk(action: String, player: Player) -> void:
 	Input.action_press(action)
-	for tick in 3:
-		await physics_frame
+	while not player.is_moving:
+		await process_frame
 	Input.action_release(action)
 	while player.is_moving:
 		await physics_frame

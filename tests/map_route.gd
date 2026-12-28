@@ -79,11 +79,11 @@ func walk_to(area: Node2D) -> void:
 		cell -= DIRECTIONS[cells[cell]] * CELL
 	for action in steps:
 		Input.action_press(action)
-		await physics_frame
-		await physics_frame
+		while not player.is_moving:
+			await process_frame
 		Input.action_release(action)
 		while player.is_moving:
-			await physics_frame
+			await process_frame
 	for tick in 4:
 		await physics_frame
 
@@ -153,7 +153,7 @@ func run() -> void:
 	check(Rect2(camera.limit_left, camera.limit_top, camera.limit_right - camera.limit_left, camera.limit_bottom - camera.limit_top) == GROUND, "Camera limits do not match the ground")
 
 	# Play the whole route. Faster steps only keep the test short.
-	player.move_duration = 0.03
+	player.move_duration = 0.06
 	await walk_to(main.get_node("Scrap"))
 	check(main.module_inventory.get_count() == 1, "Engine not collected")
 	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])

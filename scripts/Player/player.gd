@@ -7,12 +7,28 @@ extends CharacterBody2D
 @export var grid_rows: int = 8
 @export var grid_origin: Vector2 = Vector2(160, 120)
 @export var blocked_cells: Array[Vector2i] = []
-@export var move_duration: float = 0.20
+## Seconds to walk one tile.
+@export var move_duration: float = 0.25
+@export var run_multiplier: float = 1.75
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera2D
+@onready var run_dust: CPUParticles2D = $RunDust
+
+const MOVE_ACTIONS: Dictionary[String, Vector2] = {
+	"move_up": Vector2.UP,
+	"move_down": Vector2.DOWN,
+	"move_left": Vector2.LEFT,
+	"move_right": Vector2.RIGHT,
+}
+# One walk cycle (two steps) covers this many tiles, so the feet do not slide.
+const TILES_PER_WALK_CYCLE: float = 2.0
+# After a hitch, continue from where the player was instead of leaping ahead.
+const MAX_FRAME_TIME: float = 0.05
 
 var is_moving: bool = false
-var movement_tween: Tween
+var step_target: Vector2
+var held_actions: Array[String] = [] # Newest last.
 var movement_enabled: bool = true
 var facing_direction: Vector2 = Vector2.DOWN
 
@@ -21,76 +37,88 @@ func _ready() -> void:
 	play_idle_animation()
 
 
-func _physics_process(_delta: float) -> void:
-	if not movement_enabled:
-		if not is_moving:
-			play_idle_animation()
-		return
-
+# Runs every drawn frame, so movement is as smooth as the display allows.
+func _process(delta: float) -> void:
+	update_held_actions()
+	var speed := cell_size / move_duration
+	var is_running := is_moving and Input.is_action_pressed("run")
+	if is_running:
+		speed *= run_multiplier
+	advance(speed * minf(delta, MAX_FRAME_TIME))
+	run_dust.emitting = is_running and is_moving
 	if is_moving:
-		return
+		update_walk_speed(speed)
 
-	var direction: Vector2 = get_input_direction()
 
-	if direction != Vector2.ZERO:
-		facing_direction = direction
-		try_move_one_cell(direction)
-	else:
+# Spends this frame's distance. What is left at the end of a tile goes into the next one,
+# so walking several tiles is one continuous movement.
+func advance(distance: float) -> void:
+	while distance > 0.0:
+		if not is_moving and not try_start_step():
+			play_idle_animation()
+			return
+		var remaining := position.distance_to(step_target)
+		if distance < remaining:
+			position = position.move_toward(step_target, distance)
+			return
+		position = step_target
+		is_moving = false
+		distance -= remaining
+	# Exactly on the tile: keep walking without an idle frame if a key is still held.
+	if not is_moving and not try_start_step():
 		play_idle_animation()
+
+
+func try_start_step() -> bool:
+	if not movement_enabled:
+		return false
+	var direction := get_input_direction()
+	if direction == Vector2.ZERO:
+		return false
+	facing_direction = direction
+	return try_move_one_cell(direction)
+
+
+func update_held_actions() -> void:
+	for action: String in MOVE_ACTIONS:
+		# "Just pressed" also catches a tap that was released again before this frame.
+		if not Input.is_action_pressed(action) and not Input.is_action_just_pressed(action):
+			held_actions.erase(action)
+		elif not held_actions.has(action):
+			held_actions.append(action)
 
 
 func set_movement_enabled(enabled: bool) -> void:
 	movement_enabled = enabled
 
 
+# The newest held key wins, so changing direction does not wait for the old key.
 func get_input_direction() -> Vector2:
-	if Input.is_action_pressed("move_up"):
-		return Vector2.UP
-
-	if Input.is_action_pressed("move_down"):
-		return Vector2.DOWN
-
-	if Input.is_action_pressed("move_left"):
-		return Vector2.LEFT
-
-	if Input.is_action_pressed("move_right"):
-		return Vector2.RIGHT
-
-	return Vector2.ZERO
+	return Vector2.ZERO if held_actions.is_empty() else MOVE_ACTIONS[held_actions.back()]
 
 
 func return_to_start(start_position: Vector2) -> void:
-	if movement_tween:
-		movement_tween.kill()
 	is_moving = false
 	global_position = start_position
 	force_update_transform()
 	reset_physics_interpolation()
+	camera.reset_smoothing()
 	play_idle_animation()
 
 
-func try_move_one_cell(direction: Vector2) -> void:
+func try_move_one_cell(direction: Vector2) -> bool:
 	if is_moving:
-		return
+		return false
 
 	var next_position: Vector2 = position + direction * cell_size
 
-	if not is_position_blocked_by_map(next_position):	
-		is_moving = true
-		play_walk_animation(direction)
+	if is_position_blocked_by_map(next_position):
+		return false
 
-		movement_tween = create_tween()
-
-		movement_tween.tween_property(
-			self,
-			"position",
-			next_position,
-			move_duration
-		)
-
-		movement_tween.finished.connect(_on_move_finished)
-	else:
-		play_idle_animation()
+	is_moving = true
+	step_target = next_position
+	play_walk_animation(direction)
+	return true
 
 
 func play_walk_animation(direction: Vector2) -> void:
@@ -101,20 +129,35 @@ func play_walk_animation(direction: Vector2) -> void:
 	play_animation_if_needed(animation_name)
 
 
+func update_walk_speed(speed: float) -> void:
+	var animation_name := animated_sprite.animation
+	var frames := animated_sprite.sprite_frames
+	var cycle_time := frames.get_frame_count(animation_name) / frames.get_animation_speed(animation_name)
+	animated_sprite.speed_scale = cycle_time * speed / (cell_size * TILES_PER_WALK_CYCLE)
+
+
 func play_idle_animation() -> void:
 	var animation_name: String = (
 		"idle_" + get_direction_name(facing_direction)
 	)
 
+	animated_sprite.speed_scale = 1.0
 	play_animation_if_needed(animation_name)
 
 
 func play_animation_if_needed(animation_name: String) -> void:
-	if (
-		animated_sprite.animation != animation_name
-		or not animated_sprite.is_playing()
-	):
-		animated_sprite.play(animation_name)
+	if animated_sprite.animation == animation_name and animated_sprite.is_playing():
+		return
+	# Turning while walking continues the stride instead of starting it again.
+	var keeps_stride := (
+		animation_name.begins_with("walk_")
+		and animated_sprite.animation.begins_with("walk_")
+	)
+	var frame := animated_sprite.frame
+	var progress := animated_sprite.frame_progress
+	animated_sprite.play(animation_name)
+	if keeps_stride:
+		animated_sprite.set_frame_and_progress(frame, progress)
 
 
 func get_direction_name(direction: Vector2) -> String:
@@ -183,9 +226,6 @@ func is_position_blocked(
 
 	return blocked_cells.has(target_cell)
 
-
-func _on_move_finished() -> void:
-	is_moving = false
 
 func is_position_blocked_by_map(
 	target_position: Vector2
