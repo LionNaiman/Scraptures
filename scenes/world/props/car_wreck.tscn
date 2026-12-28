@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_hvtch"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_wreck.png" id="2_qpub1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmo5c"]
+size = Vector2(92, 28)
+
+[node name="CarWreck" type="StaticBody2D"]
+script = ExtResource("1_hvtch")
+
+[node name="Visual" type="Sprite2D" parent="." groups=["casts_shadow"]]
+texture = ExtResource("2_qpub1")
+offset = Vector2(0, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_lmo5c")

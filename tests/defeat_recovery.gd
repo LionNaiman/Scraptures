@@ -30,12 +30,13 @@ func run() -> void:
 	var spawn := player.global_position
 	var battle: Battle = main.battle
 	var starter: ScraptureRuntime = main.selected_scrapture
-	var pickup: ModulePickup = main.get_node("Scrap3")
-	var armor := pickup.module_definition
-	pickup.body_entered.emit(player)
+	var bus: SalvageSpot = main.get_node("WorldSort/WorldMap/Salvage/Bus")
+	var trunk: SalvageSpot = main.get_node("WorldSort/WorldMap/Salvage/CarTrunk")
+	var armor := bus.module
+	bus.complete()
 	check(main.try_equip_module_from_inventory(armor), "Equip collected armor")
-	var spare: ModuleDefinition = main.get_node("Scrap").module_definition
-	main.get_node("Scrap").body_entered.emit(player)
+	var spare := trunk.module
+	trunk.complete()
 	main.get_node("EncounterTrigger").body_entered.emit(player)
 	var captured := battle.enemy_scrapture
 	BattleHelper.capture(battle)
@@ -69,7 +70,7 @@ func run() -> void:
 			check(member.current_health == member.get_final_max_health(), "Party healed to calculated HP")
 		check(starter.equipped_modules == [armor], "Armor preserved")
 		check(main.module_inventory.get_count() == 1 and main.module_inventory.has_module(spare), "Inventory preserved")
-		check(not main.has_node("Scrap3") and not main.has_node("Scrap") and main.scrap_count == 2, "Collected pickups stay collected")
+		check(bus.is_searched and trunk.is_searched and not trunk.is_available(), "Searched spots stay searched")
 		check(main.find_children("*", "EncounterTrigger", true, false).size() == 2, "Exactly two uncaptured encounters")
 		check(not main.has_node("EncounterTrigger"), "Previously captured encounter stays consumed")
 

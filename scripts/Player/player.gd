@@ -254,9 +254,16 @@ func is_position_blocked(
 	return blocked_cells.has(target_cell)
 
 
-func is_position_blocked_by_map(
-	target_position: Vector2
-) -> bool:
+func is_position_blocked_by_map(target_position: Vector2) -> bool:
+	return get_solid_at(target_position) != null
+
+
+# The solid object on the tile in front of the player, if there is one.
+func get_faced_body() -> CollisionObject2D:
+	return get_solid_at(position + facing_direction * cell_size)
+
+
+func get_solid_at(target_position: Vector2) -> CollisionObject2D:
 	var query := PhysicsPointQueryParameters2D.new()
 
 	query.position = (
@@ -271,4 +278,4 @@ func is_position_blocked_by_map(
 	var space_state := get_world_2d().direct_space_state
 	var results := space_state.intersect_point(query, 1)
 
-	return not results.is_empty()
+	return null if results.is_empty() else results[0].collider as CollisionObject2D

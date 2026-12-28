@@ -68,6 +68,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Unequip Selected Module"
 
+[node name="RepairButton" type="Button" parent="Panel/Content/RightColumn"]
+layout_mode = 2
+disabled = true
+text = "Use Repair Part (0)"
+
 [node name="FeedbackLabel" type="Label" parent="Panel/Content/RightColumn" unique_id=2007483401]
 layout_mode = 2
 
@@ -76,3 +81,4 @@ layout_mode = 2
 [connection signal="pressed" from="Panel/Content/RightColumn/EquipButton" to="." method="_on_equip_button_pressed"]
 [connection signal="item_selected" from="Panel/Content/RightColumn/EquippedModulesOptionButton" to="." method="_on_equipped_modules_option_button_item_selected"]
 [connection signal="pressed" from="Panel/Content/RightColumn/UnequipButton" to="." method="_on_unequip_button_pressed"]
+[connection signal="pressed" from="Panel/Content/RightColumn/RepairButton" to="." method="emit_signal" binds= ["repair_requested"]]

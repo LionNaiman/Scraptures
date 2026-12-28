@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactions/salvage_spot.gd" id="1_spot"]
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 0, 1, 0.95, 0.7, 1, 1, 0.95, 0.7, 0)
+
+[node name="SalvageSpot" type="Node2D"]
+script = ExtResource("1_spot")
+action_text = "Search"
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+z_index = 1
+amount = 11
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(20, 14)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_spark")

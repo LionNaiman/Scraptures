@@ -2,6 +2,7 @@ class_name InventoryScreen
 extends Control
 signal equip_requested(module: ModuleDefinition)
 signal unequip_requested(module: ModuleDefinition)
+signal repair_requested
 signal scrapture_selected(scrapture: ScraptureRuntime)
 
 
@@ -26,6 +27,10 @@ signal scrapture_selected(scrapture: ScraptureRuntime)
 	$Panel/Content/RightColumn/EquippedModulesOptionButton
 )
 
+@onready var repair_button: Button = (
+	$Panel/Content/RightColumn/RepairButton
+)
+
 @onready var feedback_label: Label = (
 	$Panel/Content/RightColumn/FeedbackLabel
 )
@@ -40,6 +45,7 @@ var selected_equipped_module: ModuleDefinition
 var displayed_equipped_modules: Array[ModuleDefinition] = []
 var displayed_scraptures: Array[ScraptureRuntime] = []
 var displayed_scrapture: ScraptureRuntime
+var repair_parts: int = 0
 
 func show_feedback(message: String) -> void:
 	feedback_label.text = message
@@ -76,6 +82,22 @@ func display_scrapture(scrapture: ScraptureRuntime) -> void: # Function to displ
 
 func _refresh_stats() -> void:
 	loadout_panel.display_scrapture(displayed_scrapture)
+	_refresh_repair_button()
+
+
+func display_repair_parts(count: int) -> void:
+	repair_parts = count
+	_refresh_repair_button()
+
+
+# Off at full Health, so a part is never wasted.
+func _refresh_repair_button() -> void:
+	repair_button.text = "Use Repair Part (%d)" % repair_parts
+	repair_button.disabled = (
+		repair_parts <= 0
+		or displayed_scrapture == null
+		or displayed_scrapture.current_health >= displayed_scrapture.get_final_max_health()
+	)
 
 
 func _refresh_equipment() -> void:

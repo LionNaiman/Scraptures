@@ -5,10 +5,6 @@
 [ext_resource type="Script" uid="uid://b0pqiqogew2n1" path="res://scripts/grid/grid.gd" id="2_sugp2"]
 [ext_resource type="Resource" uid="uid://b7vk621n7wol8" path="res://resources/scraptures/starter_scrapture.tres" id="2_tipki"]
 [ext_resource type="Resource" uid="uid://be473nlrwwkk" path="res://resources/scraptures/fast_wild_scrapture.tres" id="3_ya4ey"]
-[ext_resource type="PackedScene" uid="uid://cr8ve0vqp5cj6" path="res://scenes/scrap/scrap.tscn" id="4_jyhfs"]
-[ext_resource type="Resource" uid="uid://cx1w0b7c0nuw" path="res://resources/modules/engine.tres" id="5_tbgi4"]
-[ext_resource type="Resource" uid="uid://b52gfnih0jcfd" path="res://resources/modules/battery.tres" id="6_o6xl0"]
-[ext_resource type="Resource" uid="uid://ceq3d6m8ybcja" path="res://resources/modules/armor_plate.tres" id="7_tipki"]
 [ext_resource type="PackedScene" uid="uid://uva8cjqht36g" path="res://scenes/ui/InventoryScreen.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://vhnwojw7hj31" path="res://scenes/Battle/Battle.tscn" id="10_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://s08wpii7loi5" path="res://scenes/interactions/EncounterTrigger.tscn" id="12_eb6dy"]
@@ -31,18 +27,6 @@ starter_definition = ExtResource("2_tipki")
 visible = false
 position = Vector2(160, 120)
 script = ExtResource("2_sugp2")
-
-[node name="Scrap" parent="." unique_id=1831857909 instance=ExtResource("4_jyhfs")]
-position = Vector2(400, 720)
-module_definition = ExtResource("5_tbgi4")
-
-[node name="Scrap2" parent="." unique_id=1596094789 instance=ExtResource("4_jyhfs")]
-position = Vector2(1232, 880)
-module_definition = ExtResource("6_o6xl0")
-
-[node name="Scrap3" parent="." unique_id=298502410 instance=ExtResource("4_jyhfs")]
-position = Vector2(880, 816)
-module_definition = ExtResource("7_tipki")
 
 [node name="Battle" parent="." unique_id=327489164 instance=ExtResource("10_ya4ey")]
 

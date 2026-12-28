@@ -73,14 +73,16 @@ func run() -> void:
 	check(copy.shadow.scale.is_equal_approx(fox.shadow.scale) and copy.shadow.position == fox.shadow.position, "Retry changed the shadow")
 	check(copy.notice_label.position == fox.notice_label.position and not copy.notice_label.visible, "Retry changed the notice sign")
 
-	# A pickup is collected at once; only its sparkles stay, and they clean up after themselves.
-	main.get_node("Scrap").body_entered.emit(player)
+	# A find is owned at once; only its effects stay, and they clean up after themselves.
+	main.get_node("WorldSort/WorldMap/Salvage/CarTrunk").complete()
 	await process_frame
 	await process_frame
-	check(not main.has_node("Scrap") and main.module_inventory.get_count() == 1, "Pickup not collected at once")
+	check(main.module_inventory.get_count() == 1, "Find not collected at once")
+	check(main.find_children("*", "FoundItem", true, false).size() == 1, "The found item is not shown")
 	check(main.find_children("*", "Burst", true, false).size() == 1, "No burst")
-	await create_timer(1.2).timeout
+	await create_timer(2.0).timeout
+	check(main.find_children("*", "FoundItem", true, false).is_empty(), "The found item was not removed")
 	check(main.find_children("*", "Burst", true, false).is_empty(), "Burst was not removed")
 	if not failed:
-		print("PASS: wind, light, creature motion and pickups")
+		print("PASS: wind, light, creature motion and finds")
 	quit(1 if failed else 0)

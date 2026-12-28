@@ -61,6 +61,38 @@ func reaches(cells: Dictionary, area: Node2D) -> bool:
 
 func walk_to(area: Node2D) -> void:
 	var goal := area.global_position
+	await walk_where(func(cell: Vector2) -> bool: return cell.distance_to(goal) <= CELL / 2, area)
+
+
+# The direction from which a cell faces the spot, or zero.
+func get_facing(cell: Vector2, spot: SalvageSpot) -> Vector2:
+	for direction: Vector2 in DIRECTIONS.values():
+		if player.get_solid_at(cell + direction * CELL) == spot.body:
+			return direction
+	return Vector2.ZERO
+
+
+# Walks up to the spot, turns to it and holds the key, like a player.
+func search(spot: SalvageSpot) -> void:
+	await walk_where(func(cell: Vector2) -> bool: return get_facing(cell, spot) != Vector2.ZERO, spot)
+	var action: String = DIRECTIONS.find_key(get_facing(player.global_position, spot))
+	Input.action_press(action)
+	await process_frame
+	await process_frame
+	Input.action_release(action)
+	Input.action_press("interact")
+	Engine.time_scale = 4.0
+	for frame in 600:
+		if spot.is_searched:
+			break
+		await process_frame
+	Engine.time_scale = 1.0
+	Input.action_release("interact")
+	check(spot.is_searched, "%s was not searched" % spot.name)
+	await process_frame
+
+
+func walk_where(is_goal: Callable, area: Node2D) -> void:
 	var avoid: Array[Vector2] = []
 	for encounter: EncounterTrigger in main.find_children("*", "EncounterTrigger", true, false):
 		if encounter != area:
@@ -68,11 +100,11 @@ func walk_to(area: Node2D) -> void:
 	var cells := explore(avoid)
 	var cell := Vector2.INF
 	for candidate: Vector2 in cells:
-		if candidate.distance_to(goal) <= CELL / 2:
+		if is_goal.call(candidate):
 			cell = candidate
 			break
 	if cell == Vector2.INF:
-		check(false, "No way to %s" % goal)
+		check(false, "No way to %s" % area.name)
 		return
 	var steps: Array[String] = []
 	while cells[cell] != "":
@@ -147,8 +179,13 @@ func run() -> void:
 	var station: RepairStation = main.get_node("RepairStation")
 	var gate: Gate = main.get_node("Gate")
 	var closed := explore()
-	for area: Node2D in [main.get_node("Scrap"), main.get_node("Scrap2"), main.get_node("Scrap3"), fox, turtle, station]:
+	for area: Node2D in [fox, turtle, station]:
 		check(reaches(closed, area), "%s cannot be reached" % area.name)
+	var spots := {}
+	for spot: SalvageSpot in main.get_salvage_spots():
+		spots[spot.name] = spot
+		check(closed.keys().any(func(cell: Vector2) -> bool: return get_facing(cell, spot) != Vector2.ZERO), "%s cannot be searched" % spot.name)
+	check(spots.size() == 7, "Salvage spots: %d" % spots.size())
 	check(not reaches(closed, boss), "The boss can be reached while the gate is closed")
 	check(closed.keys().all(func(cell: Vector2) -> bool: return GROUND.has_point(cell)), "The player can leave the ground")
 	check(closed.keys().all(func(cell: Vector2) -> bool: return not EXIT_YARD.has_point(cell)), "There is a way around the gate")
@@ -179,7 +216,8 @@ func run() -> void:
 
 	# Play the whole route. Faster steps keep the test short, but one slow frame must never cover a whole tile.
 	player.move_duration = 0.06
-	await walk_to(main.get_node("Scrap"))
+	await search(spots.CarTrunk)
+	await search(spots.PartPile)
 	check(main.module_inventory.get_count() == 1, "Engine not collected")
 	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
 	await walk_to(fox)
@@ -188,7 +226,7 @@ func run() -> void:
 	await watch()
 	battle.continue_button.pressed.emit()
 	check(main.scrapture_party.size() == 2, "Fast Wild not captured")
-	await walk_to(main.get_node("Scrap3"))
+	await search(spots.Bus)
 	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
 	check(main.starter_scrapture.equipped_modules.size() == 2, "Engine and Armor Plate not equipped")
 	await walk_to(turtle)
@@ -197,8 +235,9 @@ func run() -> void:
 	await watch()
 	battle.continue_button.pressed.emit()
 	check(gate.is_open, "Two wins did not open the gate")
-	await walk_to(main.get_node("Scrap2"))
-	check(main.scrap_count == 3, "Pickups collected: %d" % main.scrap_count)
+	for spot_name: String in ["Fridge", "ScrapHeap", "TarpCrates", "WashingMachine"]:
+		await search(spots[spot_name])
+	check(main.repair_parts == 4, "Repair parts found: %d" % main.repair_parts)
 	await walk_to(station)
 	for member: ScraptureRuntime in main.scrapture_party:
 		check(member.current_health == member.get_final_max_health(), "Station did not heal the party")
@@ -209,7 +248,7 @@ func run() -> void:
 	main.end_screen.play_again_button.pressed.emit()
 	await process_frame
 	await process_frame
-	check(current_scene != main and current_scene.battles_won == 0 and current_scene.has_node("Scrap"), "Restart is not a fresh game")
+	check(current_scene != main and current_scene.battles_won == 0 and current_scene.repair_parts == 0 and current_scene.get_salvage_spots().all(func(spot: SalvageSpot) -> bool: return not spot.is_searched), "Restart is not a fresh game")
 	if not failed:
 		print("PASS: map reachability and the full route from start to restart")
 	quit(1 if failed else 0)

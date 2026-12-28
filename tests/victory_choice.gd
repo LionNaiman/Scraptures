@@ -64,7 +64,7 @@ func run() -> void:
 			check(not battle.reward_menu.visible and not main.player.movement_enabled, label + " needs Continue")
 			battle.acknowledge_result()
 			check(not battle.is_active() and main.player.movement_enabled, label + " exploration resumes")
-	check(main.scrap_count == 0, "Salvage counted as a map pickup")
+	check(main.get_salvage_spots().all(func(spot: SalvageSpot) -> bool: return not spot.is_searched), "Battle salvage used up a map spot")
 
 	# A freshly captured Scrapture can fight.
 	main._on_scrapture_selected(main.scrapture_party[1])

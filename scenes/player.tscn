@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://c0ipy04wayrtl" path="res://scripts/Player/player.gd" id="1_3vyb7"]
 
+[ext_resource type="Script" path="res://scripts/Player/interactor.gd" id="52_interactor"]
 [ext_resource type="Texture2D" path="res://resources/world/soft_shadow.tres" id="50_shadow"]
 [ext_resource type="SpriteFrames" path="res://art/player/junk_arm/junk_arm_frames.tres" id="51_zetz"]
 
 [sub_resource type="Gradient" id="Gradient_dust"]
 offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.86, 0.74, 0.56, 0.9, 0.86, 0.74, 0.56, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_back"]
+bg_color = Color(0.1, 0.08, 0.12, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_fill"]
+bg_color = Color(1, 0.78, 0.32, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0lt3y"]
 size = Vector2(16, 12)
@@ -57,3 +64,33 @@ color_ramp = SubResource("Gradient_dust")
 position = Vector2(0, -7)
 sprite_frames = ExtResource("51_zetz")
 animation = &"idle_down"
+
+[node name="Interactor" type="Node" parent="."]
+script = ExtResource("52_interactor")
+
+[node name="Prompt" type="Node2D" parent="Interactor"]
+visible = false
+z_index = 20
+
+[node name="Label" type="Label" parent="Interactor/Prompt"]
+offset_left = -90.0
+offset_top = -22.0
+offset_right = 90.0
+offset_bottom = -6.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Interactor/Prompt"]
+visible = false
+offset_left = -24.0
+offset_top = -5.0
+offset_right = 24.0
+offset_bottom = -1.0
+theme_override_font_sizes/font_size = 1
+theme_override_styles/background = SubResource("StyleBox_bar_back")
+theme_override_styles/fill = SubResource("StyleBox_bar_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

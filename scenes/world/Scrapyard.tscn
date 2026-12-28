@@ -59,6 +59,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/golden_tree.tscn" id="57_p0jay"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/monitors.tscn" id="58_bnr5k"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/fence.tscn" id="59_i4iwq"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/car_wreck.tscn" id="60_wreck"]
+[ext_resource type="PackedScene" path="res://scenes/interactions/SalvageSpot.tscn" id="61_spot"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_wreck_open.png" id="65_open"]
+[ext_resource type="Resource" path="res://resources/modules/engine.tres" id="62_engine"]
+[ext_resource type="Resource" path="res://resources/modules/battery.tres" id="63_battery"]
+[ext_resource type="Resource" path="res://resources/modules/armor_plate.tres" id="64_armor"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v117o"]
 shader = ExtResource("2_xfk8x")
@@ -1847,3 +1853,40 @@ position = Vector2(1392, 352)
 
 [node name="Fence180" parent="Objects" unique_id=445850837 instance=ExtResource("59_i4iwq")]
 position = Vector2(1424, 352)
+
+[node name="CarWreck181" parent="Objects" instance=ExtResource("60_wreck")]
+position = Vector2(400, 800)
+
+[node name="PartPile182" parent="Objects" instance=ExtResource("46_mxtqm")]
+position = Vector2(160, 704)
+
+[node name="Salvage" type="Node2D" parent="."]
+
+[node name="CarTrunk" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+module = ExtResource("62_engine")
+needs_arm = true
+opened_texture = ExtResource("65_open")
+body = NodePath("../../Objects/CarWreck181")
+
+[node name="Bus" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+module = ExtResource("64_armor")
+needs_arm = true
+body = NodePath("../../Objects/Bus4")
+
+[node name="Fridge" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+module = ExtResource("63_battery")
+needs_arm = true
+body = NodePath("../../Objects/Fridge69")
+
+[node name="PartPile" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+body = NodePath("../../Objects/PartPile182")
+
+[node name="WashingMachine" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+body = NodePath("../../Objects/WashingMachine130")
+
+[node name="TarpCrates" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+body = NodePath("../../Objects/TarpCrates111")
+
+[node name="ScrapHeap" parent="Salvage" node_paths=PackedStringArray("body") instance=ExtResource("61_spot")]
+needs_arm = true
+body = NodePath("../../Objects/ScrapHeap35")

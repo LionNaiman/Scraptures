@@ -4,8 +4,14 @@ extends Node2D
 
 
 @onready var goal_label: Label = $HUD/GoalLabel
-var scrap_count: int = 0
-@export var scrap_goal: int = 3
+const REPAIR_PART_HEALTH: int = 8
+var repair_parts: int = 0
+## Without the junk arm, Zetz cannot open heavy things. The story will switch this.
+@export var has_arm: bool = true:
+	set(value):
+		has_arm = value
+		if is_node_ready():
+			_update_salvage_spots()
 var module_inventory: ModuleInventory = ModuleInventory.new() #this is the array that will be used to store the collected modules
 @export var starter_definition: ScraptureDefinition #this is the definition that will be used to store the starter scrapture
 var starter_scrapture: ScraptureRuntime #this is the scrapture that will be used to store the starter scrapture
@@ -31,7 +37,9 @@ func _ready() -> void:
 	var world_map: WorldArea = $WorldSort/WorldMap
 	player.set_camera_limits(world_map.bounds)
 	$Atmosphere.cover(world_map.bounds)
-	connect_module_pickup_signals() #connect the module pickup signals
+	for spot: SalvageSpot in get_salvage_spots():
+		spot.completed.connect(_on_salvage_spot_searched)
+	_update_salvage_spots()
 	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
 	battle.recovery_requested.connect(_on_recovery_requested)
@@ -52,6 +60,8 @@ func _ready() -> void:
 		inventory_screen.display_scrapture(selected_scrapture)
 	inventory_screen.display_inventory(module_inventory)
 	inventory_screen.equip_requested.connect(_on_equip_requested) #connect the equip requested signal to the _on_equip_requested function
+	inventory_screen.repair_requested.connect(_on_repair_part_requested)
+	inventory_screen.display_repair_parts(repair_parts)
 	inventory_screen.unequip_requested.connect(_on_unequip_requested) #connect the unequip requested signal to the _on_unequip_requested function
 	inventory_screen.scrapture_selected.connect(
 	_on_scrapture_selected
@@ -130,7 +140,6 @@ func _on_repair_requested(station: RepairStation) -> void:
 	station.show_message("Party repaired!" if healed else "Party is at full health.")
 
 
-# Separate from map pickups, so salvage does not count toward the scrap goal.
 func _on_module_salvaged(module: ModuleDefinition) -> void:
 	module_inventory.add_module(module)
 	inventory_screen.display_inventory(module_inventory)
@@ -268,34 +277,46 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 
 
 
-func connect_module_pickup_signals() -> void:
-	var module_pickup_nodes: Array[Node] = (
-		get_tree().get_nodes_in_group("module_pickup")
-	)
-
-	for node: Node in module_pickup_nodes:
-		var module_pickup: ModulePickup = node as ModulePickup
-
-		if module_pickup != null:
-			module_pickup.collected.connect(_on_module_collected)
-
-#this is the function that will be called when the module is collected
-func _on_module_collected(module: ModuleDefinition) -> void:
-	module_inventory.add_module(module) #this is the command that will be sent to the collected modules array
-	inventory_screen.display_inventory(module_inventory) #this is the command that will be sent to the display inventory function
-	scrap_count += 1 #this is the command that will be sent to the scrap count variable
-	check_scrap_goal() #this is the command that will be sent to the check scrap goal function
-
-	print("Collected module: ", module.display_name) #this is the command that will be sent to the print function
-	print("Modules owned: ", module_inventory.get_count()) #this is the command that will be sent to the print function
+func get_salvage_spots() -> Array[SalvageSpot]:
+	var spots: Array[SalvageSpot] = []
+	for node: Node in get_tree().get_nodes_in_group("interactable"):
+		if node is SalvageSpot and is_ancestor_of(node):
+			spots.append(node)
+	return spots
 
 
+func _update_salvage_spots() -> void:
+	for spot: SalvageSpot in get_salvage_spots():
+		spot.arm_available = has_arm
 
-#a function to check if we have reached our goal
-func check_scrap_goal() -> void: #this is the function that will be called to check if we have reached our goal
-	if scrap_count >= scrap_goal:
-		goal_label.text = "All Scrap Collected!" #this is the text that will be displayed in the goal label
 
+# The item is owned at once; only its picture still has to fly to the player.
+func _on_salvage_spot_searched(spot: SalvageSpot) -> void:
+	if spot.module != null:
+		module_inventory.add_module(spot.module)
+		inventory_screen.display_inventory(module_inventory)
+	else:
+		repair_parts += 1
+		inventory_screen.display_repair_parts(repair_parts)
+	FoundItem.spawn(self, spot.global_position - Vector2(0, spot.prompt_height * 0.6), spot.get_item_name(), spot.get_item_icon(), player)
+
+
+func _on_repair_part_requested() -> void:
+	if not try_use_repair_part():
+		return
+	inventory_screen.show_feedback("%s repaired." % selected_scrapture.definition.display_name)
+	inventory_screen.display_repair_parts(repair_parts)
+
+
+func try_use_repair_part() -> bool:
+	if repair_parts <= 0 or selected_scrapture == null or battle.is_active():
+		return false
+	var max_health := selected_scrapture.get_final_max_health()
+	if selected_scrapture.current_health >= max_health:
+		return false
+	repair_parts -= 1
+	selected_scrapture.current_health = mini(selected_scrapture.current_health + REPAIR_PART_HEALTH, max_health)
+	return true
 
 
 func try_equip_module_from_inventory(
