@@ -54,8 +54,13 @@ func run() -> void:
 	BattleHelper.capture(battle)
 	await physics_frame
 	await physics_frame
-	check(gate.is_open and not gate.visible, "Gate did not open")
+	check(gate.is_open and not gate.label.visible, "Gate did not open")
 	check(not player.is_position_blocked_by_map(gate.global_position), "Open gate still blocks")
+	await create_timer(0.9).timeout
+	check(gate.visible, "Gate sank while the player was too far away to see it")
+	player.global_position = gate.global_position + Vector2(-96, 16)
+	await create_timer(1.0).timeout
+	check(not gate.visible, "Gate did not sink when the player came close")
 
 	# Esc pauses and resumes. An open loadout screen closes first.
 	press(KEY_I)

@@ -119,7 +119,10 @@ func heal_party() -> bool:
 func _on_repair_requested(station: RepairStation) -> void:
 	if battle.is_active():
 		return
-	station.show_message("Party repaired!" if heal_party() else "Party is at full health.")
+	var healed := heal_party()
+	if healed:
+		station.play_repair_effect()
+	station.show_message("Party repaired!" if healed else "Party is at full health.")
 
 
 # Separate from map pickups, so salvage does not count toward the scrap goal.

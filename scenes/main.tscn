@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://resources/scraptures/boss_scrapture.tres" id="17_boss"]
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="18_pause"]
 [ext_resource type="PackedScene" path="res://scenes/interactions/Gate.tscn" id="19_gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/Atmosphere.tscn" id="20_atmosphere"]
 
 [node name="Main" type="Node2D" unique_id=339090113]
 y_sort_enabled = true
@@ -99,6 +100,8 @@ scale = Vector2(0.7, 0.7)
 scrapture_definition = ExtResource("13_trceg")
 
 [node name="WorldMap" parent="WorldSort" unique_id=824041029 instance=ExtResource("14_a8y0u")]
+
+[node name="Atmosphere" parent="." instance=ExtResource("20_atmosphere")]
 
 [connection signal="encounter_triggered" from="EncounterTrigger" to="." method="_on_encounter_triggered"]
 [connection signal="encounter_triggered" from="FinalEncounter" to="." method="_on_encounter_triggered"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c02k5s5k0y8a7" path="res://scripts/interactions/encounter_trigger.gd" id="1_wh713"]
 [ext_resource type="Texture2D" uid="uid://bmlekw6l8huvd" path="res://icon.svg" id="2_d2lv3"]
+[ext_resource type="Texture2D" path="res://resources/world/soft_shadow.tres" id="3_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wh713"]
 size = Vector2(32, 32)
@@ -9,6 +10,10 @@ size = Vector2(32, 32)
 [node name="EncounterTrigger" type="Area2D" unique_id=400659884]
 collision_layer = 2
 script = ExtResource("1_wh713")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+scale = Vector2(0.9, 0.3)
+texture = ExtResource("3_shadow")
 
 [node name="ScraptureSprite" type="Sprite2D" parent="." unique_id=1056452530]
 texture = ExtResource("2_d2lv3")
@@ -20,6 +25,21 @@ shape = SubResource("RectangleShape2D_wh713")
 visible = false
 color = Color(0.7797995, 0.6143179, 0.08441768, 1)
 polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="NoticeLabel" type="Label" parent="."]
+visible = false
+z_index = 6
+offset_left = -10.0
+offset_top = -38.0
+offset_right = 10.0
+offset_bottom = -14.0
+pivot_offset = Vector2(10, 24)
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "!"
+horizontal_alignment = 1
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=46174091]
 wait_time = 1.5

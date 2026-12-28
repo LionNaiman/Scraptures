@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/atmosphere.gd" id="1_atmosphere"]
+[ext_resource type="Shader" path="res://shaders/sunlight.gdshader" id="2_sunlight"]
+
+[sub_resource type="ShaderMaterial" id="Material_sunlight"]
+shader = ExtResource("2_sunlight")
+
+[sub_resource type="Gradient" id="Gradient_pollen"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 0.93, 0.62, 0, 1, 0.93, 0.62, 0.85, 1, 0.93, 0.62, 0.85, 1, 0.93, 0.62, 0)
+
+[sub_resource type="Gradient" id="Gradient_leaf_life"]
+offsets = PackedFloat32Array(0, 0.1, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_leaf_color"]
+colors = PackedColorArray(0.95, 0.66, 0.22, 1, 0.68, 0.82, 0.25, 1)
+
+[node name="Atmosphere" type="Node2D"]
+script = ExtResource("1_atmosphere")
+
+[node name="LightTint" type="CanvasModulate" parent="."]
+color = Color(1, 0.87, 0.69, 1)
+
+[node name="TreeShadows" type="CanvasGroup" parent="."]
+z_index = -1
+
+[node name="Pollen" type="CPUParticles2D" parent="."]
+z_index = 40
+position = Vector2(672, 368)
+amount = 130
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 350)
+direction = Vector2(1, -0.3)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+scale_amount_min = 0.8
+scale_amount_max = 1.6
+color_ramp = SubResource("Gradient_pollen")
+
+[node name="Leaves" type="CPUParticles2D" parent="."]
+z_index = 40
+position = Vector2(640, 350)
+amount = 26
+lifetime = 7.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(680, 340)
+direction = Vector2(1, 0.4)
+spread = 20.0
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 14.0
+initial_velocity_max = 30.0
+angular_velocity_min = -140.0
+angular_velocity_max = 140.0
+angle_max = 360.0
+scale_amount_min = 1.6
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_leaf_life")
+color_initial_ramp = SubResource("Gradient_leaf_color")
+
+[node name="Sunlight" type="ColorRect" parent="."]
+z_index = 50
+material = SubResource("Material_sunlight")
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 1312.0
+offset_bottom = 704.0
+mouse_filter = 2

@@ -8,6 +8,21 @@ const MESSAGE_DURATION: float = 1.5
 
 @onready var label: Label = $Label
 @onready var message_timer: Timer = $MessageTimer
+@onready var visual: Node2D = $Visual
+@onready var glow: Sprite2D = $Glow
+
+var pulse_time: float = 0.0
+
+
+func _process(delta: float) -> void:
+	pulse_time += delta * 2.0
+	var pulse := sin(pulse_time)
+	visual.scale = Vector2.ONE * (1.0 + 0.05 * pulse)
+	glow.modulate.a = 0.5 + 0.2 * pulse
+
+
+func play_repair_effect() -> void:
+	Burst.spawn(get_parent(), position, Color(0.45, 0.95, 1.0))
 
 
 func _ready() -> void:

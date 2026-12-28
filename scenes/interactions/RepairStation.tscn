@@ -2,12 +2,29 @@
 
 [ext_resource type="Script" path="res://scripts/interactions/repair_station.gd" id="1_repair"]
 
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_glow"]
+gradient = SubResource("Gradient_glow")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Material_glow"]
+blend_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_repair"]
 size = Vector2(16, 16)
 
 [node name="RepairStation" type="Area2D"]
 collision_layer = 2
 script = ExtResource("1_repair")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.35, 0.9, 1, 0.5)
+material = SubResource("Material_glow")
+texture = SubResource("Texture_glow")
 
 [node name="Visual" type="Polygon2D" parent="."]
 color = Color(0.2, 0.75, 0.85, 1)

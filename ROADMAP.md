@@ -85,7 +85,7 @@ Proposed route:
 Smooth, breathing pixel art with a warm golden hour mood. Movement stays on the grid. Rules do not change.
 
 - [x] 3b.1 Continuous walking with no stop between tiles, newest direction key wins, Shift to run, gliding camera, dust and shadow
-- [ ] 3b.2 Living world: wind, water, golden hour light, particles, breathing Scraptures, animated pickups, station and gate
+- [x] 3b.2 Living world: wind, water, golden hour light, particles, breathing Scraptures, animated pickups, station and gate. Tests pass; needs a manual playtest
 - [ ] Playtest and tune 3b.1 and 3b.2 with the developer before continuing
 - [ ] 3b.3 Transitions into and out of battles and menus
 - [ ] 3b.4 Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
