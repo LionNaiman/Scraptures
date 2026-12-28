@@ -24,6 +24,7 @@ var boss_defeated: bool = false
 @onready var end_screen: EndScreen = $EndScreen
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
+@onready var transition: ScreenTransition = $ScreenTransition
 
 
 func _ready() -> void: 
@@ -83,6 +84,7 @@ func quit_game() -> void:
 
 
 func _on_battle_ended() -> void:
+	transition.play(0.35, false)
 	retry_scene = null
 	retry_parent = null
 	goal_label.show()
@@ -220,10 +222,6 @@ func create_enemy_scrapture(
 	)
 
 func _unhandled_input(event: InputEvent) -> void: #this is the function that will be called when the input is received
-	if battle.current_state == Battle.BattleState.AWAITING_CONTINUE and event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		battle.acknowledge_result()
-		return
 	if event.is_action_pressed("ui_cancel") and not end_screen.visible:
 		get_viewport().set_input_as_handled()
 		if inventory_screen.visible:
@@ -232,11 +230,22 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		else:
 			pause_menu.open()
 		return
+	if battle.is_presenting():
+		# Any key speeds up what is being shown.
+		if (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed() and not event.is_echo():
+			battle.presenter.hurry()
+		return
+	if battle.current_state == Battle.BattleState.AWAITING_CONTINUE and event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		battle.acknowledge_result()
+		return
 	if event.is_action_pressed("inventory"):
 		if battle.is_active() or end_screen.visible:
 			return
 
 		inventory_screen.visible = not inventory_screen.visible
+		if inventory_screen.visible:
+			UiMotion.appear(inventory_screen)
 		player.set_movement_enabled(
 			not inventory_screen.visible
 		)
@@ -360,6 +369,7 @@ func start_battle(
 
 	var accepted := battle.is_active()
 	if accepted:
+		transition.play(0.45, true)
 		inventory_screen.visible = false
 		goal_label.hide() # It would overlap the battle messages.
 		player.set_movement_enabled(false)

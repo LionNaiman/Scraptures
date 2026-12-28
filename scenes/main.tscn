@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="18_pause"]
 [ext_resource type="PackedScene" path="res://scenes/interactions/Gate.tscn" id="19_gate"]
 [ext_resource type="PackedScene" path="res://scenes/world/Atmosphere.tscn" id="20_atmosphere"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ScreenTransition.tscn" id="21_transition"]
 
 [node name="Main" type="Node2D" unique_id=339090113]
 y_sort_enabled = true
@@ -79,6 +80,8 @@ offset_bottom = 65.0
 visible = false
 
 [node name="EndScreen" parent="." instance=ExtResource("16_end")]
+
+[node name="ScreenTransition" parent="." instance=ExtResource("21_transition")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("18_pause")]
 

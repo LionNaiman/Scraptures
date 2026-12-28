@@ -33,6 +33,14 @@ var current_state: BattleState = BattleState.INACTIVE
 var player_scrapture: ScraptureRuntime
 var enemy_scrapture: ScraptureRuntime
 var enemy_turn: int = 0
+# What happened this round, in order. BattlePresenter plays it back.
+var round_events: Array[Dictionary] = []
+var round_move: MoveDefinition
+var round_enemy_action: ScraptureDefinition.EnemyAction
+var told_length: int = 0
+var _is_presenting: bool = false
+@onready var presenter: BattlePresenter = $BattleUI/BattleScreen/Presenter
+@onready var player_energy_bar: ProgressBar = $BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerEnergyBar
 @onready var player_health_label: Label = (
 	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerHealthLabel
 )
@@ -65,6 +73,7 @@ var module_move_buttons: Array[Button] = []
 	$BattleUI/BattleScreen/ActionMenu
 )
 @onready var basic_attack_button: Button = $BattleUI/BattleScreen/ActionMenu/BasicAttackButton
+@onready var guard_button: Button = $BattleUI/BattleScreen/ActionMenu/GuardButton
 @onready var player_health_bar: ProgressBar = (
 	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerHealthBar
 )
@@ -96,7 +105,6 @@ func initialize(
 	player: ScraptureRuntime,
 	enemy: ScraptureRuntime
 ) -> void:
-	action_menu.visible = true
 	player_scrapture = player
 	player_scrapture.changed.connect(update_module_move_buttons)
 	player_scrapture.current_energy = player_scrapture.get_max_energy()
@@ -106,6 +114,7 @@ func initialize(
 	for member: ScraptureRuntime in [player, enemy]:
 		member.changed.connect(update_health_display)
 		member.health_changed.connect(update_health_display)
+	presenter.reset()
 	_set_battle_sprite(player_battle_sprite, player.definition, "back", "front")
 	_set_battle_sprite(enemy_battle_sprite, enemy.definition, "front", "back")
 	
@@ -129,6 +138,11 @@ func initialize(
 	update_health_display()
 	result_label.text = ""
 	_show_enemy_intent()
+	_refresh_controls()
+	if BattlePresenter.animated:
+		_start_presenting()
+		await presenter.play_intro(enemy_scrapture.definition.display_name)
+		_stop_presenting()
 
 
 
@@ -144,6 +158,7 @@ func _set_battle_sprite(
 	sprite.sprite_frames = frames
 	sprite.scale = Vector2.ONE * definition.battle_sprite_scale
 	sprite.modulate = definition.sprite_tint
+	sprite.self_modulate = Color.WHITE
 	sprite.flip_h = false
 	if frames == null:
 		return
@@ -160,6 +175,53 @@ func is_active() -> bool:
 		and current_state != BattleState.ENDED
 	)
 
+
+
+# True while the last action is still being shown. The rules have already moved on.
+func is_presenting() -> bool:
+	return _is_presenting
+
+
+func _start_presenting() -> void:
+	_is_presenting = true
+	_refresh_controls()
+
+
+func _stop_presenting() -> void:
+	_is_presenting = false
+	update_health_display()
+	_refresh_controls()
+
+
+# Shows only what the player can do now.
+func _refresh_controls() -> void:
+	var can_choose := not _is_presenting
+	action_menu.visible = current_state in [BattleState.WAITING_FOR_PLAYER_ACTION, BattleState.RESOLVING] or _is_presenting
+	action_menu.modulate.a = 1.0 if can_choose else 0.45
+	reward_menu.visible = can_choose and current_state == BattleState.CHOOSING_REWARD
+	continue_button.visible = can_choose and current_state == BattleState.AWAITING_CONTINUE
+	recover_button.visible = can_choose and current_state == BattleState.DEFEATED
+	update_energy_display()
+	for button: Button in [capture_button, continue_button, recover_button]:
+		if button.is_visible_in_tree():
+			button.grab_focus()
+	presenter.set_threat(
+		can_choose
+		and current_state == BattleState.WAITING_FOR_PLAYER_ACTION
+		and choose_enemy_action() == ScraptureDefinition.EnemyAction.HEAVY_ATTACK
+	)
+
+
+func _record(kind: String, by_player: bool, details: Dictionary = {}) -> void:
+	var event := {
+		"kind": kind,
+		"by_player": by_player,
+		"move": round_move if by_player else null,
+		"text": result_label.text.substr(told_length).strip_edges(),
+	}
+	told_length = result_label.text.length()
+	event.merge(details)
+	round_events.append(event)
 
 
 func choose_enemy_action() -> ScraptureDefinition.EnemyAction:
@@ -231,6 +293,14 @@ func perform_basic_attack(
 		defender.current_health
 	)
 
+	_record("attack", attacker == player_scrapture, {
+		"damage": previous_health - defender.current_health,
+		"health_after": defender.current_health,
+		"health_text": _get_health_text(defender),
+		"is_heavy": attacker == enemy_scrapture and round_enemy_action == ScraptureDefinition.EnemyAction.HEAVY_ATTACK,
+		"is_defeated": defender.is_defeated(),
+	})
+
 	if defender.is_defeated():
 		print(
 			defender.definition.display_name,
@@ -263,24 +333,20 @@ func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
 			_show_completed_result(result_label.text)
 	else:
 		current_state = BattleState.DEFEATED
-		action_menu.hide()
 		result_label.text += "\nDefeat! Your party can recover at the starting point."
-		recover_button.show()
-		recover_button.grab_focus()
+		_refresh_controls()
 
 
 func _show_reward_choice() -> void:
 	current_state = BattleState.CHOOSING_REWARD
-	action_menu.hide()
 	capture_button.text = "Capture %s" % enemy_scrapture.definition.display_name
 	salvage_button.text = "Salvage: %s" % enemy_scrapture.definition.salvage_module.display_name
-	reward_menu.show()
-	capture_button.grab_focus()
+	_refresh_controls()
 
 
 # The state check lets only the first choice count.
 func choose_capture() -> void:
-	if current_state != BattleState.CHOOSING_REWARD:
+	if _is_presenting or current_state != BattleState.CHOOSING_REWARD:
 		return
 	enemy_scrapture.current_health = ceili(
 		enemy_scrapture.get_final_max_health() * CAPTURED_HEALTH_RATIO
@@ -288,39 +354,42 @@ func choose_capture() -> void:
 	_show_completed_result("Captured %s! It joined your party with %d Health." % [
 		enemy_scrapture.definition.display_name, enemy_scrapture.current_health])
 	scrapture_captured.emit(enemy_scrapture)
+	if BattlePresenter.animated:
+		_start_presenting()
+		await presenter.play_capture(result_label.text)
+		_stop_presenting()
 
 
 func choose_salvage() -> void:
-	if current_state != BattleState.CHOOSING_REWARD:
+	if _is_presenting or current_state != BattleState.CHOOSING_REWARD:
 		return
 	var module := enemy_scrapture.definition.salvage_module
 	_show_completed_result("Salvaged %s! %s added to your inventory." % [
 		enemy_scrapture.definition.display_name, module.display_name])
 	module_salvaged.emit(module)
+	if BattlePresenter.animated:
+		_start_presenting()
+		await presenter.play_salvage(result_label.text, module.display_name)
+		_stop_presenting()
 
 
 func _show_completed_result(message: String) -> void:
 	current_state = BattleState.AWAITING_CONTINUE
-	action_menu.hide()
-	reward_menu.hide()
 	result_label.text = message
-	continue_button.show()
-	continue_button.grab_focus()
+	_refresh_controls()
 
 
 func acknowledge_result() -> void:
-	if current_state != BattleState.AWAITING_CONTINUE:
+	if _is_presenting or current_state != BattleState.AWAITING_CONTINUE:
 		return
 	current_state = BattleState.ENDED
-	continue_button.hide()
 	battle_ui.visible = false
 	battle_ended.emit()
 
 
 func _on_recover_button_pressed() -> void:
-	if current_state != BattleState.DEFEATED:
+	if _is_presenting or current_state != BattleState.DEFEATED:
 		return
-	recover_button.hide()
 	recovery_requested.emit()
 	current_state = BattleState.ENDED
 	battle_ui.visible = false
@@ -339,7 +408,7 @@ func perform_round(
 	player_action: BattleAction,
 	selected_move: MoveDefinition = null
 ) -> void:
-	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
+	if _is_presenting or current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
 		return
 
 	if (
@@ -357,6 +426,11 @@ func perform_round(
 		return
 
 	result_label.text = ""
+	round_events.clear()
+	round_move = selected_move
+	told_length = 0
+	if BattlePresenter.animated:
+		_start_presenting()
 	current_state = BattleState.RESOLVING
 
 	var energy_before := player_scrapture.current_energy
@@ -366,6 +440,7 @@ func perform_round(
 	var energy_restored := player_scrapture.current_energy - energy_before
 
 	var enemy_action := choose_enemy_action()
+	round_enemy_action = enemy_action
 	var enemy_damage := get_enemy_damage(enemy_action)
 	enemy_turn += 1
 
@@ -399,6 +474,7 @@ func perform_round(
 
 		if energy_restored > 0:
 			result_label.text += " +%d Energy." % energy_restored
+		_record("guard", true)
 
 
 	# Enemy Guard message
@@ -415,6 +491,7 @@ func perform_round(
 			enemy_scrapture.definition.display_name
 			+ " guards."
 		)
+		_record("guard", false)
 
 
 	# Basic Attack vs Basic Attack
@@ -579,10 +656,17 @@ func perform_round(
 		current_state = BattleState.WAITING_FOR_PLAYER_ACTION
 		_show_enemy_intent()
 
+	if _is_presenting:
+		await presenter.play_round(round_events)
+		_stop_presenting()
+	else:
+		_refresh_controls()
+
+
 func perform_granted_move_round(
 	move: MoveDefinition = null
 ) -> void:
-	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
+	if _is_presenting or current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
 		return
 
 	var granted_moves: Array[MoveDefinition] = (
@@ -622,7 +706,7 @@ func perform_granted_move_round(
 	)
 
 func perform_granted_move_at_index(index: int) -> void:
-	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
+	if _is_presenting or current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
 		return
 
 	var granted_moves: Array[MoveDefinition] = (
@@ -641,35 +725,20 @@ func perform_granted_move_at_index(index: int) -> void:
 #----------------------------- UI ---------------------------
 
 func update_health_display() -> void:
-	player_health_label.text = (
-		player_scrapture.definition.display_name
-		+ " HP: "
-		+ str(player_scrapture.current_health)
-		+ " / "
-		+ str(player_scrapture.get_final_max_health())
-	)
+	if _is_presenting:
+		return # The presenter moves the bars when each hit lands.
+	player_health_label.text = _get_health_text(player_scrapture)
+	enemy_health_label.text = _get_health_text(enemy_scrapture)
+	player_health_bar.max_value = player_scrapture.get_final_max_health()
+	enemy_health_bar.max_value = enemy_scrapture.get_final_max_health()
+	BattlePresenter.set_bar(player_health_bar, player_scrapture.current_health)
+	BattlePresenter.set_bar(enemy_health_bar, enemy_scrapture.current_health)
 
-	enemy_health_label.text = (
-		enemy_scrapture.definition.display_name
-		+ " HP: "
-		+ str(enemy_scrapture.current_health)
-		+ " / "
-		+ str(enemy_scrapture.get_final_max_health())
-	)
 
-	player_health_bar.max_value = (
-		player_scrapture.get_final_max_health()
-	)
-	player_health_bar.value = (
-		player_scrapture.current_health
-	)
+func _get_health_text(member: ScraptureRuntime) -> String:
+	return "%s HP: %d / %d" % [
+		member.definition.display_name, member.current_health, member.get_final_max_health()]
 
-	enemy_health_bar.max_value = (
-		enemy_scrapture.get_final_max_health()
-	)
-	enemy_health_bar.value = (
-		enemy_scrapture.current_health
-	)
 
 func update_module_move_buttons() -> void:
 	for button in module_move_buttons:
@@ -681,7 +750,6 @@ func update_module_move_buttons() -> void:
 		var button := Button.new()
 		button.name = "ModuleMove%dButton" % (module_move_buttons.size() + 1)
 		button.text = _get_action_text(move.display_name, move.energy_cost)
-		button.add_theme_font_size_override("font_size", 8)
 		button.pressed.connect(perform_granted_move_round.bind(move))
 		action_menu.add_child(button)
 		module_move_buttons.append(button)
@@ -695,13 +763,16 @@ func _get_action_text(action_name: String, energy_cost: int) -> String:
 # Shows current Energy and disables the attacks it cannot pay for.
 func update_energy_display() -> void:
 	var energy := player_scrapture.current_energy
+	player_energy_bar.max_value = player_scrapture.get_max_energy()
+	player_energy_bar.value = energy
 	player_energy_label.text = "Energy: %d / %d" % [energy, player_scrapture.get_max_energy()]
-	basic_attack_button.disabled = energy < BASIC_ATTACK_ENERGY_COST
+	guard_button.disabled = _is_presenting
+	basic_attack_button.disabled = _is_presenting or energy < BASIC_ATTACK_ENERGY_COST
 	var moves := player_scrapture.get_granted_moves()
 	for i in module_move_buttons.size():
 		# Unequipping changes Energy just before the buttons are rebuilt.
 		if i < moves.size():
-			module_move_buttons[i].disabled = energy < moves[i].energy_cost
+			module_move_buttons[i].disabled = _is_presenting or energy < moves[i].energy_cost
 
 func _on_basic_attack_button_pressed() -> void:
 	perform_basic_attack_round()

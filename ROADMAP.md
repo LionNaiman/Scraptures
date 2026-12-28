@@ -13,7 +13,7 @@ The vision, scope limits and coding standards in `AGENTS.md` still apply.
 
 ## Where the game stands
 
-First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 19 scripts in `tests/` pass.
+First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 20 scripts in `tests/` pass.
 No full manual playthrough has been done.
 
 ### Working
@@ -75,8 +75,8 @@ Smooth, breathing pixel art with a warm golden hour mood. Movement stays on the 
 - [x] 3b.1 Continuous walking with no stop between tiles, newest direction key wins, Shift to run, gliding camera, dust and shadow
 - [x] 3b.2 Living world: wind, water, golden hour light, particles, breathing Scraptures, animated pickups, station and gate. Tests pass; needs a manual playtest
 - [ ] Playtest and tune 3b.1 and 3b.2 with the developer before continuing
-- [ ] 3b.3 Transitions into and out of battles and menus. Done as step 5 of 3c
-- [ ] 3b.4 Step 5 of 3c. Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
+- [x] 3b.3 Transitions into and out of battles and menus. Done as step 5 of 3c
+- [x] 3b.4 Step 5 of 3c. Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
 
 **Done when:** the developer has played it and likes how it moves.
 
@@ -100,7 +100,7 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
 - [ ] 2. Connect PixelLab and make samples of Zetz and the scrapyard. The developer chooses the look
 - [ ] 3. Zetz: with prosthesis, without a hand, with the junk arm. Idle and walk in 4 directions, left and right drawn separately
 - [ ] 4. Scrapyard map, about 48x32 tiles, with one gated exit. The developer walks through it before the story goes in
-- [ ] 5. Battles with weight and transitions (3b.3 and 3b.4)
+- [x] 5. Battles with weight and transitions (3b.3 and 3b.4). Tests pass; needs a manual playtest
 - [ ] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3)
 - [ ] 7. One arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
 - [ ] 8. Boss, peak and ending (beats 5 to 7), balanced again by simulation
@@ -124,7 +124,7 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
 ### 4. Polish, then lock scope
 
 - [ ] 4.1 One UI theme: readable text, colored health bars, rebuilt battle and loadout layouts
-- [ ] 4.2 Battle background, hit reactions, short turn pauses, battle transition
+- [x] 4.2 Battle background (a stand-in made in code), hit reactions, turn pauses, battle transition. Done in 3b
 - [ ] 4.3 Module icons and pickup art; final names for all Scraptures
 - [ ] 4.4 Music and sound effects, with sources and licenses recorded in `CREDITS.md`
 - [ ] 4.5 Title screen and volume (pause menu, fullscreen and quit are done in 2.9)

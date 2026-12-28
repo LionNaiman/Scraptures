@@ -21,4 +21,5 @@ func show_result(party: Array[ScraptureRuntime], battles_won: int) -> void:
 		names.append(member.definition.display_name)
 	summary_label.text = "Battles won: %d\nYour party: %s" % [battles_won, ", ".join(names)]
 	show()
+	UiMotion.appear($Center/Content, $Background)
 	play_again_button.grab_focus()

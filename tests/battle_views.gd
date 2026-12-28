@@ -9,6 +9,7 @@ var failed := false
 
 
 func _initialize() -> void:
+	BattlePresenter.animated = false
 	run.call_deferred()
 
 

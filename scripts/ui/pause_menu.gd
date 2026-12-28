@@ -30,6 +30,7 @@ func open() -> void:
 	previous_focus = get_viewport().gui_get_focus_owner()
 	get_tree().paused = true
 	show()
+	UiMotion.appear($Center/Content, $Background)
 	resume_button.grab_focus()
 
 

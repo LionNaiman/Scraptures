@@ -8,6 +8,7 @@ var failures: int = 0
 
 
 func _initialize() -> void:
+	BattlePresenter.animated = false
 	_run.call_deferred()
 
 

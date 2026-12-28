@@ -88,8 +88,16 @@ func walk_to(area: Node2D) -> void:
 		await physics_frame
 
 
+# Lets the battle animation finish, sped up the way a player would.
+func watch() -> void:
+	while battle.is_presenting():
+		battle.presenter.hurry()
+		await process_frame
+
+
 # Attacks with the strongest affordable move and blocks announced heavy hits, using the number keys.
 func fight() -> void:
+	await watch()
 	check(battle.is_active(), "Contact did not start a battle")
 	for turn in 40:
 		if battle.current_state != Battle.BattleState.WAITING_FOR_PLAYER_ACTION:
@@ -110,6 +118,7 @@ func fight() -> void:
 				key = KEY_3 + i
 				damage = moves[i].damage
 		press(key)
+		await watch()
 
 
 func run() -> void:
@@ -158,16 +167,18 @@ func run() -> void:
 	check(main.module_inventory.get_count() == 1, "Engine not collected")
 	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
 	await walk_to(fox)
-	fight()
+	await fight()
 	battle.capture_button.pressed.emit()
+	await watch()
 	battle.continue_button.pressed.emit()
 	check(main.scrapture_party.size() == 2, "Fast Wild not captured")
 	await walk_to(main.get_node("Scrap3"))
 	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
 	check(main.starter_scrapture.equipped_modules.size() == 2, "Engine and Armor Plate not equipped")
 	await walk_to(turtle)
-	fight()
+	await fight()
 	battle.salvage_button.pressed.emit()
+	await watch()
 	battle.continue_button.pressed.emit()
 	check(gate.is_open, "Two wins did not open the gate")
 	await walk_to(main.get_node("Scrap2"))
@@ -176,7 +187,7 @@ func run() -> void:
 	for member: ScraptureRuntime in main.scrapture_party:
 		check(member.current_health == member.get_final_max_health(), "Station did not heal the party")
 	await walk_to(boss)
-	fight()
+	await fight()
 	battle.continue_button.pressed.emit()
 	check(main.boss_defeated and main.end_screen.visible, "No ending after the boss")
 	main.end_screen.play_again_button.pressed.emit()
