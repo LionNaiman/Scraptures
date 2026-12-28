@@ -267,8 +267,7 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 	if event.is_action_pressed("ui_cancel") and not end_screen.visible:
 		get_viewport().set_input_as_handled()
 		if inventory_screen.visible:
-			inventory_screen.visible = false
-			player.set_movement_enabled(true)
+			close_inventory()
 		else:
 			pause_menu.open()
 		return
@@ -285,12 +284,10 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		if battle.is_active() or end_screen.visible or story.is_scene_playing or scrapture_party.is_empty():
 			return
 
-		inventory_screen.visible = not inventory_screen.visible
 		if inventory_screen.visible:
-			UiMotion.appear(inventory_screen)
-		player.set_movement_enabled(
-			not inventory_screen.visible
-		)
+			close_inventory()
+		else:
+			open_inventory()
 	if battle.current_state != Battle.BattleState.WAITING_FOR_PLAYER_ACTION:
 		return
 
@@ -305,6 +302,19 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 	if event.is_action_pressed("battle_module_move_3"):
 		battle.perform_granted_move_at_index(2)
 
+
+
+# Zetz kneels and lays everything out on his map.
+func open_inventory() -> void:
+	player.set_movement_enabled(false)
+	player.kneel()
+	inventory_screen.open(player.get_global_transform_with_canvas().origin)
+
+
+func close_inventory() -> void:
+	inventory_screen.close()
+	player.stand_up()
+	player.set_movement_enabled(true)
 
 
 func get_salvage_spots() -> Array[SalvageSpot]:
@@ -426,6 +436,7 @@ func start_battle(
 	if accepted:
 		transition.play(0.45, true)
 		inventory_screen.visible = false
+		player.stand_up()
 		goal_label.hide() # It would overlap the battle messages.
 		player.set_movement_enabled(false)
 	_starting_battle = false

@@ -4,11 +4,14 @@
 [ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="1_n2snp"]
 [ext_resource type="Texture2D" uid="uid://cn2xkl23by83c" path="res://art/modules/engine.png" id="icon"]
 
+[ext_resource type="Texture2D" path="res://art/modules/attached/engine.png" id="attached"]
+
 [resource]
 resource_name = "Engine"
 script = ExtResource("1_n2snp")
 display_name = "Engine"
 icon = ExtResource("icon")
+attached_texture = ExtResource("attached")
 speed_bonus = 2
 weight = 2
 power = -1

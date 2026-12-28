@@ -32,7 +32,7 @@ func check_panel(member: ScraptureRuntime) -> void:
 		member.get_used_capacity(), member.definition.attachment_capacity], "Selected capacity")
 	check(panel.weight_label.text.begins_with("Weight: %d / %d" % [
 		member.get_total_weight(), member.definition.carry_limit]), "Selected weight")
-	check(screen.equipped_modules_option_button.item_count == member.equipped_modules.size(), "Equipment count")
+	check(screen.portrait.attached.map(func(item): return item.module) == member.equipped_modules, "Equipment count")
 
 
 func run() -> void:
@@ -65,8 +65,8 @@ func run() -> void:
 	BattleHelper.capture(battle)
 	check_panel(starter)
 	for i in range(3):
-		screen.party_option_button.item_selected.emit(0)
-		screen.party_option_button.item_selected.emit(1)
+		screen.scrapture_selected.emit(main.scrapture_party[0])
+		screen.scrapture_selected.emit(main.scrapture_party[1])
 		for pressed in [true, false, true, false]:
 			var event := InputEventKey.new()
 			event.physical_keycode = KEY_I
@@ -88,7 +88,7 @@ func run() -> void:
 	battle.recover_button.pressed.emit()
 	check(enemy.current_health == enemy.get_final_max_health(), "Recovered selected member")
 	check_panel(enemy)
-	screen.party_option_button.item_selected.emit(0)
+	screen.scrapture_selected.emit(main.scrapture_party[0])
 	check(starter.current_health == starter.get_final_max_health(), "Recovered other member")
 	check_panel(starter)
 	if not failed:

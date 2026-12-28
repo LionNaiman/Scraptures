@@ -5,6 +5,10 @@
 [ext_resource type="SpriteFrames" path="res://art/scraptures/slow_wild/overworld/slow_wild_overworld_frames.tres" id="overworld_frames"]
 [ext_resource type="Resource" uid="uid://ceq3d6m8ybcja" path="res://resources/modules/armor_plate.tres" id="salvage"]
 
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_000.png" id="portrait"]
+[ext_resource type="Resource" path="res://resources/modules/engine.tres" id="engine"]
+[ext_resource type="Resource" path="res://resources/modules/battery.tres" id="battery"]
+
 [resource]
 script = ExtResource("1_tqukt")
 display_name = "Bulwark"
@@ -15,4 +19,10 @@ overworld_frames = ExtResource("overworld_frames")
 battle_sprite_frames = ExtResource("battle_frames")
 salvage_module = ExtResource("salvage")
 enemy_pattern = Array[int]([2, 1])
+portrait = ExtResource("portrait")
+module_places = {
+ExtResource("engine"): Vector2(8, -46),
+ExtResource("battery"): Vector2(32, -10),
+ExtResource("salvage"): Vector2(2, -14)
+}
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

@@ -18,6 +18,9 @@ enum EnemyAction {
 @export var overworld_frames: SpriteFrames # idle_down, idle_left, idle_right, idle_up, and the same four for walk_
 @export var battle_sprite_frames: SpriteFrames
 @export var battle_sprite_scale: float = 2.0
+@export var portrait: Texture2D # large front view for the inventory
+# Where each module sits on the body, in pixels from the middle of the portrait.
+@export var module_places: Dictionary[ModuleDefinition, Vector2] = {}
 
 # Module the player gets for salvaging this Scrapture. Empty means no reward choice after a win.
 @export var salvage_module: ModuleDefinition

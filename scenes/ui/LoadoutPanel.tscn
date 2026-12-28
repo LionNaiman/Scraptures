@@ -2,41 +2,63 @@
 
 [ext_resource type="Script" uid="uid://dsk4v1yfd2mje" path="res://scripts/ui/loadout_panel.gd" id="1_r7wnq"]
 
-[node name="LoadoutPanel" type="PanelContainer" unique_id=1996070717]
-visible = false
+[sub_resource type="StyleBoxFlat" id="paper_tag"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.965, 0.92, 0.79, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.44, 0.31, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_detail = 1
+shadow_color = Color(0.2, 0.12, 0.05, 0.3)
+shadow_size = 3
+shadow_offset = Vector2(3, 4)
+anti_aliasing = false
+
+[node name="LoadoutPanel" type="PanelContainer"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("paper_tag")
 script = ExtResource("1_r7wnq")
 
-[node name="Content" type="VBoxContainer" parent="." unique_id=661739420]
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
 
-[node name="NameLabel" type="Label" parent="Content" unique_id=320102663]
+[node name="NameLabel" type="Label" parent="Content"]
 layout_mode = 2
-text = "Starter"
+theme_override_colors/font_color = Color(0.27, 0.17, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bolter"
 
-[node name="HealthLabel" type="Label" parent="Content" unique_id=758174399]
+[node name="HealthLabel" type="Label" parent="Content"]
 layout_mode = 2
-text = "Health: 20 / 20
-"
+text = "Health: 20 / 20"
 
-[node name="SpeedLabel" type="Label" parent="Content" unique_id=1116712835]
+[node name="SpeedLabel" type="Label" parent="Content"]
 layout_mode = 2
-text = "Speed: 5
-"
+text = "Speed: 5"
 
 [node name="EnergyLabel" type="Label" parent="Content"]
 layout_mode = 2
 text = "Max Energy: 4"
 
-[node name="CapacityLabel" type="Label" parent="Content" unique_id=1559772477]
+[node name="CapacityLabel" type="Label" parent="Content"]
 layout_mode = 2
-text = "Capacity: 0 / 3
-"
+text = "Capacity: 0 / 2"
 
 [node name="WeightLabel" type="Label" parent="Content"]
 layout_mode = 2
 text = "Weight: 0 / 3"
 
-[node name="EquippedModulesLabel" type="Label" parent="Content" unique_id=38899585]
+[node name="MovesLabel" type="Label" parent="Content"]
+custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
-text = "Equipped Modules:
-None"
+text = "Moves: none added"
+autowrap_mode = 2

@@ -29,6 +29,7 @@ const MOVE_ACTIONS: Dictionary[String, Vector2] = {
 	"move_left": Vector2.LEFT,
 	"move_right": Vector2.RIGHT,
 }
+const KNEEL: StringName = &"kneel_down"
 # One walk cycle (two steps) covers this many tiles, so the feet do not slide.
 const TILES_PER_WALK_CYCLE: float = 2.0
 # After a hitch, continue from where the player was instead of leaping ahead.
@@ -38,6 +39,7 @@ var is_moving: bool = false
 var step_target: Vector2
 var held_actions: Array[String] = [] # Newest last.
 var movement_enabled: bool = true
+var is_kneeling: bool = false
 var facing_direction: Vector2 = Vector2.DOWN
 
 
@@ -163,7 +165,27 @@ func update_walk_speed(speed: float) -> void:
 	animated_sprite.speed_scale = cycle_time * speed / (cell_size * TILES_PER_WALK_CYCLE)
 
 
+# Zetz goes down on one knee and stays there until stand_up().
+func kneel() -> void:
+	is_kneeling = animated_sprite.sprite_frames.has_animation(KNEEL)
+
+
+func stand_up() -> void:
+	if not is_kneeling:
+		return
+	is_kneeling = false
+	if animated_sprite.animation == KNEEL:
+		animated_sprite.play(KNEEL, -1.5, true)
+
+
 func play_idle_animation() -> void:
+	if is_kneeling:
+		if animated_sprite.animation != KNEEL:
+			animated_sprite.speed_scale = 1.0
+			animated_sprite.play(KNEEL)
+		return
+	if animated_sprite.animation == KNEEL and animated_sprite.is_playing():
+		return # Still standing up.
 	var animation_name: String = (
 		"idle_" + get_direction_name(facing_direction)
 	)

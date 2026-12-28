@@ -13,7 +13,7 @@ The vision, scope limits and coding standards in `AGENTS.md` still apply.
 
 ## Where the game stands
 
-First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 23 scripts in `tests/` pass.
+First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 24 scripts in `tests/` pass.
 No full manual playthrough has been done.
 
 ### Working
@@ -106,6 +106,9 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
   - [x] Animations: idle and walk on the map in 4 directions; idle, attack and hit in battle. Bolter has no front view, because it is never an enemy. Tests pass; needs a manual playtest
 - [x] 5c. Salvaging the map. Glowing props are searched by holding E; this replaced the floating modules. Tests pass; needs a manual playtest
 - [x] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3). The game now starts without a Scrapture. The fall plays as voices on a black screen until there is art for the gang. All texts are a first draft in `scripts/story/dialogue.gd`. To start after the opening while testing, turn on `Skip Intro` on the `Story` node. Tests pass; needs a manual playtest
+- [x] 6b. Bolter and Zipfang redrawn smaller than Zetz on the map, with idle and walk in 4 directions. Tests pass; size approved by the developer, movement needs a manual playtest
+- [x] 6c. The inventory on the ground. Zetz kneels and lays his things on an old paper map. Modules are dragged onto the Scrapture and stay visible on its body, repair parts are dropped on it, and the paper tag shows what a module would change. Mouse and keyboard. Each module has its own place on each species: `module_places` in the Scrapture resources. Tests pass; needs a manual playtest
+  - Later, if it feels right: show the modules in battle as well
 - [ ] 7. The open module slot in the arm and one arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
 - [ ] 8. Boss, peak and ending (beats 5 to 7), balanced again by simulation
 - [ ] 9. Street and theft (beat 1). If time gets tight, this becomes a few still pictures

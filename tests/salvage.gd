@@ -40,6 +40,11 @@ func release() -> void:
 	await process_frame
 
 
+func use_part(screen: InventoryScreen) -> void:
+	screen.pick_up(screen.part_items[0])
+	screen.drop(screen.portrait.position)
+
+
 func run() -> void:
 	main = MAIN.instantiate()
 	main.get_node("Story").skip_intro = true
@@ -106,20 +111,21 @@ func run() -> void:
 	check(main.module_inventory.get_count() == 1, "The trunk gave its module twice")
 	await release()
 
-	# Repair parts, through the real button.
+	# Repair parts, through the inventory screen.
 	var bolter: ScraptureRuntime = main.selected_scrapture
-	var button: Button = main.inventory_screen.repair_button
+	var screen: InventoryScreen = main.inventory_screen
 	bolter.current_health = 5
-	check(not button.disabled and button.text.contains("1"), "Repair button is off")
-	button.pressed.emit()
+	check(screen.part_items.size() == 1, "The repair part is not on the map")
+	use_part(screen)
 	check(bolter.current_health == 13 and main.repair_parts == 0, "Repaired to %d" % bolter.current_health)
-	check(button.disabled, "Repair button is on without parts")
+	check(screen.part_items.is_empty(), "The used repair part is still on the map")
 	main.repair_parts = 2
 	main.inventory_screen.display_repair_parts(2)
 	bolter.current_health = bolter.get_final_max_health() - 3
-	button.pressed.emit()
+	use_part(screen)
 	check(bolter.current_health == bolter.get_final_max_health(), "Repair went past the maximum")
-	check(button.disabled and not main.try_use_repair_part() and main.repair_parts == 1, "A part was wasted at full Health")
+	use_part(screen)
+	check(screen.part_items.size() == 1 and not main.try_use_repair_part() and main.repair_parts == 1, "A part was wasted at full Health")
 	bolter.current_health = 0
 	check(main.try_use_repair_part() and bolter.current_health == 8, "A defeated Scrapture was not repaired")
 	if not failed:

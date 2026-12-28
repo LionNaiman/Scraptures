@@ -5,6 +5,10 @@
 [ext_resource type="SpriteFrames" path="res://art/scraptures/fast_wild/overworld/fast_wild_overworld_frames.tres" id="overworld_frames"]
 [ext_resource type="Resource" uid="uid://cx1w0b7c0nuw" path="res://resources/modules/engine.tres" id="salvage"]
 
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_000.png" id="portrait"]
+[ext_resource type="Resource" path="res://resources/modules/battery.tres" id="battery"]
+[ext_resource type="Resource" path="res://resources/modules/armor_plate.tres" id="armor_plate"]
+
 [resource]
 script = ExtResource("1_x7mvh")
 display_name = "Zipfang"
@@ -16,4 +20,10 @@ overworld_frames = ExtResource("overworld_frames")
 battle_sprite_frames = ExtResource("battle_frames")
 salvage_module = ExtResource("salvage")
 enemy_pattern = Array[int]([0, 0, 2])
+portrait = ExtResource("portrait")
+module_places = {
+ExtResource("salvage"): Vector2(20, -6),
+ExtResource("battery"): Vector2(21, 17),
+ExtResource("armor_plate"): Vector2(-3, 27)
+}
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

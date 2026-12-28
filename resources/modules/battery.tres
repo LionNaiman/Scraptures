@@ -4,10 +4,13 @@
 [ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="1_m6s5u"]
 [ext_resource type="Texture2D" uid="uid://co318w5gcrdrd" path="res://art/modules/battery.png" id="icon"]
 
+[ext_resource type="Texture2D" path="res://art/modules/attached/battery.png" id="attached"]
+
 [resource]
 script = ExtResource("1_m6s5u")
 display_name = "Battery"
 icon = ExtResource("icon")
+attached_texture = ExtResource("attached")
 weight = 1
 power = 3
 granted_move = ExtResource("1_37i7f")

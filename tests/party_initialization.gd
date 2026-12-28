@@ -20,21 +20,17 @@ func check(condition: bool, message: String) -> void:
 
 func check_party(expected: Array, selected: ScraptureRuntime) -> void:
 	var screen := main.inventory_screen
-	var selector := screen.party_option_button
 	check(main.scrapture_party == expected, "Party membership or order changed")
-	check(selector.item_count == expected.size() and not selector.disabled, "Selector entry count")
-	for i in mini(selector.item_count, expected.size()):
-		check(selector.get_item_text(i) == expected[i].definition.display_name, "Incorrect party entry")
-	check(main.selected_scrapture == selected and selector.selected == expected.find(selected), "Selection out of sync")
+	var others := expected.filter(func(member): return member != selected)
+	check(screen.party_items.map(func(item): return item.scrapture) == others, "The rest of the party is not on the map")
+	check(main.selected_scrapture == selected and screen.displayed_scrapture == selected, "Selection out of sync")
 	check(screen.loadout_panel.name_label.text == selected.definition.display_name, "Incorrect displayed creature")
 	check(screen.loadout_panel.health_label.text == "Health: %d / %d" % [
 		selected.current_health, selected.get_final_max_health()], "Incorrect displayed HP")
 
 
 func choose(index: int) -> void:
-	var selector := main.inventory_screen.party_option_button
-	selector.select(index)
-	selector.item_selected.emit(index)
+	main.inventory_screen.scrapture_selected.emit(main.scrapture_party[index])
 
 
 func capture_wild(definition: ScraptureDefinition) -> ScraptureRuntime:

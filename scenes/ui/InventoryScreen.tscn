@@ -2,11 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cui1xpvflw6l3" path="res://scenes/ui/LoadoutPanel.tscn" id="1_1w4xw"]
 [ext_resource type="Script" uid="uid://qy8jar8fxaii" path="res://scripts/ui/inventory_screen.gd" id="1_4ramo"]
+[ext_resource type="Script" path="res://scripts/ui/scrapture_portrait.gd" id="portrait"]
+[ext_resource type="Texture2D" path="res://art/ui/inventory/paper_map.png" id="paper"]
+[ext_resource type="Texture2D" path="res://art/ui/inventory/arm.png" id="arm"]
+[ext_resource type="Texture2D" path="res://resources/world/soft_shadow.tres" id="shadow"]
 
 [sub_resource type="Theme" id="Theme_4ramo"]
-default_font_size = 10
+default_font_size = 14
 
-[node name="InventoryScreen" type="Control" unique_id=1200173403]
+[node name="InventoryScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,69 +20,92 @@ grow_vertical = 2
 theme = SubResource("Theme_4ramo")
 script = ExtResource("1_4ramo")
 
-[node name="DimBackground" type="ColorRect" parent="." unique_id=841837705]
-layout_mode = 0
-offset_right = 360.0
-offset_bottom = 640.0
-color = Color(0, 0, 0, 0.56078434)
+[node name="DimBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.05, 0.05, 0.72)
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=2031548259]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 85.0
-offset_right = 490.0
-offset_bottom = 281.0
+[node name="Ground" type="Node2D" parent="."]
+position = Vector2(480, 270)
+scale = Vector2(2, 2)
 
-[node name="Content" type="HBoxContainer" parent="Panel" unique_id=959126634]
-layout_mode = 2
-theme_override_constants/separation = 2
+[node name="PaperShadow" type="Sprite2D" parent="Ground"]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(3, 5)
+texture = ExtResource("paper")
 
-[node name="LeftColumn" type="VBoxContainer" parent="Panel/Content" unique_id=410622508]
-layout_mode = 2
+[node name="Paper" type="Sprite2D" parent="Ground"]
+texture = ExtResource("paper")
 
-[node name="PartyTitle" type="Label" parent="Panel/Content/LeftColumn" unique_id=195926015]
-layout_mode = 2
-text = "Party"
+[node name="ArmShadow" type="Sprite2D" parent="Ground"]
+modulate = Color(0.2, 0.1, 0.05, 0.35)
+position = Vector2(-140, 81)
+texture = ExtResource("arm")
 
-[node name="PartyOptionButton" type="OptionButton" parent="Panel/Content/LeftColumn" unique_id=742067863]
-layout_mode = 2
+[node name="Arm" type="Sprite2D" parent="Ground"]
+position = Vector2(-142, 78)
+texture = ExtResource("arm")
 
-[node name="LoadoutPanel" parent="Panel/Content/LeftColumn" unique_id=1996070717 instance=ExtResource("1_1w4xw")]
-visible = true
-layout_mode = 2
+[node name="Portrait" type="Node2D" parent="Ground"]
+position = Vector2(-10, -8)
+script = ExtResource("portrait")
 
-[node name="RightColumn" type="VBoxContainer" parent="Panel/Content" unique_id=1365439194]
-layout_mode = 2
+[node name="Shadow" type="Sprite2D" parent="Ground/Portrait"]
+texture = ExtResource("shadow")
 
-[node name="AvailableModulesTitle" type="Label" parent="Panel/Content/RightColumn" unique_id=551685738]
-layout_mode = 2
-text = "Available Modules"
+[node name="Body" type="Node2D" parent="Ground/Portrait"]
 
-[node name="AvailableModulesOptionButton" type="OptionButton" parent="Panel/Content/RightColumn" unique_id=2071818486]
-layout_mode = 2
+[node name="Picture" type="Sprite2D" parent="Ground/Portrait/Body"]
 
-[node name="EquipButton" type="Button" parent="Panel/Content/RightColumn" unique_id=1781044996]
-layout_mode = 2
-text = "Equip Selected Module"
+[node name="Things" type="Node2D" parent="Ground"]
 
-[node name="EquippedModulesOptionButton" type="OptionButton" parent="Panel/Content/RightColumn" unique_id=306843666]
-layout_mode = 2
+[node name="LoadoutPanel" parent="Ground" instance=ExtResource("1_1w4xw")]
+offset_left = 98.0
+offset_top = -98.0
+offset_right = 284.0
+offset_bottom = 110.0
+scale = Vector2(0.5, 0.5)
 
-[node name="UnequipButton" type="Button" parent="Panel/Content/RightColumn" unique_id=265746073]
-layout_mode = 2
-text = "Unequip Selected Module"
+[node name="InfoLabel" type="Label" parent="Ground"]
+offset_left = -120.0
+offset_top = -111.0
+offset_right = 320.0
+offset_bottom = -84.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.27, 0.17, 0.12, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 
-[node name="RepairButton" type="Button" parent="Panel/Content/RightColumn"]
-layout_mode = 2
-disabled = true
-text = "Use Repair Part (0)"
+[node name="FeedbackLabel" type="Label" parent="Ground"]
+offset_left = -120.0
+offset_top = -98.0
+offset_right = 320.0
+offset_bottom = -76.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.68, 0.14, 0.1, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
 
-[node name="FeedbackLabel" type="Label" parent="Panel/Content/RightColumn" unique_id=2007483401]
-layout_mode = 2
+[node name="HelpLabel" type="Label" parent="Ground"]
+modulate = Color(1, 1, 1, 0.85)
+offset_left = -220.0
+offset_top = 120.0
+offset_right = 660.0
+offset_bottom = 142.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0.94, 0.8, 1)
+text = "Drag with the mouse, or WASD to move and E to pick up and put down.   I closes the map."
+horizontal_alignment = 1
 
-[connection signal="item_selected" from="Panel/Content/LeftColumn/PartyOptionButton" to="." method="_on_party_option_button_item_selected"]
-[connection signal="item_selected" from="Panel/Content/RightColumn/AvailableModulesOptionButton" to="." method="_on_available_modules_option_button_item_selected"]
-[connection signal="pressed" from="Panel/Content/RightColumn/EquipButton" to="." method="_on_equip_button_pressed"]
-[connection signal="item_selected" from="Panel/Content/RightColumn/EquippedModulesOptionButton" to="." method="_on_equipped_modules_option_button_item_selected"]
-[connection signal="pressed" from="Panel/Content/RightColumn/UnequipButton" to="." method="_on_unequip_button_pressed"]
-[connection signal="pressed" from="Panel/Content/RightColumn/RepairButton" to="." method="emit_signal" binds= ["repair_requested"]]
+[node name="Hand" type="Node2D" parent="Ground"]
+
+[node name="Shadow" type="Sprite2D" parent="Ground/Hand"]
+modulate = Color(0.1, 0.05, 0.03, 0.35)
+position = Vector2(2, 7)
+
+[node name="Picture" type="Sprite2D" parent="Ground/Hand"]

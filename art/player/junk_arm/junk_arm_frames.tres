@@ -64,6 +64,15 @@
 [ext_resource type="Texture2D" path="res://art/player/junk_arm/walk/up/frame_005.png" id="62_773mi"]
 [ext_resource type="Texture2D" path="res://art/player/junk_arm/walk/up/frame_006.png" id="63_0hv4o"]
 [ext_resource type="Texture2D" path="res://art/player/junk_arm/walk/up/frame_007.png" id="64_vk3tg"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_000.png" id="kneel_0"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_001.png" id="kneel_1"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_002.png" id="kneel_2"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_003.png" id="kneel_3"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_004.png" id="kneel_4"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_005.png" id="kneel_5"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_006.png" id="kneel_6"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_007.png" id="kneel_7"]
+[ext_resource type="Texture2D" path="res://art/player/junk_arm/kneel/down/frame_008.png" id="kneel_8"]
 
 [resource]
 animations = [{
@@ -298,4 +307,36 @@ animations = [{
 "loop": 1,
 "name": &"walk_up",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("kneel_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kneel_8")
+}],
+"loop": 0,
+"name": &"kneel_down",
+"speed": 24.0
 }]
