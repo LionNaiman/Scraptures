@@ -18,5 +18,8 @@ enum EnemyAction {
 @export var battle_sprite_frames: SpriteFrames
 @export var battle_sprite_scale: float = 1.5 # new 128x128 art uses 2; old art stays at 1.5
 
+# Module the player gets for salvaging this Scrapture. Empty means no reward choice after a win.
+@export var salvage_module: ModuleDefinition
+
 # Actions a wild Scrapture repeats in order. Empty means it always attacks.
 @export var enemy_pattern: Array[EnemyAction] = []

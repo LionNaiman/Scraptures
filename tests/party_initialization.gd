@@ -1,6 +1,7 @@
 extends SceneTree
 
 const MainController = preload("res://scripts/main.gd")
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 var main: MainController
 var failed := false
@@ -38,9 +39,7 @@ func choose(index: int) -> void:
 func capture_wild(definition: ScraptureDefinition) -> ScraptureRuntime:
 	main.start_battle(definition)
 	var enemy := main.battle.enemy_scrapture
-	enemy.current_health = 1
-	main.battle.perform_capture_attempt()
-	main.battle.acknowledge_result()
+	BattleHelper.capture(main.battle)
 	return enemy
 
 
@@ -70,6 +69,7 @@ func run() -> void:
 		check(main.inventory_screen.visible == open, "Inventory toggle")
 		check_party(party, first)
 	main.start_battle(wild)
+	first.current_health = 1
 	main.battle.perform_guard_round()
 	check(main.battle.current_state == Battle.BattleState.DEFEATED, "Expected defeat")
 	main.battle.recover_button.pressed.emit()

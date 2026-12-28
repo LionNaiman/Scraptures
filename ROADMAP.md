@@ -53,7 +53,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
 - [ ] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
   - [x] 2.6a Capacity costs, a stronger block for Brace, no duplicate modules on one Scrapture, and a slower Fast Wild. Tests pass; needs a manual playtest
   - [x] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power)). Tests pass; needs a manual playtest
-  - [ ] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory))
+  - [x] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory)). Tests pass; needs a manual playtest
   - [ ] 2.6d Module Weight ([details](#26d-module-weight))
 - [ ] 2.7 Make Fast Wild visible in battle (problem 5)
 - [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
@@ -129,7 +129,7 @@ Target **decided 2026-12-28** for both. Details are under [Feature designs](#fea
 
 ## Feature designs
 
-Added 2026-12-28 from the developer's design brief and checked against the code. 2.6b is implemented; the rest is not.
+Added 2026-12-28 from the developer's design brief and checked against the code. 2.6b and 2.6c are implemented; the rest is not.
 
 - **Decided:** confirmed by the developer.
 - **Proposed:** still needs the developer's approval. The demo and after-demo targets were decided on 2026-12-28; the build order is still Proposed.
@@ -191,36 +191,23 @@ Starting values, with every Scrapture's `base_energy` 4:
 
 **Goal:** a meaningful choice after each win.
 
-**Decided**
+**Decided and built 2026-12-28**
 
-- After a battle, the player chooses to capture the Scrapture or dismantle it for parts.
-- This replaces the current mid-battle capture, which works at or below 30% enemy Health (2026-12-28).
-- One Scrapture cannot equip two of the same module (2026-12-28).
-
-**Proposed**
-
-- The choice appears only after a victory against a wild Scrapture.
-- **Capture:** it joins the party with low Health.
-- **Salvage:** the player receives a module it carried. The reward is shown before choosing.
-
-**Code check**
-
-- Wild Scraptures carry no modules today, so each species needs a defined salvage reward.
-- A beaten enemy has 0 Health, and a Scrapture with 0 Health cannot be selected to fight. Capture must set its Health to at least 1.
-- Salvage can give duplicate modules, and 2.6a stops equipping two of the same kind on one Scrapture; spare copies can go on other Scraptures.
-- Replacing mid-battle capture removes the Capture button and its key, and changes most battle tests.
+- After beating a wild Scrapture, the player chooses to capture it or salvage it. This replaced mid-battle capture.
+- **Capture:** it joins the party with a quarter of its Health.
+- **Salvage:** the player gets the module named on the button. Fast Wild gives an Engine, Slow Wild an Armor Plate.
+- One Scrapture cannot equip two of the same module, so spare copies go on other Scraptures.
+- A Scrapture without a `salvage_module` gives no choice. Leave it empty for the boss in 2.8.
 
 **Acceptance criteria**
 
-- [ ] Victory against a wild Scrapture presents both options, and exactly one can be chosen
-- [ ] Capture adds one Scrapture to the party, able to fight
-- [ ] Salvage adds the shown reward to the inventory
-- [ ] Rewards cannot be duplicated, and control returns to exploration afterward
-- [ ] The final encounter does not offer the choice
+- [x] Victory against a wild Scrapture presents both options, and exactly one can be chosen
+- [x] Capture adds one Scrapture to the party, able to fight
+- [x] Salvage adds the shown reward to the inventory
+- [x] Rewards cannot be duplicated, and control returns to exploration afterward
+- [ ] The final encounter does not offer the choice (supported; the final encounter is still a normal Slow Wild until 2.8)
 
-**Depends on:** 2.6a, and a salvage reward for each species. Finish before 2.8, because both change what happens after a victory.
-
-**Affected files:** `battle.gd`, `Battle.tscn`, `main.gd`, `scrapture_definition.gd`, wild Scrapture `.tres` files, `project.godot` (capture key), and the tests that use capture.
+**Evidence:** `tests/victory_choice.gd`.
 
 ### 2.6d Module Weight
 

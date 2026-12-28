@@ -4,9 +4,9 @@ const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
 const ACTIONS = ["battle_basic_attack", "battle_guard", "battle_module_move",
-	"battle_module_move_2", "battle_capture"]
+	"battle_module_move_2"]
 const BUTTONS = ["BasicAttackButton", "GuardButton", "ModuleMove1Button",
-	"ModuleMove2Button", "CaptureButton"]
+	"ModuleMove2Button"]
 var failed := false
 
 
@@ -68,7 +68,7 @@ func run() -> void:
 		battle.current_state = Battle.BattleState.WAITING_FOR_PLAYER_ACTION
 		for i in ACTIONS.size():
 			player.current_health = player.get_final_max_health()
-			enemy.current_health = 1 if i == 4 else enemy.get_final_max_health()
+			enemy.current_health = enemy.get_final_max_health()
 			var hp := enemy.current_health
 			if use_mouse:
 				click(battle.action_menu.get_node(BUTTONS[i]))
@@ -81,9 +81,26 @@ func run() -> void:
 					player.get_final_max_health() - battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE), label)
 				2: check(hp - enemy.current_health == ENGINE.granted_move.damage, label)
 				3: check(hp - enemy.current_health == BATTERY.granted_move.damage, label)
-				4:
-					battle.acknowledge_result()
-					check(not battle.is_active() and main.scrapture_party.has(enemy), label)
+		# Win, then pick a reward with the same device: mouse captures, keyboard salvages.
+		enemy.current_health = 1
+		press_key(KEY_1)
+		await process_frame
+		await process_frame
+		check(battle.current_state == Battle.BattleState.CHOOSING_REWARD, "Reward choice after victory")
+		var modules: int = main.module_inventory.get_count()
+		if use_mouse:
+			click(battle.capture_button)
+			check(main.scrapture_party.has(enemy), "Capture with the mouse")
+		else:
+			for code in [KEY_DOWN, KEY_ENTER]:
+				for pressed in [true, false]:
+					var event := InputEventKey.new()
+					event.keycode = code
+					event.pressed = pressed
+					root.push_input(event, true)
+			check(main.module_inventory.get_count() == modules + 1, "Salvage with the keyboard")
+		battle.acknowledge_result()
+		check(not battle.is_active(), "Battle closed after the reward")
 	if not failed:
 		print("PASS: battle input mappings, keyboard actions, and mouse controls")
 	quit(1 if failed else 0)

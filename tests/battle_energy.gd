@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
@@ -84,9 +85,7 @@ func run() -> void:
 	check(not ram.disabled, "Ram available again")
 	battle.perform_basic_attack_round()
 	check_energy(2, "After Basic Attack")
-	enemy.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 
 	# Energy refills between battles, and Brace restores it too.
 	starter.equip_module(ARMOR)
@@ -97,9 +96,7 @@ func run() -> void:
 	battle.perform_granted_move_at_index(1)
 	check_energy(2, "After Brace")
 	enemy = battle.enemy_scrapture
-	enemy.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 
 	# A captured Scrapture fights with its own Energy.
 	main.inventory_screen.scrapture_selected.emit(enemy)

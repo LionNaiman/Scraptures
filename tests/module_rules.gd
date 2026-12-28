@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
@@ -35,9 +36,7 @@ func run() -> void:
 	screen.equip_requested.emit(ENGINE)
 	check(starter.equipped_modules == [ENGINE], "Engine equipped")
 	check(battle.get_first_scrapture() == starter, "Engine should outspeed Fast Wild")
-	fast.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 
 	# A duplicate is refused and stays in the inventory.
 	screen.equip_requested.emit(ENGINE)
@@ -73,9 +72,7 @@ func run() -> void:
 		var expected := 1 if use_brace else 3
 		check(health - starter.current_health == expected, "Heavy hit through %s should deal %d, dealt %d" % [
 			"Brace" if use_brace else "Guard", expected, health - starter.current_health])
-		battle.enemy_scrapture.current_health = 1
-		battle.perform_capture_attempt()
-		battle.acknowledge_result()
+		BattleHelper.capture(battle)
 	check(battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE) == 2, "Guard against a normal hit")
 	check(battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE, ARMOR.granted_move.block_ratio) == 1, "Brace against a normal hit")
 

@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const STARTER = preload("res://resources/scraptures/starter_scrapture.tres")
 const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
@@ -17,9 +18,7 @@ func check_view(sprite: AnimatedSprite2D, animation: String, flipped: bool, labe
 
 
 func finish(battle: Battle) -> void:
-	battle.enemy_scrapture.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 
 
 func run() -> void:

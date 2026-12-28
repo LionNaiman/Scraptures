@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
@@ -20,8 +21,8 @@ func check(condition: bool, message: String) -> void:
 
 func check_menu(modules: Array) -> void:
 	var buttons := battle.action_menu.get_children()
-	check(buttons.size() == 3 + modules.size(), "Unexpected action count")
-	for action in ["BasicAttackButton", "GuardButton", "CaptureButton"]:
+	check(buttons.size() == 2 + modules.size(), "Unexpected action count")
+	for action in ["BasicAttackButton", "GuardButton"]:
 		check(battle.action_menu.get_node(action).is_visible_in_tree(), action)
 	for i in modules.size():
 		var button := battle.action_menu.get_node_or_null("ModuleMove%dButton" % (i + 1)) as Button
@@ -91,9 +92,7 @@ func run() -> void:
 	var hp := player.current_health
 	press_six()
 	check(player.current_health == hp, "Removed slot still active")
-	enemy.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 	main.inventory_screen.scrapture_selected.emit(enemy)
 	check(main.start_battle(encounter.scrapture_definition), "Start battle with captured creature")
 	check_menu([])

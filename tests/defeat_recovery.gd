@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 var failed := false
 
@@ -35,9 +36,7 @@ func run() -> void:
 	main.get_node("Scrap").body_entered.emit(player)
 	main.get_node("EncounterTrigger").body_entered.emit(player)
 	var captured := battle.enemy_scrapture
-	captured.current_health = 1
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 	await settle()
 
 	for attempt in range(2):

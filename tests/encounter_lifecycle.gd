@@ -1,6 +1,7 @@
 extends SceneTree
 
 const MainController = preload("res://scripts/main.gd")
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN_SCENE = preload("res://scenes/main.tscn")
 
 var failures: int = 0
@@ -68,13 +69,11 @@ func _run() -> void:
 	check(not other.is_queued_for_deletion(), "Active battle consumed a second encounter")
 	check(battle.enemy_scrapture == enemy and main.enemy_scrapture == enemy, "Repeated contact replaced the enemy")
 
-	battle.perform_capture_attempt()
-	check(battle.is_active() and main.scrapture_party.size() == 1, "Full-health enemy was captured")
+	battle.choose_capture()
+	check(battle.is_active() and main.scrapture_party.size() == 1, "Enemy was captured before the battle was won")
 	battle.perform_basic_attack_round()
 	check(enemy.current_health < enemy.get_final_max_health(), "Attack did not damage the enemy")
-	enemy.take_damage(enemy.current_health - 1)
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 	check(not battle.is_active() and player.movement_enabled, "Capture failed to restore exploration")
 	check(main.scrapture_party.size() == 2 and main.scrapture_party.has(enemy), "Capture did not add the enemy once")
 
@@ -98,9 +97,10 @@ func _run() -> void:
 		check(battle.player_scrapture == enemy, "Battle ignored the selected captured Scrapture")
 		battle.enemy_scrapture.take_damage(battle.enemy_scrapture.current_health - 1)
 		battle.perform_basic_attack_round()
+		battle.choose_salvage()
 		battle.acknowledge_result()
 		check(not battle.is_active() and player.movement_enabled, "Victory failed to restore exploration")
-		check(main.scrapture_party.size() == 2, "Victory added an uncaptured enemy")
+		check(main.scrapture_party.size() == 2, "Salvage added the enemy to the party")
 
 	if failures == 0:
 		print("PASS: encounter lifecycle, attack, capture, and victory")

@@ -3,11 +3,13 @@ extends Node
 signal battle_ended
 signal recovery_requested
 signal scrapture_captured(scrapture: ScraptureRuntime)
+signal module_salvaged(module: ModuleDefinition)
 
 enum BattleState {
 	INACTIVE,
 	WAITING_FOR_PLAYER_ACTION,
 	RESOLVING,
+	CHOOSING_REWARD,
 	ENDED,
 	DEFEATED,
 	AWAITING_CONTINUE
@@ -24,6 +26,7 @@ const HEAVY_ATTACK_DAMAGE: int = 6
 const GUARD_BLOCK_RATIO: float = 0.5
 const BASIC_ATTACK_ENERGY_COST: int = 1
 const GUARD_ENERGY_RESTORE: int = 2
+const CAPTURED_HEALTH_RATIO: float = 0.25
 
 var current_state: BattleState = BattleState.INACTIVE
 var player_scrapture: ScraptureRuntime
@@ -52,6 +55,9 @@ var enemy_turn: int = 0
 @onready var battle_ui: CanvasLayer = $BattleUI # UI layer for the battle UI 
 @onready var recover_button: Button = $BattleUI/BattleScreen/RecoverButton
 @onready var continue_button: Button = $BattleUI/BattleScreen/ContinueButton
+@onready var reward_menu: VBoxContainer = $BattleUI/BattleScreen/RewardMenu
+@onready var capture_button: Button = $BattleUI/BattleScreen/RewardMenu/CaptureButton
+@onready var salvage_button: Button = $BattleUI/BattleScreen/RewardMenu/SalvageButton
 var module_move_buttons: Array[Button] = []
 
 @onready var action_menu: VBoxContainer = (
@@ -247,7 +253,11 @@ func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
 		return
 	var player_won := defeated_scrapture == enemy_scrapture
 	if player_won:
-		_show_completed_result(result_label.text + "\nVictory! %s was defeated." % enemy_scrapture.definition.display_name)
+		result_label.text += "\nVictory! %s was defeated." % enemy_scrapture.definition.display_name
+		if enemy_scrapture.definition.salvage_module != null:
+			_show_reward_choice()
+		else:
+			_show_completed_result(result_label.text)
 	else:
 		current_state = BattleState.DEFEATED
 		action_menu.hide()
@@ -256,9 +266,40 @@ func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
 		recover_button.grab_focus()
 
 
+func _show_reward_choice() -> void:
+	current_state = BattleState.CHOOSING_REWARD
+	action_menu.hide()
+	capture_button.text = "Capture %s" % enemy_scrapture.definition.display_name
+	salvage_button.text = "Salvage: %s" % enemy_scrapture.definition.salvage_module.display_name
+	reward_menu.show()
+	capture_button.grab_focus()
+
+
+# The state check lets only the first choice count.
+func choose_capture() -> void:
+	if current_state != BattleState.CHOOSING_REWARD:
+		return
+	enemy_scrapture.current_health = ceili(
+		enemy_scrapture.get_final_max_health() * CAPTURED_HEALTH_RATIO
+	)
+	_show_completed_result("Captured %s! It joined your party with %d Health." % [
+		enemy_scrapture.definition.display_name, enemy_scrapture.current_health])
+	scrapture_captured.emit(enemy_scrapture)
+
+
+func choose_salvage() -> void:
+	if current_state != BattleState.CHOOSING_REWARD:
+		return
+	var module := enemy_scrapture.definition.salvage_module
+	_show_completed_result("Salvaged %s! %s added to your inventory." % [
+		enemy_scrapture.definition.display_name, module.display_name])
+	module_salvaged.emit(module)
+
+
 func _show_completed_result(message: String) -> void:
 	current_state = BattleState.AWAITING_CONTINUE
 	action_menu.hide()
+	reward_menu.hide()
 	result_label.text = message
 	continue_button.show()
 	continue_button.grab_focus()
@@ -577,31 +618,6 @@ func perform_granted_move_round(
 		selected_move
 	)
 
-func can_capture_enemy() -> bool: # check if the enemy is close to being defeated
-	if enemy_scrapture == null:
-		return false
-
-	if enemy_scrapture.is_defeated():
-		return false
-
-	var capture_threshold: float = (
-		enemy_scrapture.get_final_max_health() * 0.30
-	)
-
-	return enemy_scrapture.current_health <= capture_threshold
-
-func perform_capture_attempt() -> void:
-	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
-		return
-
-	if not can_capture_enemy():
-		result_label.text = "Capture failed. Weaken %s first." % enemy_scrapture.definition.display_name
-		_show_enemy_intent()
-		return
-
-	_show_completed_result("Captured %s! Added to your party." % enemy_scrapture.definition.display_name)
-	scrapture_captured.emit(enemy_scrapture)
-
 func perform_granted_move_at_index(index: int) -> void:
 	if current_state != BattleState.WAITING_FOR_PLAYER_ACTION:
 		return
@@ -690,6 +706,3 @@ func _on_basic_attack_button_pressed() -> void:
 
 func _on_guard_button_pressed() -> void:
 	perform_guard_round()
-
-func _on_capture_button_pressed() -> void:
-	perform_capture_attempt()

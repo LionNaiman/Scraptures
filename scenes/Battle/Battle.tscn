@@ -65,10 +65,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Guard"
 
-[node name="CaptureButton" type="Button" parent="BattleUI/BattleScreen/ActionMenu" unique_id=264168664]
+[node name="RewardMenu" type="VBoxContainer" parent="BattleUI/BattleScreen"]
+visible = false
+offset_left = 60.0
+offset_top = 170.0
+offset_right = 300.0
+offset_bottom = 250.0
+
+[node name="CaptureButton" type="Button" parent="BattleUI/BattleScreen/RewardMenu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "Capture"
+
+[node name="SalvageButton" type="Button" parent="BattleUI/BattleScreen/RewardMenu"]
+layout_mode = 2
+text = "Salvage"
 
 [node name="ContinueButton" type="Button" parent="BattleUI/BattleScreen"]
 visible = false
@@ -139,4 +149,5 @@ theme_override_font_sizes/font_size = 8
 [connection signal="pressed" from="BattleUI/BattleScreen/RecoverButton" to="." method="_on_recover_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/BasicAttackButton" to="." method="_on_basic_attack_button_pressed"]
 [connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/GuardButton" to="." method="_on_guard_button_pressed"]
-[connection signal="pressed" from="BattleUI/BattleScreen/ActionMenu/CaptureButton" to="." method="_on_capture_button_pressed"]
+[connection signal="pressed" from="BattleUI/BattleScreen/RewardMenu/CaptureButton" to="." method="choose_capture"]
+[connection signal="pressed" from="BattleUI/BattleScreen/RewardMenu/SalvageButton" to="." method="choose_salvage"]

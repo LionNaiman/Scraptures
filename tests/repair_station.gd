@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const FAST = preload("res://resources/scraptures/fast_wild_scrapture.tres")
 const ARMOR = preload("res://resources/modules/armor_plate.tres")
@@ -37,9 +38,7 @@ func run() -> void:
 	var starter: ScraptureRuntime = main.selected_scrapture
 	main.start_battle(FAST)
 	var captured: ScraptureRuntime = main.battle.enemy_scrapture
-	captured.current_health = 1
-	main.battle.perform_capture_attempt()
-	main.battle.acknowledge_result()
+	BattleHelper.capture(main.battle)
 	starter.equip_module(ARMOR)
 	starter.current_health = 1
 

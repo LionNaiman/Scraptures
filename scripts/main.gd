@@ -28,6 +28,7 @@ func _ready() -> void:
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
 	battle.recovery_requested.connect(_on_recovery_requested)
 	battle.scrapture_captured.connect(_on_scrapture_captured) #scrapture captured signal connection
+	battle.module_salvaged.connect(_on_module_salvaged)
 	
 
 	
@@ -91,6 +92,12 @@ func _on_repair_requested(station: RepairStation) -> void:
 	if battle.is_active():
 		return
 	station.show_message("Party repaired!" if heal_party() else "Party is at full health.")
+
+
+# Separate from map pickups, so salvage does not count toward the scrap goal.
+func _on_module_salvaged(module: ModuleDefinition) -> void:
+	module_inventory.add_module(module)
+	inventory_screen.display_inventory(module_inventory)
 
 
 func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
@@ -207,8 +214,6 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		battle.perform_granted_move_at_index(1)	
 	if event.is_action_pressed("battle_module_move_3"):
 		battle.perform_granted_move_at_index(2)
-	if event.is_action_pressed("battle_capture"):
-		battle.perform_capture_attempt()
 
 
 

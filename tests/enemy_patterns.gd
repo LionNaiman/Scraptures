@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const FAST = preload("res://resources/scraptures/fast_wild_scrapture.tres")
 const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
@@ -32,15 +33,11 @@ func run() -> void:
 			starter.current_health = starter.get_final_max_health()
 			starter.current_energy = starter.get_max_energy()
 			check(battle.result_label.text.contains("heavy hit") == (damage == 6), label + " warning")
-			battle.perform_capture_attempt()
-			check(battle.result_label.text.contains("heavy hit") == (damage == 6), label + " warning after failed capture")
 			var hp := enemy.current_health
 			battle.perform_basic_attack_round()
 			check(starter.get_final_max_health() - starter.current_health == damage, label + " damage taken")
 			check(hp - enemy.current_health == (2 if damage == 0 else 4), label + " damage dealt")
-		enemy.current_health = 1
-		battle.perform_capture_attempt()
-		battle.acknowledge_result()
+		BattleHelper.capture(battle)
 
 	# A new battle restarts the pattern, and Guard halves a heavy hit.
 	check(main.start_battle(SLOW), "Restart battle")

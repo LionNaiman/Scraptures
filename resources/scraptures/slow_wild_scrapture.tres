@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ScraptureDefinition" format=3 uid="uid://bphuqqy7w2hbs"]
 
+[ext_resource type="Resource" uid="uid://ceq3d6m8ybcja" path="res://resources/modules/armor_plate.tres" id="salvage"]
 [ext_resource type="SpriteFrames" uid="uid://bryr2t6bjeecm" path="res://resources/sprite frames/slow_wild_battle_frames.tres" id="1_b21fb"]
 [ext_resource type="Texture2D" uid="uid://dr7t4uxcd6n0d" path="res://animations/slow_wild/battle slow/Idle/rotations/west.png" id="1_j6dv8"]
 [ext_resource type="Script" uid="uid://b3q0tcykcnyer" path="res://scripts/scraptures/scrapture_definition.gd" id="1_tqukt"]
@@ -13,5 +14,6 @@ base_speed = 3
 overworld_texture = ExtResource("3_tp1ny")
 battle_texture = ExtResource("1_j6dv8")
 battle_sprite_frames = ExtResource("1_b21fb")
+salvage_module = ExtResource("salvage")
 enemy_pattern = Array[int]([2, 1])
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

@@ -1,5 +1,6 @@
 extends SceneTree
 
+const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const ARMOR = preload("res://resources/modules/armor_plate.tres")
 const ENGINE = preload("res://resources/modules/engine.tres")
@@ -57,8 +58,7 @@ func run() -> void:
 	check_panel(starter)
 	enemy.take_damage(enemy.current_health - 1)
 	check(battle.enemy_health_bar.value == 1, "Battle enemy HP")
-	battle.perform_capture_attempt()
-	battle.acknowledge_result()
+	BattleHelper.capture(battle)
 	check_panel(starter)
 	for i in range(3):
 		screen.party_option_button.item_selected.emit(0)
@@ -79,6 +79,7 @@ func run() -> void:
 					listeners += 1
 			check(listeners == 1, "Expected one inventory subscription on selected member")
 	main.start_battle(encounter.scrapture_definition)
+	enemy.current_health = 1
 	battle.perform_guard_round()
 	battle.recover_button.pressed.emit()
 	check(enemy.current_health == enemy.get_final_max_health(), "Recovered selected member")

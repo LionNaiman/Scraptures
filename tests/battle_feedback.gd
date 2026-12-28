@@ -31,8 +31,6 @@ func run() -> void:
 		check(main.start_battle(wild), "New battle accepted")
 		check(battle.result_label.text.is_empty(), "Old feedback survived entry")
 		var enemy := battle.enemy_scrapture
-		battle.perform_capture_attempt()
-		check(battle.result_label.text.contains("Capture failed"), "Missing failed capture feedback")
 		battle.perform_basic_attack_round()
 		for member: ScraptureRuntime in [enemy, starter]:
 			check(battle.result_label.text.contains("4 damage to %s" % member.definition.display_name), "Basic damage feedback")
@@ -42,23 +40,24 @@ func run() -> void:
 		check(battle.result_label.text.contains(ENGINE.granted_move.display_name) and battle.result_label.text.contains("%d damage" % ENGINE.granted_move.damage), "Move feedback")
 		enemy.current_health = 1
 		starter.current_energy = starter.get_max_energy()
+		battle.perform_basic_attack_round()
+		check(battle.result_label.text.contains("Victory") and battle.result_label.text.contains("1 damage to"),
+			"Victory should report actual HP lost")
 		if capture:
-			battle.perform_capture_attempt()
+			battle.choose_capture()
 		else:
-			battle.perform_basic_attack_round()
+			battle.choose_salvage()
 		var message := battle.result_label.text
 		var hp := starter.current_health
 		await process_frame
 		await process_frame
 		check(battle.result_label.is_visible_in_tree() and battle.is_active(), "Result disappeared")
-		check(message.contains("Captured" if capture else "Victory"), "Missing outcome")
-		if not capture:
-			check(message.contains("1 damage to"), "Finishing hit should report actual HP lost")
+		check(message.contains("Captured" if capture else "Salvaged"), "Missing outcome")
 		check(not main.player.movement_enabled, "Movement unlocked before acknowledgment")
 		if not battle.is_active():
 			continue
 		check(not main.start_battle(wild), "Result allowed battle entry")
-		battle.perform_capture_attempt()
+		battle.choose_capture()
 		battle.perform_basic_attack_round()
 		check(captures == 1 and main.scrapture_party.size() == 2, "Duplicate capture")
 		check(starter.current_health == hp and battle.result_label.text == message, "Result allowed combat")
