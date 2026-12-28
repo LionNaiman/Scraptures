@@ -1,6 +1,6 @@
 # Scraptures Roadmap
 
-Last updated: 2026-12-27. Replaces the schedule in `docs/Scraptures_8_Week_Demo_Plan.md` (target was 2026-09-28).
+Last updated: 2026-12-28. Replaces the schedule in `docs/Scraptures_8_Week_Demo_Plan.md` (target was 2026-09-28).
 The vision, scope limits and coding standards in `AGENTS.md` still apply.
 
 ## Targets
@@ -50,7 +50,11 @@ Each step is one branch and one reviewable change. A milestone is done only when
 
 - [x] 2.4 Battle feedback
 - [x] 2.5 Enemy patterns with announced heavy hits, and a repair station (problems 3 and 4). Tests pass; needs a manual playtest
-- [ ] 2.6 Make modules a real choice (problems 1 and 2): costs, stats, a distinct effect for Brace. Also rebalance Guard: attacking through a heavy hit currently beats guarding it
+- [ ] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
+  - [ ] 2.6a New capacity costs (reopened, see open question 1), module stats, a distinct effect for Brace, and no duplicate modules on one Scrapture
+  - [ ] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power))
+  - [ ] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory))
+  - [ ] 2.6d Module Weight ([details](#26d-module-weight))
 - [ ] 2.7 Make Fast Wild visible in battle (problem 5)
 - [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
 
@@ -116,11 +120,187 @@ Steam constraints (confirm in Steamworks before committing to dates):
 
 **Done when:** the developer approves the release. Paying, submitting and publishing always need explicit approval.
 
+### After the demo
+
+Target **decided 2026-12-28** for both. Details are under [Feature designs](#feature-designs).
+
+- [ ] Module durability and repair
+- [ ] Scrapture fusion
+
+## Feature designs
+
+Added 2026-12-28 from the developer's design brief and checked against the code. Nothing here is implemented yet.
+
+- **Decided:** confirmed by the developer.
+- **Proposed:** still needs the developer's approval. The demo and after-demo targets were decided on 2026-12-28; the build order is still Proposed.
+
+### 2.6b Battle Energy and module Power
+
+**Goal:** attacks spend a resource, so module choices affect every turn.
+
+**Decided**
+
+- Every attack costs Energy.
+- Each module has a signed Power value. Positive Power raises the Scrapture's maximum Energy (Battery); negative Power lowers it (for example, a Saw).
+- Guard and Brace are free and restore 2 Energy.
+- The Saw is not in the demo for now (2026-12-28). Its values below are kept for later.
+
+**Proposed**
+
+- `max_energy = max(1, base_energy + sum of equipped module Power)`
+- Energy starts full in every battle. Health still persists between battles.
+- Restored Energy cannot exceed the maximum.
+- Moves the player cannot afford are disabled in the battle UI.
+- Enemies ignore Energy in the demo.
+- Use "Energy" in code and UI, to avoid confusion with Attachment Capacity.
+
+Proposed starting values, with Starter `base_energy` 4:
+
+| Module | Power |
+| --- | --- |
+| Engine | -1 |
+| Battery | +3 |
+| Armor Plate | 0 |
+| Saw (later) | -2 |
+
+| Move | Energy cost | Damage |
+| --- | --- | --- |
+| Basic Attack | 1 | 4 |
+| Arc Pulse | 2 | 5 |
+| Engine Ram | 3 | 6 |
+| Saw attack (later) | 4 | 9 |
+| Guard / Brace | 0 | None; restores 2 Energy |
+
+**Code check**
+
+- Enemies now also use Heavy Attack (6 damage, added in 2.5). Ignoring Energy still works for them.
+- With these values, a Starter with only the Saw has 2 maximum Energy, so it can never use the 4-cost Saw attack. It would need the Battery too (maximum 5). Fix this before adding the Saw.
+- Basic Attack gives the most damage per Energy (4, against 2.5 for Arc Pulse and 2 for Engine Ram). Check in testing that module moves are still worth using.
+- Captured Scraptures can fight, so Fast Wild and Slow Wild also need a `base_energy`.
+- Guard and Brace would still be identical. Brace gets its distinct effect in 2.6a.
+
+**Acceptance criteria**
+
+- [ ] Equipping and unequipping modules updates maximum Energy correctly
+- [ ] Attacks spend the right amount, and unaffordable attacks cannot be used by button or by keyboard
+- [ ] Guard and Brace restore Energy up to the maximum
+- [ ] A player at 0 Energy can always recover, so there is no dead end
+- [ ] The battle UI shows current and maximum Energy and each move's cost
+
+**Depends on:** 2.6a.
+
+**Affected files:** `scrapture_definition.gd`, `scrapture_runtime.gd`, `module_definition.gd`, `move_definition.gd`, `battle.gd`, `Battle.tscn`, `loadout_panel.gd`, the `.tres` files for modules, moves and Scraptures, a new Energy test, and existing battle tests that repeat attacks.
+
+### 2.6c Capture or Salvage after victory
+
+**Goal:** a meaningful choice after each win.
+
+**Decided**
+
+- After a battle, the player chooses to capture the Scrapture or dismantle it for parts.
+- This replaces the current mid-battle capture, which works at or below 30% enemy Health (2026-12-28).
+- One Scrapture cannot equip two of the same module (2026-12-28).
+
+**Proposed**
+
+- The choice appears only after a victory against a wild Scrapture.
+- **Capture:** it joins the party with low Health.
+- **Salvage:** the player receives a module it carried. The reward is shown before choosing.
+
+**Code check**
+
+- Wild Scraptures carry no modules today, so each species needs a defined salvage reward.
+- A beaten enemy has 0 Health, and a Scrapture with 0 Health cannot be selected to fight. Capture must set its Health to at least 1.
+- Salvage can give duplicate modules, and nothing in the code stops equipping two of the same kind yet. 2.6a adds that rule; spare copies can go on other Scraptures.
+- Replacing mid-battle capture removes the Capture button and its key, and changes most battle tests.
+
+**Acceptance criteria**
+
+- [ ] Victory against a wild Scrapture presents both options, and exactly one can be chosen
+- [ ] Capture adds one Scrapture to the party, able to fight
+- [ ] Salvage adds the shown reward to the inventory
+- [ ] Rewards cannot be duplicated, and control returns to exploration afterward
+- [ ] The final encounter does not offer the choice
+
+**Depends on:** 2.6a, and a salvage reward for each species. Finish before 2.8, because both change what happens after a victory.
+
+**Affected files:** `battle.gd`, `Battle.tscn`, `main.gd`, `scrapture_definition.gd`, wild Scrapture `.tres` files, `project.godot` (capture key), and the tests that use capture.
+
+### 2.6d Module Weight
+
+**Goal:** make heavy builds a tradeoff.
+
+**Decided**
+
+- Modules have a Weight stat, and it is part of the demo (2026-12-28).
+
+**Proposed**
+
+- Each Scrapture has a `carry_limit`. Every point of Weight above it reduces Speed by 1.
+- Attachment Capacity remains the hard limit. Weight never blocks equipping.
+- Starting values: Starter `carry_limit` 3, Engine 2, Battery 1, Armor Plate 3.
+
+**Code check**
+
+- The capacity costs are reopened so that they work together with Weight (open question 1).
+- With the proposed values, Engine + Armor Plate weighs 5, so the penalty (-2) cancels the Engine's whole Speed bonus (+2).
+- Speed only decides who acts first. The Starter's Speed would range from 4 to 7, always between Slow Wild (3) and Fast Wild (8), so Weight would not change any current Starter fight. Lowering Fast Wild to 6 would fix this: with the Engine alone or Engine + Battery (7) the Starter acts first, but with Engine + Armor Plate (5) it acts second.
+- Fast Wild and Slow Wild also need a `carry_limit`.
+
+**Acceptance criteria**
+
+- [ ] Final Speed includes the Weight penalty and determines turn order
+- [ ] The loadout screen shows Weight, the carry limit and the resulting Speed
+- [ ] In at least one demo fight, Weight changes who acts first
+
+**Depends on:** 2.6a. Tune it together with the boss in 2.8.
+
+**Affected files:** `module_definition.gd`, `scrapture_definition.gd`, `scrapture_runtime.gd`, `loadout_panel.gd`, module and Scrapture `.tres` files, `stat_ui_sync.gd`, and a new Weight test.
+
+### Module durability and repair (after the demo)
+
+**Decided**
+
+- Modules have their own health and can break after several battles.
+- Broken modules can be repaired, not lost forever (2026-12-28).
+
+**Proposed**
+
+- Modules wear down with each battle. At 0 durability a module is **Broken**: no stat bonuses and no granted move.
+- Repairs cost Scrap. A Broken module can also be dismantled for Scrap.
+- Salvaging Scraptures becomes a source of Scrap.
+
+**Depends on:** separate runtime state for each owned module. The code confirms this is missing: the inventory and `equipped_modules` hold shared `ModuleDefinition` resources, so two Batteries would share the same wear. Scrap is also new; the current `scrap_count` only counts module pickups.
+
+**Why later:** a 15-20 minute demo has too few battles for wear to matter.
+
+### Scrapture fusion (after the demo)
+
+**Decided**
+
+- The player can fuse two Scraptures into a stronger one. Both originals are lost.
+- The result is a completely new Scrapture, not an upgraded version of one of them (2026-12-28).
+
+**Proposed**
+
+- A short list of fixed recipes: only chosen pairs can fuse, and each has its own result.
+- Equipped modules return to the inventory.
+- A clear confirmation is shown, because fusion cannot be undone.
+
+**Depends on:** a definition and full art set for every result, and a recipe format.
+
+**Why later:** the demo has only a Starter and two wild species. Every result needs its own art, so the recipe list must stay small.
+
+### Open questions
+
+1. What are the new capacity costs? **Proposed:** every module costs 1 and the Starter's capacity drops from 3 to 2, so the player picks two of three and Weight separates the pairs.
+2. Should Fast Wild's Speed drop from 8 to 6, so Weight can change who acts first? **Proposed:** yes.
+
 ## Design decisions
 
 | Decision | Recommendation (open unless marked decided) |
 | --- | --- |
-| Module costs | **Decided 2026-12-27:** Engine 2, Battery 2, Armor Plate 1, starter capacity 3, so Engine and Battery cannot be combined |
+| Module costs | **Reopened 2026-12-28.** Previously decided 2026-12-27: Engine 2, Battery 2, Armor Plate 1, starter capacity 3. See open question 1 |
 | Module identity | Engine: act first and hit hard. Battery: ignores guard. Armor Plate: Brace blocks more than Guard |
 | Enemy behavior | **Decided 2026-12-27:** each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
 | Healing | **Decided 2026-12-27:** a repair station on the route, which also teaches loadout changes |
@@ -129,7 +309,7 @@ Steam constraints (confirm in Steamworks before committing to dates):
 
 ## Out of scope for the demo
 
-Multiplayer, breeding, procedural maps, type charts, leveling, shops, more than one area, more than three regular species plus the boss.
+Multiplayer, breeding, procedural maps, type charts, leveling, shops, more than one area, more than three regular species plus the boss. Also after the demo: module durability, Scrapture fusion and the Saw.
 
 ## Working with AI
 
