@@ -15,6 +15,8 @@
 [ext_resource type="Resource" uid="uid://bphuqqy7w2hbs" path="res://resources/scraptures/slow_wild_scrapture.tres" id="13_trceg"]
 [ext_resource type="PackedScene" uid="uid://b5qks4bceake0" path="res://scenes/WorldMap.tscn" id="14_a8y0u"]
 [ext_resource type="PackedScene" path="res://scenes/interactions/RepairStation.tscn" id="15_repair"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EndScreen.tscn" id="16_end"]
+[ext_resource type="Resource" path="res://resources/scraptures/boss_scrapture.tres" id="17_boss"]
 
 [node name="Main" type="Node2D" unique_id=339090113]
 y_sort_enabled = true
@@ -52,7 +54,8 @@ color = Color(0.14538461, 0.7376643, 0.63657504, 1)
 
 [node name="FinalEncounter" parent="." unique_id=1318858485 instance=ExtResource("12_eb6dy")]
 position = Vector2(432, 328)
-scrapture_definition = ExtResource("13_trceg")
+scrapture_definition = ExtResource("17_boss")
+wander_enabled = false
 
 [node name="Polygon2D" parent="FinalEncounter" index="2" unique_id=766951619]
 color = Color(0.78039217, 0, 0.08627451, 1)
@@ -71,6 +74,8 @@ offset_bottom = 65.0
 
 [node name="InventoryScreen" parent="HUD" unique_id=1200173403 instance=ExtResource("10_choun")]
 visible = false
+
+[node name="EndScreen" parent="." instance=ExtResource("16_end")]
 
 [node name="WorldSort" type="Node2D" parent="." unique_id=292306852]
 y_sort_enabled = true

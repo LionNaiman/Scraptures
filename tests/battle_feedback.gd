@@ -1,5 +1,6 @@
 extends SceneTree
 
+const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 var failed := false
@@ -20,9 +21,9 @@ func check(condition: bool, message: String) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
-	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
+	SLOW.enemy_pattern.clear() # Always attacks.
 	var battle: Battle = main.battle
-	var wild: ScraptureDefinition = main.get_node("FinalEncounter").scrapture_definition
+	var wild: ScraptureDefinition = SLOW
 	var starter: ScraptureRuntime = main.selected_scrapture
 	starter.equip_module(ENGINE)
 	battle.battle_ended.connect(func(): ended += 1)

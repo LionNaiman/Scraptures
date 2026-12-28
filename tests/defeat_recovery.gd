@@ -1,6 +1,7 @@
 extends SceneTree
 
 const BattleHelper = preload("res://tests/support/battle_helper.gd")
+const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 const MAIN = preload("res://scenes/main.tscn")
 var failed := false
 
@@ -23,7 +24,7 @@ func settle() -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
-	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
+	SLOW.enemy_pattern.clear() # Always attacks.
 	var player: Player = main.player
 	var spawn := player.global_position
 	var battle: Battle = main.battle

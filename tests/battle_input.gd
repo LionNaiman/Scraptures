@@ -1,5 +1,6 @@
 extends SceneTree
 
+const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
@@ -44,7 +45,7 @@ func click(button: Button) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
-	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
+	SLOW.enemy_pattern.clear() # Always attacks.
 	var battle: Battle = main.battle
 	var player: ScraptureRuntime = main.selected_scrapture
 	for i in ACTIONS.size():
@@ -56,9 +57,8 @@ func run() -> void:
 	press_key(KEY_W)
 	check(not battle.is_active() and main.player.movement_enabled, "Overworld input state")
 	check(player.equip_module(ENGINE) and player.equip_module(BATTERY), "Equip test moves")
-	var encounter: EncounterTrigger = main.get_node("FinalEncounter")
 	for use_mouse in [false, true]:
-		check(main.start_battle(encounter.scrapture_definition), "Start input test battle")
+		check(main.start_battle(SLOW), "Start input test battle")
 		await process_frame
 		await process_frame
 		var enemy := battle.enemy_scrapture

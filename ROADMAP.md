@@ -36,7 +36,7 @@ No full manual playthrough has been done.
 | 5 | **Fixed in 2.7.** Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
 | 6 | The active map is flat grass with no paths, objects, collisions or boundaries; the player can walk off it | `WorldMap.tscn` |
 | 7 | The camera limits (768x512) are smaller than the view (960x540), so empty space shows | `player.tscn` |
-| 8 | The final encounter is a normal Slow Wild and nothing happens after it: no ending, no restart | `main.tscn`, `main.gd` |
+| 8 | **Fixed in 2.8.** The final encounter is a normal Slow Wild and nothing happens after it: no ending, no restart | `main.tscn`, `main.gd` |
 | 9 | No introduction, objective text, title screen, pause or quit | `main.tscn` |
 | 10 | Placeholder presentation: pink pickup squares, grey battle background and health bars, 8 px battle text, names such as "fast wild" | Screenshots |
 | 11 | No audio | No audio files in the repository |
@@ -56,7 +56,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
   - [x] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory)). Tests pass; needs a manual playtest
   - [x] 2.6d Module Weight ([details](#26d-module-weight)). Tests pass; needs a manual playtest
 - [x] 2.7 Make Fast Wild visible in battle (problem 5), with its new front view. The back view is still missing, so a captured one is mirrored
-- [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
+- [x] 2.8 Final encounter: a boss (Armored Giant), a win state, a plain ending screen, restart. The text, name and art are placeholders until the story is decided
 
 **Done when:** the player can go from start to ending and restart, no single loadout is best in every fight, and a new test covers the full route.
 
@@ -205,7 +205,7 @@ Starting values, with every Scrapture's `base_energy` 4:
 - [x] Capture adds one Scrapture to the party, able to fight
 - [x] Salvage adds the shown reward to the inventory
 - [x] Rewards cannot be duplicated, and control returns to exploration afterward
-- [ ] The final encounter does not offer the choice (supported; the final encounter is still a normal Slow Wild until 2.8)
+- [x] The final encounter does not offer the choice
 
 **Evidence:** `tests/victory_choice.gd`.
 
@@ -276,7 +276,8 @@ Starting values, with every Scrapture's `base_energy` 4:
 | Module identity | Engine: act first and hit hard. Battery: ignores guard. Armor Plate: Brace blocks more than Guard (done in 2.6a) |
 | Enemy behavior | **Decided 2026-12-27:** each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
 | Healing | **Decided 2026-12-27:** a repair station on the route, which also teaches loadout changes |
-| Boss | A larger, modified Scrapture with its own equipped modules, showing the main idea of the game |
+| Boss | **Decided 2026-12-28:** a giant armored turtle. 28 Health, Speed 3, repeats attack, guard, announced heavy hit. In simulation every module pair wins by blocking heavy hits, and a Starter without modules cannot win. Careless attacking loses with Engine + Battery; Armor Plate pairs survive it |
+| Story and objectives | **Decided 2026-12-28:** the developer and the AI work these out together before introduction and objective text (3.4) are built |
 | Save system | None for the friends build; reconsider for Steam |
 
 ## Out of scope for the demo

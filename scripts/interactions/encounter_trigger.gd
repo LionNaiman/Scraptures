@@ -26,6 +26,8 @@ func _ready() -> void:
 	scrapture_sprite.texture = (
 		scrapture_definition.overworld_texture
 	)
+	scrapture_sprite.scale = Vector2.ONE * scrapture_definition.overworld_scale
+	scrapture_sprite.modulate = scrapture_definition.sprite_tint
 
 
 func is_position_blocked_by_map(

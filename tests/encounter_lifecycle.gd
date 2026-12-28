@@ -21,7 +21,7 @@ func _run() -> void:
 	var main: MainController = MAIN_SCENE.instantiate()
 	root.add_child(main)
 	var first: EncounterTrigger = main.get_node("EncounterTrigger")
-	var other: EncounterTrigger = main.get_node("FinalEncounter")
+	var other: EncounterTrigger = main.get_node("WorldSort/SlowWildEncounter")
 	first.wander_enabled = false
 	other.wander_enabled = false
 	var player := main.player

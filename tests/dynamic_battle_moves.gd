@@ -1,6 +1,7 @@
 extends SceneTree
 
 const BattleHelper = preload("res://tests/support/battle_helper.gd")
+const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 const MAIN = preload("res://scenes/main.tscn")
 const ENGINE = preload("res://resources/modules/engine.tres")
 const BATTERY = preload("res://resources/modules/battery.tres")
@@ -49,12 +50,11 @@ func click(button: Button) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
-	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
+	SLOW.enemy_pattern.clear() # Always attacks.
 	battle = main.battle
 	var player: ScraptureRuntime = main.selected_scrapture
 	player.definition.attachment_capacity = 3 # Room for three moves in the menu.
-	var encounter: EncounterTrigger = main.get_node("FinalEncounter")
-	check(main.start_battle(encounter.scrapture_definition), "Start battle")
+	check(main.start_battle(SLOW), "Start battle")
 	var enemy := battle.enemy_scrapture
 	check_menu([])
 	battle.perform_basic_attack_round()
@@ -94,7 +94,7 @@ func run() -> void:
 	check(player.current_health == hp, "Removed slot still active")
 	BattleHelper.capture(battle)
 	main.inventory_screen.scrapture_selected.emit(enemy)
-	check(main.start_battle(encounter.scrapture_definition), "Start battle with captured creature")
+	check(main.start_battle(SLOW), "Start battle with captured creature")
 	check_menu([])
 	check(enemy.equip_module(BATTERY), "Equip new active creature")
 	check_menu([BATTERY])

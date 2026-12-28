@@ -18,7 +18,10 @@ var _starting_battle: bool = false
 var retry_scene: PackedScene
 var retry_parent: Node
 var retry_position: Vector2
+var battles_won: int = 0
+var boss_defeated: bool = false
 @onready var battle: Battle = $Battle 
+@onready var end_screen: EndScreen = $EndScreen
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
 
 
@@ -27,6 +30,9 @@ func _ready() -> void:
 	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
 	battle.recovery_requested.connect(_on_recovery_requested)
+	battle.battle_won.connect(_on_battle_won)
+	end_screen.restart_requested.connect(restart_game)
+	end_screen.quit_requested.connect(quit_game)
 	battle.scrapture_captured.connect(_on_scrapture_captured) #scrapture captured signal connection
 	battle.module_salvaged.connect(_on_module_salvaged)
 	
@@ -58,13 +64,30 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 
 
 
+func _on_battle_won(enemy: ScraptureRuntime) -> void:
+	battles_won += 1
+	if enemy.definition.is_boss:
+		boss_defeated = true
+
+
+func restart_game() -> void:
+	get_tree().reload_current_scene()
+
+
+func quit_game() -> void:
+	get_tree().quit()
+
+
 func _on_battle_ended() -> void:
 	retry_scene = null
 	retry_parent = null
 	goal_label.show()
 	inventory_screen.display_scrapture(selected_scrapture)
-	player.set_movement_enabled(true)
 	print_party()
+	if boss_defeated:
+		end_screen.show_result(scrapture_party, battles_won)
+		return
+	player.set_movement_enabled(true)
 
 
 func _on_recovery_requested() -> void:
@@ -195,7 +218,7 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		battle.acknowledge_result()
 		return
 	if event.is_action_pressed("inventory"):
-		if battle.is_active():
+		if battle.is_active() or end_screen.visible:
 			return
 
 		inventory_screen.visible = not inventory_screen.visible

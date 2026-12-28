@@ -1,6 +1,7 @@
 class_name Battle
 extends Node
 signal battle_ended
+signal battle_won(enemy: ScraptureRuntime)
 signal recovery_requested
 signal scrapture_captured(scrapture: ScraptureRuntime)
 signal module_salvaged(module: ModuleDefinition)
@@ -142,6 +143,7 @@ func _set_battle_sprite(
 	var frames := definition.battle_sprite_frames
 	sprite.sprite_frames = frames
 	sprite.scale = Vector2.ONE * definition.battle_sprite_scale
+	sprite.modulate = definition.sprite_tint
 	sprite.flip_h = false
 	if frames == null:
 		return
@@ -253,6 +255,7 @@ func end_battle(defeated_scrapture: ScraptureRuntime) -> void:
 		return
 	var player_won := defeated_scrapture == enemy_scrapture
 	if player_won:
+		battle_won.emit(enemy_scrapture)
 		result_label.text += "\nVictory! %s was defeated." % enemy_scrapture.definition.display_name
 		if enemy_scrapture.definition.salvage_module != null:
 			_show_reward_choice()

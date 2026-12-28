@@ -1,6 +1,7 @@
 extends SceneTree
 
 const BattleHelper = preload("res://tests/support/battle_helper.gd")
+const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 const MAIN = preload("res://scenes/main.tscn")
 const ARMOR = preload("res://resources/modules/armor_plate.tres")
 const ENGINE = preload("res://resources/modules/engine.tres")
@@ -36,15 +37,14 @@ func check_panel(member: ScraptureRuntime) -> void:
 func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
-	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
+	SLOW.enemy_pattern.clear() # Always attacks.
 	screen = main.inventory_screen
 	var starter: ScraptureRuntime = main.selected_scrapture
 	starter.definition.attachment_capacity = 3 # Room for all three modules.
 	screen.display_scrapture(starter)
 	var battle: Battle = main.battle
-	var encounter: EncounterTrigger = main.get_node("FinalEncounter")
 	check_panel(starter)
-	main.start_battle(encounter.scrapture_definition)
+	main.start_battle(SLOW)
 	battle.perform_basic_attack_round()
 	check_panel(starter)
 	var enemy := battle.enemy_scrapture
@@ -80,7 +80,7 @@ func run() -> void:
 				if connection.callable.get_object() == screen:
 					listeners += 1
 			check(listeners == 1, "Expected one inventory subscription on selected member")
-	main.start_battle(encounter.scrapture_definition)
+	main.start_battle(SLOW)
 	enemy.current_health = 1
 	battle.perform_guard_round()
 	battle.recover_button.pressed.emit()
