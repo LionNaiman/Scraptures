@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="ScraptureDefinition" format=3 uid="uid://b7vk621n7wol8"]
 
 [ext_resource type="Script" uid="uid://b3q0tcykcnyer" path="res://scripts/scraptures/scrapture_definition.gd" id="1_ca7rg"]
+[ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="2_b8ndp"]
+[ext_resource type="Resource" uid="uid://ceq3d6m8ybcja" path="res://resources/modules/armor_plate.tres" id="armor_plate"]
+[ext_resource type="Resource" uid="uid://b52gfnih0jcfd" path="res://resources/modules/battery.tres" id="battery"]
 [ext_resource type="SpriteFrames" uid="uid://bcqsk6yq3s4cx" path="res://art/scraptures/starter/battle/starter_battle_frames.tres" id="battle_frames"]
+[ext_resource type="Resource" uid="uid://cx1w0b7c0nuw" path="res://resources/modules/engine.tres" id="engine"]
 [ext_resource type="SpriteFrames" path="res://art/scraptures/starter/overworld/starter_overworld_frames.tres" id="overworld_frames"]
-
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/portrait.png" id="portrait"]
-[ext_resource type="Resource" path="res://resources/modules/engine.tres" id="engine"]
-[ext_resource type="Resource" path="res://resources/modules/battery.tres" id="battery"]
-[ext_resource type="Resource" path="res://resources/modules/armor_plate.tres" id="armor_plate"]
+[ext_resource type="Texture2D" uid="uid://c0eh4ptbu5mch" path="res://art/scraptures/starter/portrait.png" id="portrait"]
 
 [resource]
 script = ExtResource("1_ca7rg")
@@ -17,9 +17,9 @@ attachment_capacity = 2
 overworld_frames = ExtResource("overworld_frames")
 battle_sprite_frames = ExtResource("battle_frames")
 portrait = ExtResource("portrait")
-module_places = {
+module_places = Dictionary[ExtResource("2_b8ndp"), Vector2]({
 ExtResource("engine"): Vector2(23, -15),
 ExtResource("battery"): Vector2(28, 14),
 ExtResource("armor_plate"): Vector2(3, 25)
-}
+})
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

@@ -2,9 +2,8 @@
 
 [ext_resource type="Resource" uid="uid://6xvi2lmgs6gx" path="res://resources/moves/engine_ram.tres" id="1_a4gn2"]
 [ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="1_n2snp"]
+[ext_resource type="Texture2D" uid="uid://cvuyevk7f333e" path="res://art/modules/attached/engine.png" id="attached"]
 [ext_resource type="Texture2D" uid="uid://cn2xkl23by83c" path="res://art/modules/engine.png" id="icon"]
-
-[ext_resource type="Texture2D" path="res://art/modules/attached/engine.png" id="attached"]
 
 [resource]
 resource_name = "Engine"
