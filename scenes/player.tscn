@@ -256,10 +256,11 @@ polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 shape = SubResource("RectangleShape2D_0lt3y")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=402116858]
-limit_left = 160
-limit_top = 120
-limit_right = 928
-limit_bottom = 632
+zoom = Vector2(2, 2)
+limit_left = 32
+limit_top = 32
+limit_right = 1312
+limit_bottom = 704
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558214148]
 sprite_frames = SubResource("SpriteFrames_0lt3y")

@@ -42,6 +42,12 @@ func run() -> void:
 	starter.equip_module(ARMOR)
 	starter.current_health = 1
 
+	# Start a few steps away, on the grid the player walks from the spawn point.
+	var start := station.global_position + Vector2(-1, 2) * player.cell_size
+	check((start - player.global_position).posmod(player.cell_size) == Vector2.ZERO, "Station is off the spawn's grid")
+	player.global_position = start
+	await physics_frame
+	await physics_frame
 	# Walk there with real input to prove the station sits on the movement grid.
 	await walk("move_right", player)
 	await walk("move_up", player)

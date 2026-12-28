@@ -34,10 +34,10 @@ No full manual playthrough has been done.
 | 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
 | 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
 | 5 | **Fixed in 2.7.** Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
-| 6 | The active map is flat grass with no paths, objects, collisions or boundaries; the player can walk off it | `WorldMap.tscn` |
-| 7 | The camera limits (768x512) are smaller than the view (960x540), so empty space shows | `player.tscn` |
+| 6 | **Fixed in 3.1.** The active map is flat grass with no paths, objects, collisions or boundaries; the player can walk off it | `WorldMap.tscn` |
+| 7 | **Fixed in 3.1.** The camera limits (768x512) are smaller than the view (960x540), so empty space shows | `player.tscn` |
 | 8 | **Fixed in 2.8.** The final encounter is a normal Slow Wild and nothing happens after it: no ending, no restart | `main.tscn`, `main.gd` |
-| 9 | No introduction, objective text, title screen, pause or quit | `main.tscn` |
+| 9 | **Pause and quit fixed in 2.9.** No introduction, objective text, title screen, pause or quit | `main.tscn` |
 | 10 | Placeholder presentation: pink pickup squares, grey battle background and health bars, 8 px battle text, names such as "fast wild" | Screenshots |
 | 11 | No audio | No audio files in the repository |
 | 12 | Cannot export yet: no `export_presets.cfg`, no export templates installed | Project root, Godot data folder |
@@ -63,9 +63,9 @@ Each step is one branch and one reviewable change. A milestone is done only when
 
 ### 3. Build the route
 
-- [ ] 3.1 Technical base: map boundaries, collisions, camera limits (problems 6 and 7)
-- [ ] 3.2 Greybox the route using existing PixelLab tiles; playtest pacing before decorating
-- [ ] 3.3 Place pickups, encounters and the gate to the final area
+- [x] 3.1 Technical base (problems 6 and 7): the PixelLab map is active, with map edges, water, ruins, car, building and trees solid. The camera is zoomed 2x and stops at the map edges. `WorldMap.tscn` is no longer used
+- [ ] 3.2 Greybox the route using existing PixelLab tiles (done, tests pass); playtest pacing before decorating
+- [x] 3.3 Place pickups, encounters, the repair station and the gate to the final area. A line of trees closes the rest of the way. Positions can change once the story and objectives are decided together. `tests/map_route.gd` plays the full route
 - [ ] 3.4 Introduction, current objective and control hints (problem 9)
 - [ ] 3.5 Decorate, set Y-sorting, check for places to get stuck or skip ahead
 

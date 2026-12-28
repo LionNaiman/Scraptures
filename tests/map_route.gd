@@ -1,0 +1,188 @@
+extends SceneTree
+# Checks what the player can reach on the map, then plays from start to restart with real key presses.
+
+const MAIN = preload("res://scenes/main.tscn")
+const DIRECTIONS := {
+	"move_up": Vector2.UP, "move_down": Vector2.DOWN,
+	"move_left": Vector2.LEFT, "move_right": Vector2.RIGHT,
+}
+const GROUND := Rect2(32, 32, 1280, 672)
+const CELL := 32.0
+var main: Node
+var player: Player
+var battle: Battle
+var failed := false
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		failed = true
+		push_error(message)
+
+
+func press(code: int) -> void:
+	for pressed in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = pressed
+		root.push_input(event, true)
+
+
+# Every cell the player can walk to, mapped to the move that got there.
+func explore(avoid: Array[Vector2] = []) -> Dictionary:
+	var came_from := {player.global_position: ""}
+	var queue: Array[Vector2] = [player.global_position]
+	while not queue.is_empty():
+		var cell: Vector2 = queue.pop_front()
+		for action: String in DIRECTIONS:
+			var next: Vector2 = cell + DIRECTIONS[action] * CELL
+			if came_from.has(next) or player.is_position_blocked_by_map(next):
+				continue
+			if avoid.any(func(spot: Vector2) -> bool: return spot.distance_to(next) < CELL):
+				continue
+			came_from[next] = action
+			queue.append(next)
+			if came_from.size() > 2000:
+				check(false, "The player can walk off the map")
+				return came_from
+	return came_from
+
+
+# True if walking the grid can touch the area.
+func reaches(cells: Dictionary, area: Node2D) -> bool:
+	return cells.keys().any(func(cell: Vector2) -> bool: return cell.distance_to(area.global_position) <= CELL / 2)
+
+
+func walk_to(area: Node2D) -> void:
+	var goal := area.global_position
+	var avoid: Array[Vector2] = []
+	for encounter: EncounterTrigger in main.find_children("*", "EncounterTrigger", true, false):
+		if encounter != area:
+			avoid.append(encounter.global_position)
+	var cells := explore(avoid)
+	var cell := Vector2.INF
+	for candidate: Vector2 in cells:
+		if candidate.distance_to(goal) <= CELL / 2:
+			cell = candidate
+			break
+	if cell == Vector2.INF:
+		check(false, "No way to %s" % goal)
+		return
+	var steps: Array[String] = []
+	while cells[cell] != "":
+		steps.push_front(cells[cell])
+		cell -= DIRECTIONS[cells[cell]] * CELL
+	for action in steps:
+		Input.action_press(action)
+		await physics_frame
+		await physics_frame
+		Input.action_release(action)
+		while player.is_moving:
+			await physics_frame
+	for tick in 4:
+		await physics_frame
+
+
+# Attacks with the strongest affordable move and blocks announced heavy hits, using the number keys.
+func fight() -> void:
+	check(battle.is_active(), "Contact did not start a battle")
+	for turn in 40:
+		if battle.current_state != Battle.BattleState.WAITING_FOR_PLAYER_ACTION:
+			break
+		var me := battle.player_scrapture
+		var heavy := battle.choose_enemy_action() == ScraptureDefinition.EnemyAction.HEAVY_ATTACK
+		var key := KEY_1
+		var damage := Battle.BASIC_ATTACK_DAMAGE
+		if heavy or me.current_energy < 1:
+			key = KEY_2
+		var moves := me.get_granted_moves()
+		for i in moves.size():
+			var is_guard := moves[i].move_kind == MoveDefinition.MoveKind.GUARD
+			if key == KEY_2 and is_guard:
+				key = KEY_3 + i
+				break
+			if key != KEY_2 and not is_guard and moves[i].energy_cost <= me.current_energy and moves[i].damage > damage:
+				key = KEY_3 + i
+				damage = moves[i].damage
+		press(key)
+
+
+func run() -> void:
+	change_scene_to_packed(MAIN)
+	await process_frame
+	await process_frame
+	main = current_scene
+	player = main.player
+	battle = main.battle
+	var encounters := main.find_children("*", "EncounterTrigger", true, false)
+	for encounter: EncounterTrigger in encounters:
+		encounter.wander_enabled = false
+	await physics_frame
+	await physics_frame
+
+	# What can be reached while the gate is closed, and after it opens.
+	var fox: EncounterTrigger = main.get_node("EncounterTrigger")
+	var turtle: EncounterTrigger = main.get_node("WorldSort/SlowWildEncounter")
+	var boss: EncounterTrigger = main.get_node("FinalEncounter")
+	var station: RepairStation = main.get_node("RepairStation")
+	var gate: Gate = main.get_node("Gate")
+	var closed := explore()
+	for area: Node2D in [main.get_node("Scrap"), main.get_node("Scrap2"), main.get_node("Scrap3"), fox, turtle, station]:
+		check(reaches(closed, area), "%s cannot be reached" % area.name)
+	check(not reaches(closed, boss), "The boss can be reached while the gate is closed")
+	check(closed.keys().all(func(cell: Vector2) -> bool: return GROUND.has_point(cell)), "The player can leave the ground")
+	check(closed.keys().all(func(cell: Vector2) -> bool: return cell.x < gate.global_position.x), "There is a way around the gate")
+	for spot: Vector2 in [Vector2(512, 80), Vector2(448, 512), Vector2(96, 544), Vector2(624, 208), Vector2(360, 112), Vector2(840, 496)]:
+		check(player.is_position_blocked_by_map(spot), "Water, ruins, car or building is walkable at %s" % spot)
+	gate.collision_shape.disabled = true
+	await physics_frame
+	await physics_frame
+	check(reaches(explore(), boss), "The boss cannot be reached through the open gate")
+	gate.collision_shape.disabled = false
+	await physics_frame
+	await physics_frame
+
+	# The camera belongs to the player and never shows past the ground.
+	var camera: Camera2D = player.get_node("Camera2D")
+	check(root.get_camera_2d() == camera, "Another camera took over")
+	check(Rect2(camera.limit_left, camera.limit_top, camera.limit_right - camera.limit_left, camera.limit_bottom - camera.limit_top) == GROUND, "Camera limits do not match the ground")
+
+	# Play the whole route. Faster steps only keep the test short.
+	player.move_duration = 0.03
+	await walk_to(main.get_node("Scrap"))
+	check(main.module_inventory.get_count() == 1, "Engine not collected")
+	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
+	await walk_to(fox)
+	fight()
+	battle.capture_button.pressed.emit()
+	battle.continue_button.pressed.emit()
+	check(main.scrapture_party.size() == 2, "Fast Wild not captured")
+	await walk_to(main.get_node("Scrap3"))
+	main.inventory_screen.equip_requested.emit(main.module_inventory.modules[0])
+	check(main.starter_scrapture.equipped_modules.size() == 2, "Engine and Armor Plate not equipped")
+	await walk_to(turtle)
+	fight()
+	battle.salvage_button.pressed.emit()
+	battle.continue_button.pressed.emit()
+	check(gate.is_open, "Two wins did not open the gate")
+	await walk_to(main.get_node("Scrap2"))
+	check(main.scrap_count == 3, "Pickups collected: %d" % main.scrap_count)
+	await walk_to(station)
+	for member: ScraptureRuntime in main.scrapture_party:
+		check(member.current_health == member.get_final_max_health(), "Station did not heal the party")
+	await walk_to(boss)
+	fight()
+	battle.continue_button.pressed.emit()
+	check(main.boss_defeated and main.end_screen.visible, "No ending after the boss")
+	main.end_screen.play_again_button.pressed.emit()
+	await process_frame
+	await process_frame
+	check(current_scene != main and current_scene.battles_won == 0 and current_scene.has_node("Scrap"), "Restart is not a fresh game")
+	if not failed:
+		print("PASS: map reachability and the full route from start to restart")
+	quit(1 if failed else 0)

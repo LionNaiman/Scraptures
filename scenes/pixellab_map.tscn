@@ -445,6 +445,66 @@ sources/0 = SubResource("TileSetAtlasSource_1o2ig")
 sources/1 = SubResource("TileSetAtlasSource_3d2fx")
 sources/2 = SubResource("TileSetAtlasSource_385ei")
 
+[sub_resource type="RectangleShape2D" id="Block_Water1"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Block_Water2"]
+size = Vector2(224, 96)
+
+[sub_resource type="RectangleShape2D" id="Block_Water3"]
+size = Vector2(192, 64)
+
+[sub_resource type="RectangleShape2D" id="Block_Water4"]
+size = Vector2(128, 224)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins1"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins2"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins3"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins4"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins5"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Block_Ruins6"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Block_Car"]
+size = Vector2(68, 41)
+
+[sub_resource type="RectangleShape2D" id="Block_BuildingFront"]
+size = Vector2(72, 69)
+
+[sub_resource type="RectangleShape2D" id="Block_BuildingBack"]
+size = Vector2(84, 90)
+
+[sub_resource type="RectangleShape2D" id="Block_Flowers"]
+size = Vector2(64, 44)
+
+[sub_resource type="RectangleShape2D" id="Block_EdgeLeft"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="Block_EdgeRight"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="Block_EdgeTop"]
+size = Vector2(1312, 32)
+
+[sub_resource type="RectangleShape2D" id="Block_EdgeBottom"]
+size = Vector2(1312, 32)
+
+[sub_resource type="RectangleShape2D" id="Block_BarrierNorth"]
+size = Vector2(32, 288)
+
+[sub_resource type="RectangleShape2D" id="Block_BarrierSouth"]
+size = Vector2(32, 288)
+
 [node name="Untitled Map" type="Node2D" unique_id=516475043]
 y_sort_enabled = true
 script = ExtResource("Script_builder")
@@ -454,7 +514,6 @@ metadata/pixellab_version = "2.1.0"
 [node name="Inpaint Overlays" type="Node2D" parent="." unique_id=1593042001]
 
 [node name="Inpaint Overlay 1" type="Sprite2D" parent="Inpaint Overlays" unique_id=696999016]
-z_index = 1
 position = Vector2(192, 80)
 texture = ExtResource("Texture_overlay_0_24")
 centered = false
@@ -466,73 +525,73 @@ metadata/pixellab_source = "{\"id\":0,\"filename\":\"overlay-0.png\",\"type\":\"
 y_sort_enabled = true
 
 [node name="Object 0 1" type="StaticBody2D" parent="Objects" unique_id=1471780231]
-z_index = 1
-position = Vector2(31, 298)
+position = Vector2(31, 376.78)
 metadata/pixellab_id = "e6adf19f-7da9-4126-91ac-b007652cd527"
 metadata/pixellab_source = "{\"id\":\"e6adf19f-7da9-4126-91ac-b007652cd527\",\"name\":\"Object 0\",\"filename\":\"e6adf19f-7da9-4126-91ac-b007652cd527.png\",\"boundingBox\":{\"x\":-1,\"y\":266,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":22.0,\"y\":342.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:55:09.750Z\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 1" unique_id=1749162114]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_0_0")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 1" unique_id=1706495201]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_0")
 
 [node name="Object 0 2" type="StaticBody2D" parent="Objects" unique_id=1670122079]
-z_index = 1
-position = Vector2(290, 220)
+position = Vector2(290, 298.78)
 metadata/pixellab_id = "e6adf19f-7da9-4126-91ac-b007652cd527"
 metadata/pixellab_source = "{\"id\":\"e6adf19f-7da9-4126-91ac-b007652cd527\",\"name\":\"Object 0\",\"filename\":\"e6adf19f-7da9-4126-91ac-b007652cd527.png\",\"boundingBox\":{\"x\":-1,\"y\":266,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":22.0,\"y\":342.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:55:09.750Z\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 2" unique_id=822593104]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_0_0")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 2" unique_id=59600564]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_0")
 
 [node name="Object 0 (Copy) 2" type="StaticBody2D" parent="Objects" unique_id=424516058]
-z_index = 1
-position = Vector2(146, 449)
+position = Vector2(146, 527.78)
 metadata/pixellab_id = "04389aa5-6b51-4a9b-8adb-7d23486ef20d"
 metadata/pixellab_source = "{\"id\":\"04389aa5-6b51-4a9b-8adb-7d23486ef20d\",\"name\":\"Object 0 (Copy)\",\"filename\":\"04389aa5-6b51-4a9b-8adb-7d23486ef20d.png\",\"boundingBox\":{\"x\":114,\"y\":417,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":137.0,\"y\":493.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:59:31.881Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy) 2" unique_id=1361006472]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_1_1")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy) 2" unique_id=1842293065]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_1")
 
 [node name="Object 0 (Copy 3) 4" type="StaticBody2D" parent="Objects" unique_id=1410562462]
-z_index = 1
-position = Vector2(382, -14)
+position = Vector2(382, 64.78)
 metadata/pixellab_id = "23e0dbc8-566c-4296-9210-98db9d2cadd1"
 metadata/pixellab_source = "{\"id\":\"23e0dbc8-566c-4296-9210-98db9d2cadd1\",\"name\":\"Object 0 (Copy 3)\",\"filename\":\"23e0dbc8-566c-4296-9210-98db9d2cadd1.png\",\"boundingBox\":{\"x\":350,\"y\":-46,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":373.0,\"y\":30.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:59:40.452Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 3) 4" unique_id=1795538061]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_3_3")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 3) 4" unique_id=1423968357]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_3")
 
 [node name="Object 0 (Copy 4) 5" type="StaticBody2D" parent="Objects" unique_id=1077426812]
-z_index = 1
-position = Vector2(213, 11)
+position = Vector2(213, 89.78)
 metadata/pixellab_id = "5ddb8d4b-6c02-4a18-9d00-3dd1788be006"
 metadata/pixellab_source = "{\"id\":\"5ddb8d4b-6c02-4a18-9d00-3dd1788be006\",\"name\":\"Object 0 (Copy 4)\",\"filename\":\"5ddb8d4b-6c02-4a18-9d00-3dd1788be006.png\",\"boundingBox\":{\"x\":181,\"y\":-21,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":204.0,\"y\":55.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:59:45.872Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 4) 5" unique_id=1379365114]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_4_4")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 4) 5" unique_id=1932409320]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_4")
 
 [node name="Object 0 (Copy 5) 6" type="StaticBody2D" parent="Objects" unique_id=1453701113]
@@ -551,241 +610,241 @@ position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_5")
 
 [node name="Object 0 (Copy 6) 7" type="StaticBody2D" parent="Objects" unique_id=832555084]
-z_index = 1
-position = Vector2(442, 558)
+position = Vector2(442, 636.78)
 metadata/pixellab_id = "b7b65d37-1ced-4926-a2f3-3a6d295246d9"
 metadata/pixellab_source = "{\"id\":\"b7b65d37-1ced-4926-a2f3-3a6d295246d9\",\"name\":\"Object 0 (Copy 6)\",\"filename\":\"b7b65d37-1ced-4926-a2f3-3a6d295246d9.png\",\"boundingBox\":{\"x\":410,\"y\":526,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":433.0,\"y\":602.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:59:55.022Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 6) 7" unique_id=737228128]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_6_6")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 6) 7" unique_id=1383639467]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_6")
 
 [node name="Object 0 (Copy 7) 8" type="StaticBody2D" parent="Objects" unique_id=1782552734]
-z_index = 1
-position = Vector2(480, 118)
+position = Vector2(480, 196.78)
 metadata/pixellab_id = "9de1e574-4616-49d8-ac54-db78c0a2f0c1"
 metadata/pixellab_source = "{\"id\":\"9de1e574-4616-49d8-ac54-db78c0a2f0c1\",\"name\":\"Object 0 (Copy 7)\",\"filename\":\"9de1e574-4616-49d8-ac54-db78c0a2f0c1.png\",\"boundingBox\":{\"x\":448,\"y\":86,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":471.0,\"y\":162.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T15:59:58.663Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 7) 8" unique_id=1102676588]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_7_7")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 7) 8" unique_id=407870961]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_7")
 
 [node name="Object 0 (Copy 8) 9" type="StaticBody2D" parent="Objects" unique_id=1696268438]
-z_index = 1
-position = Vector2(720, 43)
+position = Vector2(720, 121.78)
 metadata/pixellab_id = "928f69e4-31c7-4ac5-b0e3-1e68ef64da44"
 metadata/pixellab_source = "{\"id\":\"928f69e4-31c7-4ac5-b0e3-1e68ef64da44\",\"name\":\"Object 0 (Copy 8)\",\"filename\":\"928f69e4-31c7-4ac5-b0e3-1e68ef64da44.png\",\"boundingBox\":{\"x\":688,\"y\":11,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":711.0,\"y\":87.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-24T16:02:29.408Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 8) 9" unique_id=295718365]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_8_8")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 8) 9" unique_id=1211760183]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_8")
 
 [node name="Object 0 (Copy 9) 10" type="StaticBody2D" parent="Objects" unique_id=681439054]
-z_index = 1
-position = Vector2(706, 214)
+position = Vector2(706, 292.78)
 metadata/pixellab_id = "8879c22d-d243-4413-9e38-ac69049589b9"
 metadata/pixellab_source = "{\"id\":\"8879c22d-d243-4413-9e38-ac69049589b9\",\"name\":\"Object 0 (Copy 9)\",\"filename\":\"8879c22d-d243-4413-9e38-ac69049589b9.png\",\"boundingBox\":{\"x\":674,\"y\":182,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":697.0,\"y\":258.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:08.062Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 9) 10" unique_id=96506552]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_9_9")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 9) 10" unique_id=1499795355]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_9")
 
 [node name="Object 0 (Copy 10) 11" type="StaticBody2D" parent="Objects" unique_id=2143077549]
-z_index = 1
-position = Vector2(647, 357)
+position = Vector2(647, 435.78)
 metadata/pixellab_id = "0a99428b-0f3b-4837-a83f-50bc40b0e5f7"
 metadata/pixellab_source = "{\"id\":\"0a99428b-0f3b-4837-a83f-50bc40b0e5f7\",\"name\":\"Object 0 (Copy 10)\",\"filename\":\"0a99428b-0f3b-4837-a83f-50bc40b0e5f7.png\",\"boundingBox\":{\"x\":615,\"y\":325,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":638.0,\"y\":401.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:24.764Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 10) 11" unique_id=1193238545]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_10_10")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 10) 11" unique_id=864377796]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_10")
 
 [node name="Object 0 (Copy 11) 12" type="StaticBody2D" parent="Objects" unique_id=856088662]
-z_index = 1
-position = Vector2(859, 112)
+position = Vector2(859, 190.78)
 metadata/pixellab_id = "6b20c175-5975-4bb3-8497-2fe4a6738f1f"
 metadata/pixellab_source = "{\"id\":\"6b20c175-5975-4bb3-8497-2fe4a6738f1f\",\"name\":\"Object 0 (Copy 11)\",\"filename\":\"6b20c175-5975-4bb3-8497-2fe4a6738f1f.png\",\"boundingBox\":{\"x\":827,\"y\":80,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":850.0,\"y\":156.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:34.145Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 11) 12" unique_id=419352082]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_11_11")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 11) 12" unique_id=1842573398]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_11")
 
 [node name="Object 0 (Copy 12) 13" type="StaticBody2D" parent="Objects" unique_id=2029107833]
-z_index = 1
-position = Vector2(1075, 73)
+position = Vector2(1075, 151.78)
 metadata/pixellab_id = "0d1b90ce-b7a7-4e89-858d-61a97e654837"
 metadata/pixellab_source = "{\"id\":\"0d1b90ce-b7a7-4e89-858d-61a97e654837\",\"name\":\"Object 0 (Copy 12)\",\"filename\":\"0d1b90ce-b7a7-4e89-858d-61a97e654837.png\",\"boundingBox\":{\"x\":1043,\"y\":41,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":1066.0,\"y\":117.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:35.778Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 12) 13" unique_id=94185229]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_12_12")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 12) 13" unique_id=108691005]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_12")
 
 [node name="Object 0 (Copy 13) 14" type="StaticBody2D" parent="Objects" unique_id=1295921260]
-z_index = 1
-position = Vector2(726, 501)
+position = Vector2(726, 579.78)
 metadata/pixellab_id = "f82ec594-b763-4d73-a7e3-4fb2d610c599"
 metadata/pixellab_source = "{\"id\":\"f82ec594-b763-4d73-a7e3-4fb2d610c599\",\"name\":\"Object 0 (Copy 13)\",\"filename\":\"f82ec594-b763-4d73-a7e3-4fb2d610c599.png\",\"boundingBox\":{\"x\":694,\"y\":469,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":717.0,\"y\":545.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:36.795Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 13) 14" unique_id=1096635638]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_13_13")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 13) 14" unique_id=162420092]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_13")
 
 [node name="Object 0 (Copy 14) 15" type="StaticBody2D" parent="Objects" unique_id=1746773123]
-z_index = 1
-position = Vector2(865, 340)
+position = Vector2(865, 418.78)
 metadata/pixellab_id = "911ab8cc-e09d-4049-9d67-aab70f4a1364"
 metadata/pixellab_source = "{\"id\":\"911ab8cc-e09d-4049-9d67-aab70f4a1364\",\"name\":\"Object 0 (Copy 14)\",\"filename\":\"911ab8cc-e09d-4049-9d67-aab70f4a1364.png\",\"boundingBox\":{\"x\":833,\"y\":308,\"width\":81,\"height\":101},\"groundBounds\":{\"x\":856.0,\"y\":384.0,\"width\":35.0,\"height\":25.0},\"layer\":1,\"visible\":true,\"locked\":false,\"description\":\"simple top-down 2D pixel art of a blooming tree in a post-apocalyptic wasteland\",\"metadata\":{\"lastEdited\":\"2026-09-24T15:55:10.478707\",\"generatedAt\":\"2026-09-25T15:45:37.478Z\",\"duplicatedFromObjectId\":\"e6adf19f-7da9-4126-91ac-b007652cd527\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 14) 15" unique_id=65473889]
+position = Vector2(0, -78.78)
 texture = ExtResource("Texture_object_14_14")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 14) 15" unique_id=1641044302]
-position = Vector2(40.5, 78.78)
+position = Vector2(40.5, 0)
 shape = SubResource("ObjectShape_14")
 
 [node name="Object 0 17" type="StaticBody2D" parent="Objects" unique_id=1753182849]
-z_index = 17
-position = Vector2(400, 261)
+position = Vector2(400, 276)
 metadata/pixellab_id = "a66c066f-220d-412c-a580-1fd61c8c1f1d"
 metadata/pixellab_source = "{\"id\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\",\"name\":\"Object 0\",\"filename\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d.png\",\"boundingBox\":{\"x\":367.5,\"y\":229,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":371.5,\"y\":245.0,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:05:51.615Z\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 17" unique_id=1379343932]
+position = Vector2(0, -15)
 texture = ExtResource("Texture_object_16_16")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 17" unique_id=1908434318]
-position = Vector2(13, 15)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_16")
 
 [node name="Object 0 (Copy 15) 18" type="StaticBody2D" parent="Objects" unique_id=1642264606]
-z_index = 17
-position = Vector2(612, 455)
+position = Vector2(612, 470)
 metadata/pixellab_id = "a6b34564-9ea9-4f89-a12b-76f319248c3e"
 metadata/pixellab_source = "{\"id\":\"a6b34564-9ea9-4f89-a12b-76f319248c3e\",\"name\":\"Object 0 (Copy 15)\",\"filename\":\"a6b34564-9ea9-4f89-a12b-76f319248c3e.png\",\"boundingBox\":{\"x\":580,\"y\":423,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":584.0,\"y\":439.0,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:15.616Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 15) 18" unique_id=275209029]
+position = Vector2(0, -15)
 texture = ExtResource("Texture_object_17_17")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 15) 18" unique_id=182586148]
-position = Vector2(13.5, 15)
+position = Vector2(13.5, 0)
 shape = SubResource("ObjectShape_17")
 
 [node name="Object 0 (Copy 16) 19" type="StaticBody2D" parent="Objects" unique_id=1696588705]
-z_index = 17
-position = Vector2(678, 202)
+position = Vector2(678, 216.5)
 metadata/pixellab_id = "d3d27046-d6bd-4990-a1c2-2b3bc7421a87"
 metadata/pixellab_source = "{\"id\":\"d3d27046-d6bd-4990-a1c2-2b3bc7421a87\",\"name\":\"Object 0 (Copy 16)\",\"filename\":\"d3d27046-d6bd-4990-a1c2-2b3bc7421a87.png\",\"boundingBox\":{\"x\":645.5,\"y\":169.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":649.5,\"y\":185.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:20.002Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 16) 19" unique_id=1578496848]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_18_18")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 16) 19" unique_id=1459853762]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_18")
 
 [node name="Object 0 (Copy 17) 20" type="StaticBody2D" parent="Objects" unique_id=1313130577]
-z_index = 17
-position = Vector2(583, 578)
+position = Vector2(583, 592.5)
 metadata/pixellab_id = "c22f5d91-20cd-48a2-9d48-c4650ffa4716"
 metadata/pixellab_source = "{\"id\":\"c22f5d91-20cd-48a2-9d48-c4650ffa4716\",\"name\":\"Object 0 (Copy 17)\",\"filename\":\"c22f5d91-20cd-48a2-9d48-c4650ffa4716.png\",\"boundingBox\":{\"x\":550.5,\"y\":545.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":554.5,\"y\":561.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:20.431Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 17) 20" unique_id=266694784]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_19_19")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 17) 20" unique_id=259760246]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_19")
 
 [node name="Object 0 (Copy 18) 21" type="StaticBody2D" parent="Objects" unique_id=492883200]
-z_index = 17
-position = Vector2(682, 64)
+position = Vector2(682, 78.5)
 metadata/pixellab_id = "a67e2d80-bad2-4c05-87bf-a8066440baf3"
 metadata/pixellab_source = "{\"id\":\"a67e2d80-bad2-4c05-87bf-a8066440baf3\",\"name\":\"Object 0 (Copy 18)\",\"filename\":\"a67e2d80-bad2-4c05-87bf-a8066440baf3.png\",\"boundingBox\":{\"x\":649.5,\"y\":31.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":653.5,\"y\":47.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:20.602Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 18) 21" unique_id=444610392]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_20_20")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 18) 21" unique_id=345340416]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_20")
 
 [node name="Object 0 (Copy 19) 22" type="StaticBody2D" parent="Objects" unique_id=188798454]
-z_index = 17
-position = Vector2(864, 274)
+position = Vector2(864, 288.5)
 metadata/pixellab_id = "79a3d23d-315a-47e0-905e-f53e1e289c5d"
 metadata/pixellab_source = "{\"id\":\"79a3d23d-315a-47e0-905e-f53e1e289c5d\",\"name\":\"Object 0 (Copy 19)\",\"filename\":\"79a3d23d-315a-47e0-905e-f53e1e289c5d.png\",\"boundingBox\":{\"x\":831.5,\"y\":241.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":835.5,\"y\":257.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:20.764Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 19) 22" unique_id=959180485]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_21_21")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 19) 22" unique_id=12182942]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_21")
 
 [node name="Object 0 (Copy 20) 23" type="StaticBody2D" parent="Objects" unique_id=2075507706]
-z_index = 17
-position = Vector2(871, 603)
+position = Vector2(871, 617.5)
 metadata/pixellab_id = "75305e41-d97c-46a6-9c4e-424729cead25"
 metadata/pixellab_source = "{\"id\":\"75305e41-d97c-46a6-9c4e-424729cead25\",\"name\":\"Object 0 (Copy 20)\",\"filename\":\"75305e41-d97c-46a6-9c4e-424729cead25.png\",\"boundingBox\":{\"x\":838.5,\"y\":570.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":842.5,\"y\":586.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:20.917Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 20) 23" unique_id=992033533]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_22_22")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 20) 23" unique_id=1129621628]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_22")
 
 [node name="Object 0 (Copy 21) 24" type="StaticBody2D" parent="Objects" unique_id=1233132866]
-z_index = 17
-position = Vector2(297, 581)
+position = Vector2(297, 595.5)
 metadata/pixellab_id = "25c4c644-a5a4-4b7f-9182-afa2db7fa0f4"
 metadata/pixellab_source = "{\"id\":\"25c4c644-a5a4-4b7f-9182-afa2db7fa0f4\",\"name\":\"Object 0 (Copy 21)\",\"filename\":\"25c4c644-a5a4-4b7f-9182-afa2db7fa0f4.png\",\"boundingBox\":{\"x\":264.5,\"y\":548.5,\"width\":27,\"height\":21},\"groundBounds\":{\"x\":268.5,\"y\":564.5,\"width\":20.0,\"height\":5.0},\"layer\":17,\"visible\":true,\"locked\":false,\"description\":\"a pile of post apocalyptic metal scraps\",\"metadata\":{\"generatedAt\":\"2026-09-25T16:06:23.311Z\",\"duplicatedFromObjectId\":\"a66c066f-220d-412c-a580-1fd61c8c1f1d\"},\"isProgress\":false}"
 
 [node name="Visual" type="Sprite2D" parent="Objects/Object 0 (Copy 21) 24" unique_id=1966902356]
+position = Vector2(0, -14.5)
 texture = ExtResource("Texture_object_23_23")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Object 0 (Copy 21) 24" unique_id=267293620]
-position = Vector2(13, 14.5)
+position = Vector2(13, 0)
 shape = SubResource("ObjectShape_23")
 
 [node name="Gameplay" type="Node2D" parent="." unique_id=323075276]
@@ -793,6 +852,7 @@ position = Vector2(16, 16)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1585120369]
 position = Vector2(656, 352)
+enabled = false
 
 [node name="Tile Layers" type="Node2D" parent="." unique_id=2002963129]
 z_index = -1
@@ -802,3 +862,162 @@ editor_description = "PixelLab ground terrain. All terrain pairs share this nati
 tile_map_data = PackedByteArray("AAABAAEAAAACAAEAAAACAAEAAAACAAEAAAADAAEAAAACAAEAAAAEAAEAAAACAAEAAAAFAAEAAAACAAEAAAAGAAEAAAACAAEAAAAHAAEAAAACAAEAAAAIAAEAAAACAAEAAAAJAAEAAAACAAEAAAAKAAEAAAACAAEAAAALAAEAAAACAAEAAAAMAAEAAAACAAEAAAANAAEAAAACAAEAAAAOAAEAAAACAAEAAAASAAEAAAACAAEAAAATAAEAAAACAAEAAAAUAAEAAAACAAEAAAAVAAEAAAACAAEAAAAWAAEAAAACAAEAAAAXAAEAAAACAAEAAAAYAAEAAAACAAEAAAAZAAEAAAACAAEAAAAaAAEAAAACAAEAAAAbAAEAAAACAAEAAAAcAAEAAAACAAEAAAAdAAEAAAACAAEAAAAeAAEAAAACAAEAAAAfAAEAAAACAAEAAAAgAAEAAAACAAEAAAAhAAEAAAACAAEAAAAiAAEAAAACAAEAAAAjAAEAAAACAAEAAAAkAAEAAAACAAEAAAAlAAEAAAACAAEAAAAmAAEAAAACAAEAAAAnAAEAAAACAAEAAAAoAAEAAAACAAEAAAABAAIAAAACAAEAAAACAAIAAAADAAEAAAADAAIAAAABAAIAAAAEAAIAAAABAAIAAAAFAAIAAAABAAIAAAAGAAIAAAABAAIAAAAHAAIAAAACAAIAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAACAAEAAAAUAAIAAAACAAEAAAAVAAIAAAACAAEAAAAWAAIAAAACAAEAAAAXAAIAAAACAAEAAAAYAAIAAAACAAEAAAAZAAIAAAACAAEAAAAaAAIAAAACAAEAAAAbAAIAAAACAAEAAAAcAAIAAAACAAEAAAAdAAIAAAACAAEAAAAeAAIAAAACAAEAAAAfAAIAAAACAAEAAAAgAAIAAAACAAEAAAAhAAIAAAACAAEAAAAiAAIAAAACAAEAAAAjAAIAAAACAAEAAAAkAAIAAAACAAEAAAAlAAIAAAACAAEAAAAmAAIAAAACAAEAAAAnAAIAAAACAAEAAAAoAAIAAAACAAEAAAABAAMAAAACAAEAAAACAAMAAAADAAIAAAADAAMAAAAAAAMAAAAEAAMAAAAAAAMAAAAFAAMAAAAAAAMAAAAGAAMAAAAAAAMAAAAHAAMAAAABAAAAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAASAAMAAAACAAEAAAATAAMAAAACAAEAAAAUAAMAAAACAAEAAAAVAAMAAAACAAEAAAAWAAMAAAACAAEAAAAXAAMAAAACAAEAAAAYAAMAAAACAAEAAAAZAAMAAAACAAEAAAAaAAMAAAACAAEAAAAbAAMAAAACAAEAAAAcAAMAAAACAAEAAAAdAAMAAAACAAEAAAAeAAMAAAACAAEAAAAfAAMAAAACAAEAAAAgAAMAAAACAAEAAAAhAAMAAAADAAEAAAAiAAMAAAABAAIAAAAjAAMAAAABAAIAAAAkAAMAAAACAAIAAAAlAAMAAAACAAEAAAAmAAMAAAACAAEAAAAnAAMAAAACAAEAAAAoAAMAAAACAAEAAAABAAQAAAACAAEAAAACAAQAAAACAAAAAAADAAQAAAADAAAAAAAEAAQAAAADAAAAAAAFAAQAAAADAAAAAAAGAAQAAAADAAAAAAAHAAQAAAABAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAADAAEAAAASAAQAAAABAAIAAAATAAQAAAABAAIAAAAUAAQAAAABAAIAAAAVAAQAAAACAAIAAAAWAAQAAAACAAEAAAAXAAQAAAACAAEAAAAYAAQAAAACAAEAAAAZAAQAAAACAAEAAAAaAAQAAAACAAEAAAAbAAQAAAACAAEAAAAcAAQAAAACAAEAAAAdAAQAAAACAAEAAAAeAAQAAAACAAEAAAAfAAQAAAACAAEAAAAgAAQAAAACAAEAAAAhAAQAAAADAAIAAAAiAAQAAAABAAMAAAAjAAQAAAADAAAAAAAkAAQAAAABAAEAAAAlAAQAAAACAAEAAAAmAAQAAAACAAEAAAAnAAQAAAACAAEAAAAoAAQAAAACAAEAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAADAAIAAAASAAUAAAAAAAMAAAATAAUAAAAAAAMAAAAUAAUAAAAAAAMAAAAVAAUAAAABAAAAAAAWAAUAAAACAAEAAAAXAAUAAAACAAEAAAAYAAUAAAACAAEAAAAZAAUAAAACAAEAAAAaAAUAAAACAAEAAAAbAAUAAAACAAEAAAAcAAUAAAACAAEAAAAdAAUAAAACAAEAAAAeAAUAAAACAAEAAAAfAAUAAAACAAEAAAAgAAUAAAACAAEAAAAhAAUAAAADAAIAAAAiAAUAAAABAAAAAAAjAAUAAAACAAEAAAAkAAUAAAACAAEAAAAlAAUAAAACAAEAAAAmAAUAAAACAAEAAAAnAAUAAAACAAEAAAAoAAUAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAADAAIAAAASAAYAAAAAAAMAAAATAAYAAAAAAAMAAAAUAAYAAAAAAAMAAAAVAAYAAAABAAAAAAAWAAYAAAACAAEAAAAXAAYAAAACAAEAAAAYAAYAAAACAAEAAAAbAAYAAAACAAEAAAAcAAYAAAACAAEAAAAdAAYAAAACAAEAAAAeAAYAAAACAAEAAAAfAAYAAAACAAEAAAAgAAYAAAACAAEAAAAhAAYAAAACAAAAAAAiAAYAAAABAAEAAAAjAAYAAAACAAEAAAAkAAYAAAACAAEAAAAlAAYAAAACAAEAAAAmAAYAAAACAAEAAAAnAAYAAAACAAEAAAAoAAYAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAADAAIAAAASAAcAAAAAAAMAAAATAAcAAAAAAAMAAAAUAAcAAAAAAAMAAAAVAAcAAAABAAAAAAAWAAcAAAACAAEAAAAXAAcAAAACAAEAAAAYAAcAAAACAAEAAAAbAAcAAAACAAEAAAAcAAcAAAACAAEAAAAdAAcAAAACAAEAAAAeAAcAAAACAAEAAAAfAAcAAAACAAEAAAAgAAcAAAACAAEAAAAhAAcAAAACAAEAAAAiAAcAAAACAAEAAAAjAAcAAAACAAEAAAAkAAcAAAACAAEAAAAlAAcAAAACAAEAAAAmAAcAAAACAAEAAAAnAAcAAAACAAEAAAAoAAcAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAACAAEAAAAQAAgAAAACAAEAAAARAAgAAAACAAAAAAASAAgAAAADAAAAAAATAAgAAAADAAAAAAAUAAgAAAADAAAAAAAVAAgAAAABAAEAAAAWAAgAAAACAAEAAAAXAAgAAAACAAEAAAAYAAgAAAACAAEAAAAbAAgAAAACAAEAAAAcAAgAAAACAAEAAAAdAAgAAAACAAEAAAAeAAgAAAACAAEAAAAfAAgAAAACAAEAAAAgAAgAAAACAAEAAAAhAAgAAAACAAEAAAAiAAgAAAACAAEAAAAjAAgAAAACAAEAAAAkAAgAAAACAAEAAAAlAAgAAAACAAEAAAAmAAgAAAACAAEAAAAnAAgAAAACAAEAAAAoAAgAAAACAAEAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAACAAEAAAAQAAkAAAACAAEAAAARAAkAAAACAAEAAAASAAkAAAACAAEAAAATAAkAAAACAAEAAAAUAAkAAAACAAEAAAAVAAkAAAACAAEAAAAWAAkAAAACAAEAAAAXAAkAAAACAAEAAAAYAAkAAAACAAEAAAAbAAkAAAACAAEAAAAcAAkAAAACAAEAAAAdAAkAAAACAAEAAAAeAAkAAAACAAEAAAAfAAkAAAACAAEAAAAgAAkAAAACAAEAAAAhAAkAAAACAAEAAAAiAAkAAAACAAEAAAAjAAkAAAACAAEAAAAkAAkAAAACAAEAAAAlAAkAAAACAAEAAAAmAAkAAAACAAEAAAAnAAkAAAACAAEAAAAoAAkAAAACAAEAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAEAAAAGAAsAAAACAAEAAAABAAwAAAACAAEAAAACAAwAAAACAAEAAAADAAwAAAACAAEAAAAEAAwAAAACAAEAAAAFAAwAAAACAAEAAAAGAAwAAAACAAEAAAAGAA0AAAACAAEAAAAUAA0AAAACAAEAAAAVAA0AAAACAAEAAAAWAA0AAAACAAEAAAAXAA0AAAACAAEAAAAYAA0AAAACAAEAAAAZAA0AAAACAAEAAAAaAA0AAAACAAEAAAAbAA0AAAACAAEAAAAcAA0AAAACAAEAAAAdAA0AAAACAAEAAAAeAA0AAAACAAEAAAAfAA0AAAACAAEAAAAgAA0AAAACAAEAAAAkAA0AAAACAAEAAAAlAA0AAAACAAEAAAAmAA0AAAACAAEAAAAnAA0AAAACAAEAAAAoAA0AAAACAAEAAAAGAA4AAAACAAEAAAAUAA4AAAACAAEAAAAVAA4AAAACAAEAAAAWAA4AAAACAAEAAAAXAA4AAAACAAEAAAAYAA4AAAACAAEAAAAZAA4AAAACAAEAAAAaAA4AAAACAAEAAAAbAA4AAAACAAEAAAAcAA4AAAACAAEAAAAdAA4AAAACAAEAAAAeAA4AAAACAAEAAAAfAA4AAAACAAEAAAAgAA4AAAACAAEAAAAkAA4AAAACAAEAAAAlAA4AAAACAAEAAAAmAA4AAAACAAEAAAAnAA4AAAACAAEAAAAoAA4AAAACAAEAAAAGAA8AAAACAAEAAAAUAA8AAAACAAEAAAAVAA8AAAACAAEAAAAWAA8AAAACAAEAAAAXAA8AAAACAAEAAAAYAA8AAAACAAEAAAAZAA8AAAACAAEAAAAaAA8AAAACAAEAAAAbAA8AAAACAAEAAAAcAA8AAAACAAEAAAAdAA8AAAACAAEAAAAeAA8AAAACAAEAAAAfAA8AAAACAAEAAAAgAA8AAAACAAEAAAAkAA8AAAACAAEAAAAlAA8AAAACAAEAAAAmAA8AAAACAAEAAAAnAA8AAAACAAEAAAAoAA8AAAACAAEAAAAGABAAAAACAAEAAAAUABAAAAACAAEAAAAVABAAAAACAAEAAAAWABAAAAACAAEAAAAXABAAAAACAAEAAAAYABAAAAACAAEAAAAZABAAAAACAAEAAAAaABAAAAACAAEAAAAbABAAAAACAAEAAAAcABAAAAACAAEAAAAdABAAAAACAAEAAAAeABAAAAACAAEAAAAfABAAAAACAAEAAAAgABAAAAACAAEAAAAkABAAAAACAAEAAAAlABAAAAACAAEAAAAmABAAAAACAAEAAAAnABAAAAACAAEAAAAoABAAAAACAAEAAAAGABEAAAACAAEAAAAUABEAAAACAAEAAAAVABEAAAADAAEAAAAWABEAAAACAAIAAAAXABEAAAACAAEAAAAYABEAAAACAAEAAAAZABEAAAACAAEAAAAaABEAAAACAAEAAAAbABEAAAACAAEAAAAcABEAAAACAAEAAAAdABEAAAACAAEAAAAeABEAAAACAAEAAAAfABEAAAACAAEAAAAgABEAAAACAAEAAAAkABEAAAACAAEAAAAlABEAAAACAAEAAAAmABEAAAACAAEAAAAnABEAAAACAAEAAAAoABEAAAACAAEAAAAGABIAAAACAAEAAAAUABIAAAADAAEAAAAVABIAAAADAAMAAAAWABIAAAABAAAAAAAXABIAAAACAAEAAAAYABIAAAACAAEAAAAZABIAAAACAAEAAAAaABIAAAACAAEAAAAbABIAAAACAAEAAAAcABIAAAACAAEAAAAdABIAAAACAAEAAAAeABIAAAACAAEAAAAfABIAAAACAAEAAAAgABIAAAACAAEAAAAkABIAAAACAAEAAAAlABIAAAACAAEAAAAmABIAAAACAAEAAAAnABIAAAACAAEAAAAoABIAAAACAAEAAAAGABMAAAACAAEAAAAHABMAAAACAAEAAAAIABMAAAACAAEAAAAJABMAAAACAAEAAAAKABMAAAACAAEAAAALABMAAAACAAEAAAAMABMAAAACAAEAAAANABMAAAACAAEAAAAOABMAAAACAAEAAAAPABMAAAACAAEAAAAQABMAAAACAAEAAAATABMAAAACAAEAAAAUABMAAAACAAAAAAAVABMAAAADAAAAAAAWABMAAAABAAEAAAAXABMAAAACAAEAAAAYABMAAAACAAEAAAAZABMAAAACAAEAAAAaABMAAAACAAEAAAAbABMAAAACAAEAAAAcABMAAAACAAEAAAAdABMAAAACAAEAAAAeABMAAAACAAEAAAAfABMAAAACAAEAAAAgABMAAAACAAEAAAAkABMAAAACAAEAAAAlABMAAAACAAEAAAAmABMAAAACAAEAAAAnABMAAAACAAEAAAAoABMAAAACAAEAAAAGABQAAAACAAEAAAAHABQAAAACAAEAAAAIABQAAAACAAEAAAAJABQAAAACAAEAAAAKABQAAAACAAEAAAALABQAAAACAAEAAAAMABQAAAACAAEAAAANABQAAAACAAEAAAAOABQAAAACAAEAAAAPABQAAAACAAEAAAAQABQAAAACAAEAAAARABQAAAACAAEAAAASABQAAAACAAEAAAATABQAAAACAAEAAAAUABQAAAACAAEAAAAVABQAAAACAAEAAAAWABQAAAACAAEAAAAXABQAAAACAAEAAAAYABQAAAACAAEAAAAZABQAAAACAAEAAAAaABQAAAACAAEAAAAbABQAAAACAAEAAAAcABQAAAACAAEAAAAdABQAAAACAAEAAAAeABQAAAACAAEAAAAfABQAAAACAAEAAAAgABQAAAACAAEAAAAhABQAAAACAAEAAAAiABQAAAACAAEAAAAjABQAAAACAAEAAAAkABQAAAACAAEAAAAlABQAAAACAAEAAAAmABQAAAACAAEAAAAnABQAAAACAAEAAAAoABQAAAACAAEAAAABABUAAAACAAEAAAACABUAAAACAAEAAAADABUAAAACAAEAAAAEABUAAAACAAEAAAAFABUAAAACAAEAAAAGABUAAAACAAEAAAAHABUAAAACAAEAAAAIABUAAAACAAEAAAAJABUAAAACAAEAAAAKABUAAAACAAEAAAALABUAAAACAAEAAAAMABUAAAACAAEAAAANABUAAAACAAEAAAAOABUAAAACAAEAAAAPABUAAAACAAEAAAAQABUAAAACAAEAAAARABUAAAACAAEAAAASABUAAAACAAEAAAATABUAAAACAAEAAAAUABUAAAACAAEAAAAVABUAAAACAAEAAAAWABUAAAACAAEAAAAXABUAAAACAAEAAAAYABUAAAACAAEAAAAZABUAAAACAAEAAAAaABUAAAACAAEAAAAbABUAAAACAAEAAAAcABUAAAACAAEAAAAdABUAAAACAAEAAAAeABUAAAACAAEAAAAfABUAAAACAAEAAAAgABUAAAACAAEAAAAhABUAAAACAAEAAAAiABUAAAACAAEAAAAjABUAAAACAAEAAAAkABUAAAACAAEAAAAlABUAAAACAAEAAAAmABUAAAACAAEAAAAnABUAAAACAAEAAAAoABUAAAACAAEAAAALAAUAAQABAAMAAAAMAAUAAQAAAAAAAAABAAYAAQABAAMAAAACAAYAAQADAAAAAAADAAYAAQADAAAAAAAEAAYAAQADAAAAAAAFAAYAAQADAAAAAAAGAAYAAQADAAAAAAAHAAYAAQADAAAAAAAIAAYAAQADAAAAAAAJAAYAAQADAAAAAAAKAAYAAQADAAAAAAALAAYAAQABAAEAAAAMAAYAAQADAAIAAAAZAAYAAQABAAMAAAAaAAYAAQAAAAAAAAABAAcAAQABAAAAAAADAAcAAQACAAEAAAAEAAcAAQACAAEAAAAFAAcAAQACAAEAAAAGAAcAAQACAAEAAAAHAAcAAQACAAEAAAAIAAcAAQACAAEAAAAJAAcAAQADAAEAAAAKAAcAAQABAAIAAAALAAcAAQABAAIAAAAMAAcAAQADAAMAAAAZAAcAAQABAAAAAAAaAAcAAQADAAIAAAABAAgAAQAAAAIAAAACAAgAAQABAAIAAAADAAgAAQABAAIAAAAEAAgAAQABAAIAAAAFAAgAAQABAAIAAAAGAAgAAQABAAIAAAAHAAgAAQACAAIAAAAIAAgAAQACAAEAAAAJAAgAAQADAAIAAAAZAAgAAQABAAAAAAAaAAgAAQADAAIAAAAHAAkAAQABAAAAAAAIAAkAAQACAAEAAAAJAAkAAQADAAIAAAAZAAkAAQABAAAAAAAaAAkAAQADAAIAAAAHAAoAAQABAAAAAAAIAAoAAQACAAEAAAAJAAoAAQACAAAAAAAKAAoAAQADAAAAAAALAAoAAQADAAAAAAAMAAoAAQADAAAAAAANAAoAAQADAAAAAAAOAAoAAQADAAAAAAAPAAoAAQADAAAAAAAQAAoAAQADAAAAAAARAAoAAQADAAAAAAASAAoAAQADAAAAAAATAAoAAQADAAAAAAAUAAoAAQADAAAAAAAVAAoAAQADAAAAAAAWAAoAAQADAAAAAAAXAAoAAQADAAAAAAAYAAoAAQADAAAAAAAZAAoAAQABAAEAAAAaAAoAAQACAAAAAAAbAAoAAQADAAAAAAAcAAoAAQADAAAAAAAdAAoAAQADAAAAAAAeAAoAAQADAAAAAAAfAAoAAQADAAAAAAAgAAoAAQADAAAAAAAhAAoAAQADAAAAAAAiAAoAAQADAAAAAAAjAAoAAQADAAAAAAAkAAoAAQADAAAAAAAlAAoAAQADAAAAAAAmAAoAAQADAAAAAAAnAAoAAQADAAAAAAAoAAoAAQADAAAAAAAHAAsAAQABAAAAAAAIAAsAAQACAAEAAAAJAAsAAQACAAEAAAAKAAsAAQACAAEAAAALAAsAAQACAAEAAAAMAAsAAQACAAEAAAANAAsAAQACAAEAAAAOAAsAAQACAAEAAAAPAAsAAQACAAEAAAAQAAsAAQACAAEAAAARAAsAAQACAAEAAAASAAsAAQACAAEAAAATAAsAAQACAAEAAAAUAAsAAQACAAEAAAAVAAsAAQACAAEAAAAWAAsAAQACAAEAAAAXAAsAAQACAAEAAAAYAAsAAQACAAEAAAAZAAsAAQACAAEAAAAaAAsAAQACAAEAAAAbAAsAAQACAAEAAAAcAAsAAQACAAEAAAAdAAsAAQACAAEAAAAeAAsAAQACAAEAAAAfAAsAAQACAAEAAAAgAAsAAQACAAEAAAAhAAsAAQACAAEAAAAiAAsAAQACAAEAAAAjAAsAAQACAAEAAAAkAAsAAQACAAEAAAAlAAsAAQACAAEAAAAmAAsAAQACAAEAAAAnAAsAAQACAAEAAAAoAAsAAQACAAEAAAAHAAwAAQABAAAAAAAIAAwAAQACAAEAAAAJAAwAAQADAAEAAAAKAAwAAQABAAIAAAALAAwAAQABAAIAAAAMAAwAAQABAAIAAAANAAwAAQABAAIAAAAOAAwAAQABAAIAAAAPAAwAAQABAAIAAAAQAAwAAQABAAIAAAARAAwAAQABAAIAAAASAAwAAQACAAIAAAATAAwAAQADAAEAAAAUAAwAAQABAAIAAAAVAAwAAQABAAIAAAAWAAwAAQABAAIAAAAXAAwAAQABAAIAAAAYAAwAAQABAAIAAAAZAAwAAQABAAIAAAAaAAwAAQABAAIAAAAbAAwAAQABAAIAAAAcAAwAAQABAAIAAAAdAAwAAQABAAIAAAAeAAwAAQABAAIAAAAfAAwAAQABAAIAAAAgAAwAAQABAAIAAAAhAAwAAQACAAIAAAAiAAwAAQACAAEAAAAjAAwAAQADAAEAAAAkAAwAAQABAAIAAAAlAAwAAQABAAIAAAAmAAwAAQABAAIAAAAnAAwAAQABAAIAAAAoAAwAAQABAAIAAAAHAA0AAQABAAAAAAAIAA0AAQACAAEAAAAJAA0AAQADAAIAAAASAA0AAQABAAAAAAATAA0AAQADAAIAAAAhAA0AAQABAAAAAAAiAA0AAQACAAEAAAAjAA0AAQADAAIAAAAHAA4AAQABAAAAAAAIAA4AAQACAAEAAAAJAA4AAQADAAIAAAASAA4AAQABAAAAAAATAA4AAQADAAIAAAAhAA4AAQABAAAAAAAiAA4AAQACAAEAAAAjAA4AAQADAAIAAAAHAA8AAQABAAAAAAAIAA8AAQACAAEAAAAJAA8AAQADAAIAAAASAA8AAQABAAAAAAATAA8AAQADAAIAAAAhAA8AAQABAAAAAAAiAA8AAQACAAEAAAAjAA8AAQADAAIAAAAHABAAAQABAAAAAAAIABAAAQACAAEAAAAJABAAAQADAAIAAAASABAAAQABAAAAAAATABAAAQADAAIAAAAhABAAAQABAAAAAAAiABAAAQACAAEAAAAjABAAAQADAAIAAAAHABEAAQABAAAAAAAIABEAAQACAAEAAAAJABEAAQADAAIAAAARABEAAQABAAMAAAASABEAAQABAAEAAAATABEAAQADAAIAAAAhABEAAQABAAAAAAAiABEAAQACAAEAAAAjABEAAQADAAIAAAAHABIAAQAAAAIAAAAIABIAAQABAAIAAAAJABIAAQADAAMAAAARABIAAQABAAAAAAASABIAAQADAAEAAAATABIAAQADAAMAAAAhABIAAQABAAAAAAAiABIAAQACAAEAAAAjABIAAQADAAIAAAARABMAAQAAAAIAAAASABMAAQADAAMAAAAhABMAAQAAAAIAAAAiABMAAQABAAIAAAAjABMAAQADAAMAAAAPAAEAAgABAAMAAAAQAAEAAgADAAAAAAARAAEAAgAAAAAAAAAPAAIAAgABAAAAAAAQAAIAAgACAAEAAAARAAIAAgADAAIAAAAPAAMAAgAAAAIAAAAQAAMAAgABAAIAAAARAAMAAgADAAMAAAABAA0AAgABAAMAAAACAA0AAgADAAAAAAADAA0AAgADAAAAAAAEAA0AAgADAAAAAAAFAA0AAgAAAAAAAAAKAA0AAgABAAMAAAALAA0AAgADAAAAAAAMAA0AAgADAAAAAAANAA0AAgADAAAAAAAOAA0AAgADAAAAAAAPAA0AAgADAAAAAAAQAA0AAgADAAAAAAARAA0AAgAAAAAAAAABAA4AAgABAAAAAAACAA4AAgACAAEAAAADAA4AAgACAAEAAAAEAA4AAgACAAEAAAAFAA4AAgADAAIAAAAKAA4AAgABAAAAAAALAA4AAgACAAEAAAAMAA4AAgACAAEAAAANAA4AAgACAAEAAAAOAA4AAgACAAEAAAAPAA4AAgACAAEAAAAQAA4AAgACAAEAAAARAA4AAgADAAIAAAABAA8AAgABAAAAAAACAA8AAgACAAEAAAADAA8AAgACAAEAAAAEAA8AAgACAAEAAAAFAA8AAgADAAIAAAAKAA8AAgABAAAAAAALAA8AAgACAAEAAAAMAA8AAgACAAEAAAANAA8AAgACAAEAAAAOAA8AAgACAAEAAAAPAA8AAgACAAEAAAAQAA8AAgACAAEAAAARAA8AAgADAAIAAAABABAAAgABAAAAAAACABAAAgACAAEAAAADABAAAgACAAEAAAAEABAAAgACAAEAAAAFABAAAgADAAIAAAAKABAAAgABAAAAAAALABAAAgACAAEAAAAMABAAAgACAAEAAAANABAAAgACAAEAAAAOABAAAgACAAEAAAAPABAAAgACAAEAAAAQABAAAgADAAEAAAARABAAAgADAAMAAAABABEAAgABAAAAAAACABEAAgACAAEAAAADABEAAgACAAEAAAAEABEAAgACAAEAAAAFABEAAgADAAIAAAAKABEAAgABAAAAAAALABEAAgACAAEAAAAMABEAAgACAAEAAAANABEAAgACAAEAAAAOABEAAgACAAEAAAAPABEAAgACAAEAAAAQABEAAgADAAIAAAABABIAAgABAAAAAAACABIAAgACAAEAAAADABIAAgACAAEAAAAEABIAAgACAAEAAAAFABIAAgADAAIAAAAKABIAAgAAAAIAAAALABIAAgABAAIAAAAMABIAAgABAAIAAAANABIAAgABAAIAAAAOABIAAgABAAIAAAAPABIAAgABAAIAAAAQABIAAgADAAMAAAABABMAAgABAAAAAAACABMAAgACAAEAAAADABMAAgACAAEAAAAEABMAAgACAAEAAAAFABMAAgADAAIAAAABABQAAgAAAAIAAAACABQAAgABAAIAAAADABQAAgABAAIAAAAEABQAAgABAAIAAAAFABQAAgADAAMAAAACAAcAAQACAAEAAAA=")
 tile_set = SubResource("TileSet_0os8d")
 metadata/pixellab_dual_grid_terrain = true
+
+[node name="Blockers" type="StaticBody2D" parent="."]
+
+[node name="Water1" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(528, 80)
+shape = SubResource("Block_Water1")
+
+[node name="Water2" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(448, 480)
+shape = SubResource("Block_Water2")
+
+[node name="Water3" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(432, 560)
+shape = SubResource("Block_Water3")
+
+[node name="Water4" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(112, 544)
+shape = SubResource("Block_Water4")
+
+[node name="Ruins1" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(160, 112)
+shape = SubResource("Block_Ruins1")
+
+[node name="Ruins2" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(1120, 128)
+shape = SubResource("Block_Ruins2")
+
+[node name="Ruins3" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(1088, 176)
+shape = SubResource("Block_Ruins3")
+
+[node name="Ruins4" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(624, 208)
+shape = SubResource("Block_Ruins4")
+
+[node name="Ruins5" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(704, 576)
+shape = SubResource("Block_Ruins5")
+
+[node name="Ruins6" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(688, 608)
+shape = SubResource("Block_Ruins6")
+
+[node name="Car" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(370, 110.5)
+shape = SubResource("Block_Car")
+
+[node name="BuildingFront" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(826, 510.5)
+shape = SubResource("Block_BuildingFront")
+
+[node name="BuildingBack" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(858, 485)
+shape = SubResource("Block_BuildingBack")
+
+[node name="Flowers" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(272, 654)
+shape = SubResource("Block_Flowers")
+
+[node name="EdgeLeft" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(32, 360)
+shape = SubResource("Block_EdgeLeft")
+
+[node name="EdgeRight" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(1312, 360)
+shape = SubResource("Block_EdgeRight")
+
+[node name="EdgeTop" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(672, 32)
+shape = SubResource("Block_EdgeTop")
+
+[node name="EdgeBottom" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(672, 704)
+shape = SubResource("Block_EdgeBottom")
+
+[node name="BarrierNorth" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(1024, 192)
+shape = SubResource("Block_BarrierNorth")
+
+[node name="BarrierSouth" type="CollisionShape2D" parent="Blockers"]
+position = Vector2(1024, 544)
+shape = SubResource("Block_BarrierSouth")
+
+[node name="Barrier" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tree1" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 80)
+texture = ExtResource("Texture_object_0_0")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree2" type="Sprite2D" parent="Barrier"]
+position = Vector2(1016, 128)
+texture = ExtResource("Texture_object_6_6")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree3" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 176)
+texture = ExtResource("Texture_object_9_9")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree4" type="Sprite2D" parent="Barrier"]
+position = Vector2(1016, 224)
+texture = ExtResource("Texture_object_11_11")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree5" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 272)
+texture = ExtResource("Texture_object_0_0")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree6" type="Sprite2D" parent="Barrier"]
+position = Vector2(1016, 320)
+texture = ExtResource("Texture_object_6_6")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree7" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 480)
+texture = ExtResource("Texture_object_9_9")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree8" type="Sprite2D" parent="Barrier"]
+position = Vector2(1016, 528)
+texture = ExtResource("Texture_object_11_11")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree9" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 576)
+texture = ExtResource("Texture_object_0_0")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree10" type="Sprite2D" parent="Barrier"]
+position = Vector2(1016, 624)
+texture = ExtResource("Texture_object_6_6")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Tree11" type="Sprite2D" parent="Barrier"]
+position = Vector2(1030, 672)
+texture = ExtResource("Texture_object_9_9")
+centered = false
+offset = Vector2(-40.5, -78)
+
+[node name="Scrap1" type="Sprite2D" parent="Barrier"]
+position = Vector2(1018, 416)
+texture = ExtResource("Texture_object_16_16")
+
+[node name="Scrap2" type="Sprite2D" parent="Barrier"]
+position = Vector2(1032, 428)
+texture = ExtResource("Texture_object_16_16")
