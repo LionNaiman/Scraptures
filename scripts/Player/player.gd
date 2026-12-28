@@ -1,6 +1,14 @@
 class_name Player
 extends CharacterBody2D
 
+## The state of Zetz's left arm. All looks have the same animations.
+enum Look { PROSTHESIS, NO_HAND, JUNK_ARM }
+
+const LOOK_FRAMES: Dictionary[Look, SpriteFrames] = {
+	Look.PROSTHESIS: preload("res://art/player/prosthesis/prosthesis_frames.tres"),
+	Look.NO_HAND: preload("res://art/player/no_hand/no_hand_frames.tres"),
+	Look.JUNK_ARM: preload("res://art/player/junk_arm/junk_arm_frames.tres"),
+}
 
 @export var cell_size: int = 32
 @export var grid_columns: int = 10
@@ -119,6 +127,16 @@ func try_move_one_cell(direction: Vector2) -> bool:
 	step_target = next_position
 	play_walk_animation(direction)
 	return true
+
+
+# Swaps the drawings without interrupting the current animation.
+func set_look(look: Look) -> void:
+	var animation_name := animated_sprite.animation
+	var frame := animated_sprite.frame
+	var progress := animated_sprite.frame_progress
+	animated_sprite.sprite_frames = LOOK_FRAMES[look]
+	animated_sprite.play(animation_name)
+	animated_sprite.set_frame_and_progress(frame, progress)
 
 
 func play_walk_animation(direction: Vector2) -> void:

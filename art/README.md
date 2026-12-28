@@ -5,7 +5,7 @@ All new visuals go here. The old art in `animations/`, `sprites/`, `tiles/` and 
 | Folder | Contents | Canvas size |
 | --- | --- | --- |
 | `style_test/` | The first three images, used to agree on the style | See below |
-| `player/` | Player `idle` and `walk`, one folder per direction | 32x32 |
+| `player/<look>/` | Zetz as `prosthesis`, `no_hand` and `junk_arm`: `idle` and `walk`, one folder per direction. His left hand is the missing one, so left and right are never mirrored | 56x56, about 38 tall |
 | `scraptures/<name>/battle/back/` | Battle animations seen from behind, facing up and right: your own Scrapture | 128x128 |
 | `scraptures/<name>/battle/front/` | Battle animations seen from the front, facing down and left: the enemy | 128x128 |
 | `scraptures/<name>/overworld/` | Map sprite and its animations | 32x32 |

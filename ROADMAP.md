@@ -97,8 +97,8 @@ The demo follows the [story brief](docs/story-demo-brief.md), from the theft to 
 Steps, in this order. Step 5 does not need new art, so it can move ahead of steps 2 to 4.
 
 - [x] 1. Roadmap and brief
-- [ ] 2. Connect PixelLab and make samples of Zetz and the scrapyard. The developer chooses the look
-- [ ] 3. Zetz: with prosthesis, without a hand, with the junk arm. Idle and walk in 4 directions, left and right drawn separately
+- [x] 2. Connect PixelLab and make samples of Zetz and the scrapyard. Chosen: cream hooded jacket with a light blue scarf, left hand missing; the scrapyard style is accepted for now
+- [x] 3. Zetz: with prosthesis, without a hand, with the junk arm. Idle and walk in 4 directions, left and right drawn separately. `Player.set_look()` swaps them; the junk arm is shown until the story sets it. Tests pass; needs a manual playtest
 - [ ] 4. Scrapyard map, about 48x32 tiles, with one gated exit. The developer walks through it before the story goes in
 - [x] 5. Battles with weight and transitions (3b.3 and 3b.4). Tests pass; needs a manual playtest
 - [ ] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3)
