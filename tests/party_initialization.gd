@@ -46,6 +46,7 @@ func capture_wild(definition: ScraptureDefinition) -> ScraptureRuntime:
 
 func run() -> void:
 	main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var starter := main.starter_scrapture
 	check_party([starter], starter)

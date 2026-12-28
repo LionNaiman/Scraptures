@@ -27,7 +27,11 @@ func press(code: int) -> void:
 
 
 func run() -> void:
-	change_scene_to_packed(MAIN)
+	# Skips the opening, but stays the current scene so that restarting works.
+	var first := MAIN.instantiate()
+	first.get_node("Story").skip_intro = true
+	root.add_child(first)
+	current_scene = first
 	await process_frame
 	await process_frame
 	var main := current_scene

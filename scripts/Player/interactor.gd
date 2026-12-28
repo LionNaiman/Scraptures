@@ -18,6 +18,8 @@ var needs_release: bool = false # One long press must not start a second search.
 
 func _process(delta: float) -> void:
 	var found := _find_target()
+	if not player.movement_enabled and Input.is_action_pressed("interact"):
+		needs_release = true # The key was meant for a dialogue or a menu.
 	if found != target:
 		_stop_holding()
 		target = found

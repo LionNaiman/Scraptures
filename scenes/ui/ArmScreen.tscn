@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/arm_screen.gd" id="1_arm"]
+[ext_resource type="Texture2D" path="res://art/player/no_hand/idle/down/frame_000.png" id="2_zetz"]
+[ext_resource type="Texture2D" path="res://resources/world/light_glow.tres" id="3_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Material_glow"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_back"]
+bg_color = Color(0.2, 0.17, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_fill"]
+bg_color = Color(1, 0.78, 0.32, 1)
+
+[node name="ArmScreen" type="CanvasLayer"]
+layer = 24
+visible = false
+script = ExtResource("1_arm")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.09, 0.07, 0.11, 0.9)
+
+[node name="Stage" type="Node2D" parent="."]
+position = Vector2(480, 235)
+
+[node name="Portrait" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+scale = Vector2(8, 8)
+texture = ExtResource("2_zetz")
+
+[node name="Stump" type="Marker2D" parent="Stage/Portrait"]
+position = Vector2(10, 5)
+
+[node name="Glow" type="Sprite2D" parent="Stage"]
+visible = false
+modulate = Color(0.4, 0.95, 1, 1)
+material = SubResource("Material_glow")
+texture = ExtResource("3_glow")
+
+[node name="Part" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+scale = Vector2(4, 4)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 180.0
+offset_top = 30.0
+offset_right = 780.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 180.0
+offset_top = 444.0
+offset_right = 780.0
+offset_bottom = 474.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="."]
+offset_left = 380.0
+offset_top = 484.0
+offset_right = 580.0
+offset_bottom = 494.0
+theme_override_font_sizes/font_size = 1
+theme_override_styles/background = SubResource("StyleBox_bar_back")
+theme_override_styles/fill = SubResource("StyleBox_bar_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

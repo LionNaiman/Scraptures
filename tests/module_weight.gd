@@ -22,6 +22,7 @@ func check(ok: bool, message: String) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var starter: ScraptureRuntime = main.selected_scrapture
 	var panel: LoadoutPanel = main.inventory_screen.loadout_panel

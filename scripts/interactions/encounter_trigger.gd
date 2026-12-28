@@ -13,7 +13,6 @@ const WALK_TIME_AT_SPEED_1: float = 3.6 # seconds per tile; a faster species nee
 const HOP_HEIGHT: float = 7.0
 const NOTICE_DISTANCE: float = 88.0
 const FORGET_DISTANCE: float = 130.0
-const FEET_Y: float = 13.0
 const NOTICE_GAP: float = 26.0
 
 var spawn_position: Vector2
@@ -36,23 +35,15 @@ func _ready() -> void:
 
 	scrapture_sprite.sprite_frames = scrapture_definition.overworld_frames
 	show_pose("idle")
-	var image := scrapture_sprite.sprite_frames.get_frame_texture("idle_left", 0).get_image()
-	if image.is_compressed():
-		image.decompress()
-	var drawn := image.get_used_rect()
-	# Every creature stands on the same line of its tile, whatever its size.
-	scrapture_sprite.position.y = FEET_Y
+	var drawn_size := CreatureSprite.stand_on_tile(scrapture_sprite, shadow)
 	scrapture_sprite.frame = randi() % 8 # so creatures do not breathe in step
-	scrapture_sprite.offset.y = image.get_height() / 2.0 - drawn.end.y
-	shadow.position.y = FEET_Y - 1.0
-	shadow.scale = Vector2(0.9, 0.3) * drawn.size.x / 26.0
-	notice_label.position.y = FEET_Y - drawn.size.y - NOTICE_GAP
+	notice_label.position.y = CreatureSprite.FEET_Y - drawn_size.y - NOTICE_GAP
 
 
 func _process(_delta: float) -> void:
 	if scrapture_definition == null:
 		return
-	scrapture_sprite.position.y = FEET_Y - hop_height
+	scrapture_sprite.position.y = CreatureSprite.FEET_Y - hop_height
 	update_notice()
 
 
@@ -85,10 +76,7 @@ func show_notice() -> void:
 func face(direction: Vector2) -> void:
 	if direction.is_zero_approx():
 		return
-	if absf(direction.x) >= absf(direction.y):
-		facing = "right" if direction.x > 0.0 else "left"
-	else:
-		facing = "down" if direction.y > 0.0 else "up"
+	facing = CreatureSprite.get_direction_name(direction)
 	show_pose("walk" if is_moving else "idle")
 
 

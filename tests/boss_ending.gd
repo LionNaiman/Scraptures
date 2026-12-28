@@ -61,7 +61,11 @@ func lose_battle() -> void:
 
 
 func run() -> void:
-	change_scene_to_packed(MAIN)
+	# Skips the opening, but stays the current scene so that restarting works.
+	var first := MAIN.instantiate()
+	first.get_node("Story").skip_intro = true
+	root.add_child(first)
+	current_scene = first
 	await process_frame
 	await process_frame
 	main = current_scene
@@ -98,8 +102,8 @@ func run() -> void:
 	var fresh := current_scene
 	check(fresh != null and fresh != main, "Scene was not reloaded")
 	check(fresh.battles_won == 0 and not fresh.boss_defeated and not fresh.end_screen.visible, "Progress survived the restart")
-	check(fresh.scrapture_party.size() == 1 and fresh.module_inventory.get_count() == 0, "Party or inventory survived")
-	check(fresh.starter_scrapture.equipped_modules.is_empty() and fresh.player.movement_enabled, "Starter not fresh")
+	check(fresh.scrapture_party.is_empty() and fresh.module_inventory.get_count() == 0, "Party or inventory survived")
+	check(fresh.story.is_scene_playing and not fresh.has_arm, "Restart did not begin with the opening")
 	check(fresh.has_node("FinalEncounter"), "Boss missing after restart")
 	if not failed:
 		print("PASS: boss balance, ending and restart")

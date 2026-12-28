@@ -25,6 +25,7 @@ func finish(battle: Battle) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var battle: Battle = main.battle
 	var starter: ScraptureRuntime = main.selected_scrapture

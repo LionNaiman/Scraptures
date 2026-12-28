@@ -6,12 +6,14 @@ extends Node2D
 @onready var goal_label: Label = $HUD/GoalLabel
 const REPAIR_PART_HEALTH: int = 8
 var repair_parts: int = 0
-## Without the junk arm, Zetz cannot open heavy things. The story will switch this.
-@export var has_arm: bool = true:
+# Without the junk arm, Zetz cannot open heavy things. The story switches this.
+var has_arm: bool = false:
 	set(value):
 		has_arm = value
-		if is_node_ready():
-			_update_salvage_spots()
+		player.set_look(Player.Look.JUNK_ARM if has_arm else Player.Look.NO_HAND)
+		_update_salvage_spots()
+@export var arm_definition: ScraptureDefinition
+var arm: ScraptureRuntime # Uses the same module rules as a Scrapture. Empty until it is built.
 var module_inventory: ModuleInventory = ModuleInventory.new() #this is the array that will be used to store the collected modules
 @export var starter_definition: ScraptureDefinition #this is the definition that will be used to store the starter scrapture
 var starter_scrapture: ScraptureRuntime #this is the scrapture that will be used to store the starter scrapture
@@ -31,6 +33,7 @@ var boss_defeated: bool = false
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
 @onready var repair_station: RepairStation = $RepairStation
+@onready var story: Story = $Story
 @onready var transition: ScreenTransition = $ScreenTransition
 
 
@@ -40,10 +43,8 @@ func _ready() -> void:
 	$Atmosphere.cover(world_map.bounds)
 	for spot: SalvageSpot in get_salvage_spots():
 		spot.completed.connect(_on_salvage_spot_searched)
-	_update_salvage_spots()
 	repair_station.find_problem = find_station_problem
 	repair_station.completed.connect(_on_repair_station_used.unbind(1))
-	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
 	battle.recovery_requested.connect(_on_recovery_requested)
 	battle.battle_won.connect(_on_battle_won)
@@ -58,17 +59,13 @@ func _ready() -> void:
 	
 
 	# Display the scrapture and inventory 
-	inventory_screen.display_party(scrapture_party)
-	if selected_scrapture != null:
-		inventory_screen.display_scrapture(selected_scrapture)
 	inventory_screen.display_inventory(module_inventory)
 	inventory_screen.equip_requested.connect(_on_equip_requested) #connect the equip requested signal to the _on_equip_requested function
 	inventory_screen.repair_requested.connect(_on_repair_part_requested)
 	inventory_screen.display_repair_parts(repair_parts)
 	inventory_screen.unequip_requested.connect(_on_unequip_requested) #connect the unequip requested signal to the _on_unequip_requested function
-	inventory_screen.scrapture_selected.connect(
-	_on_scrapture_selected
-)
+	inventory_screen.scrapture_selected.connect(_on_scrapture_selected)
+	story.begin()
 
 
 
@@ -87,6 +84,7 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 func _on_battle_won(enemy: ScraptureRuntime) -> void:
 	battles_won += 1
 	get_tree().call_group("gate", "update_progress", battles_won)
+	story.update_objective()
 	if enemy.definition.is_boss:
 		boss_defeated = true
 
@@ -154,6 +152,7 @@ func _on_repair_station_used() -> void:
 func _on_module_salvaged(module: ModuleDefinition) -> void:
 	module_inventory.add_module(module)
 	inventory_screen.display_inventory(module_inventory)
+	story.update_objective()
 
 
 func _on_scrapture_captured(scrapture: ScraptureRuntime) -> void:
@@ -216,6 +215,7 @@ func _on_equip_requested(module: ModuleDefinition) -> void:
 	inventory_screen.show_feedback("")
 	inventory_screen.display_inventory(module_inventory)
 	inventory_screen.display_scrapture(selected_scrapture)
+	story.update_objective()
 
 func create_starter_scrapture() -> void: #this is the function that will be called to create the starter scrapture
 	if starter_definition == null:
@@ -228,6 +228,25 @@ func create_starter_scrapture() -> void: #this is the function that will be call
 	selected_scrapture = starter_scrapture
 	print("Starter: ", starter_scrapture.definition.display_name)
 	print("Starting health: ", starter_scrapture.current_health)
+
+
+# Bolter joins. Until then there is no party, so no battle can start.
+func receive_starter() -> void:
+	create_starter_scrapture()
+	inventory_screen.display_party(scrapture_party)
+	if selected_scrapture != null:
+		inventory_screen.display_scrapture(selected_scrapture)
+
+
+func build_arm(core: ModuleDefinition) -> void:
+	arm = ScraptureRuntime.new()
+	arm.initialize(arm_definition)
+	arm.equip_module(core)
+	has_arm = true
+
+
+func show_objective(text: String) -> void:
+	goal_label.text = text
 
 func create_enemy_scrapture(
 	enemy_definition: ScraptureDefinition
@@ -263,7 +282,7 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 		battle.acknowledge_result()
 		return
 	if event.is_action_pressed("inventory"):
-		if battle.is_active() or end_screen.visible:
+		if battle.is_active() or end_screen.visible or story.is_scene_playing or scrapture_party.is_empty():
 			return
 
 		inventory_screen.visible = not inventory_screen.visible
@@ -309,6 +328,7 @@ func _on_salvage_spot_searched(spot: SalvageSpot) -> void:
 	else:
 		repair_parts += 1
 		inventory_screen.display_repair_parts(repair_parts)
+	story.update_objective()
 	FoundItem.spawn(self, spot.global_position - Vector2(0, spot.prompt_height * 0.6), spot.get_item_name(), spot.get_item_icon(), player)
 
 

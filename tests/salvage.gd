@@ -42,6 +42,7 @@ func release() -> void:
 
 func run() -> void:
 	main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	await process_frame
 	player = main.player

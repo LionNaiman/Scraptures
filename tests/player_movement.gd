@@ -47,6 +47,7 @@ func check_continuous(path: Array[Vector2], what: String) -> void:
 func run() -> void:
 	Engine.max_fps = 120
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	player = main.player
 	for encounter: EncounterTrigger in main.find_children("*", "EncounterTrigger", true, false):

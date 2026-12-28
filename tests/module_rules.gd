@@ -23,6 +23,7 @@ func check(ok: bool, message: String) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var battle: Battle = main.battle
 	var screen: InventoryScreen = main.inventory_screen

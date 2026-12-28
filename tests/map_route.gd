@@ -158,6 +158,48 @@ func fight() -> void:
 	Engine.time_scale = 1.0
 
 
+# Plays the opening: reads the dialogue, walks to the car wreck, and attaches the three parts.
+func play_opening() -> void:
+	var story: Story = main.story
+	check(not story.skip_intro, "The real game skips the opening")
+	check(main.scrapture_party.is_empty() and not main.has_arm, "The game does not start empty-handed")
+	Engine.time_scale = 6.0
+	var trunk: SalvageSpot = main.get_node("WorldSort/WorldMap/Salvage/CarTrunk")
+	var saw_refusal := false
+	var attached := [0]
+	story.arm_screen.closed.connect(func() -> void: attached[0] += 1)
+	for frame in 6000:
+		if story.is_bolter_here and not story.is_scene_playing:
+			break
+		if story.dialogue_box.visible:
+			press(KEY_E)
+		if story.arm_screen.is_waiting and not story.arm_screen.needs_release:
+			Input.action_press("interact")
+		else:
+			Input.action_release("interact")
+		if player.movement_enabled and not saw_refusal:
+			press(KEY_I)
+			check(not main.inventory_screen.visible, "The loadout opened without a Scrapture")
+			player.move_duration = 0.25
+			Input.action_press("move_right")
+			for step in 600:
+				if player.position.x >= trunk.global_position.x - 80.0 or not player.movement_enabled:
+					break
+				await process_frame
+			Input.action_release("move_right")
+			while player.is_moving:
+				await process_frame
+			saw_refusal = true
+		await process_frame
+	Input.action_release("interact")
+	Engine.time_scale = 1.0
+	check(attached[0] == 3, "Parts attached: %d" % attached[0])
+	check(story.is_bolter_here and main.has_arm and main.arm.equipped_modules.size() == 1, "The opening did not finish")
+	check(player.animated_sprite.sprite_frames == Player.LOOK_FRAMES[Player.Look.JUNK_ARM], "Zetz does not wear the arm")
+	check(main.scrapture_party.size() == 1 and player.movement_enabled, "Bolter did not join")
+	check(main.goal_label.visible and main.goal_label.text.contains("trunk"), "Objective: " + main.goal_label.text)
+
+
 func run() -> void:
 	change_scene_to_packed(MAIN)
 	await process_frame
@@ -173,6 +215,7 @@ func run() -> void:
 			await process_frame
 	await physics_frame
 	await physics_frame
+	await play_opening()
 
 	# What can be reached while the gate is closed, and after it opens.
 	var fox: EncounterTrigger = main.get_node("EncounterTrigger")
@@ -245,6 +288,9 @@ func run() -> void:
 	check(main.repair_parts == 3, "The station did not cost a part")
 	for member: ScraptureRuntime in main.scrapture_party:
 		check(member.current_health == member.get_final_max_health(), "Station did not heal the party")
+	var companion: Companion = main.story.companion
+	check(companion.visible and companion.position.distance_to(player.position) <= 33.0, "Bolter did not follow")
+	check(main.goal_label.text.contains("gate"), "Objective: " + main.goal_label.text)
 	await walk_to(boss)
 	await fight()
 	battle.continue_button.pressed.emit()

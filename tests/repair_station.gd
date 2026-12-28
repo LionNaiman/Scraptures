@@ -28,6 +28,7 @@ func hold() -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	for encounter: EncounterTrigger in main.find_children("*", "EncounterTrigger", true, false):
 		encounter.wander_enabled = false

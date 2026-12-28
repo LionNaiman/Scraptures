@@ -24,6 +24,7 @@ func settle() -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	SLOW.enemy_pattern.clear() # Always attacks.
 	var player: Player = main.player

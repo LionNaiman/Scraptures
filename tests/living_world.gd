@@ -18,6 +18,7 @@ func check(ok: bool, message: String) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var player: Player = main.player
 	var fox: EncounterTrigger = main.get_node("EncounterTrigger")

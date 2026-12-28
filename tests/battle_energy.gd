@@ -37,6 +37,7 @@ func press_key(code: int) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	battle = main.battle
 	starter = main.selected_scrapture

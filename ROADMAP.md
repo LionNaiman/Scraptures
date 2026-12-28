@@ -13,7 +13,7 @@ The vision, scope limits and coding standards in `AGENTS.md` still apply.
 
 ## Where the game stands
 
-First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 22 scripts in `tests/` pass.
+First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 23 scripts in `tests/` pass.
 No full manual playthrough has been done.
 
 ### Working
@@ -105,8 +105,8 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
   - [x] New designs and names in the game. On the map they turn in 4 directions; in battle Zipfang and Bulwark have both views. Tests pass
   - [x] Animations: idle and walk on the map in 4 directions; idle, attack and hit in battle. Bolter has no front view, because it is never an enemy. Tests pass; needs a manual playtest
 - [x] 5c. Salvaging the map. Glowing props are searched by holding E; this replaced the floating modules. Tests pass; needs a manual playtest
-- [ ] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3)
-- [ ] 7. One arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
+- [x] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3). The game now starts without a Scrapture. The fall plays as voices on a black screen until there is art for the gang. All texts are a first draft in `scripts/story/dialogue.gd`. To start after the opening while testing, turn on `Skip Intro` on the `Story` node. Tests pass; needs a manual playtest
+- [ ] 7. The open module slot in the arm and one arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
 - [ ] 8. Boss, peak and ending (beats 5 to 7), balanced again by simulation
 - [ ] 9. Street and theft (beat 1). If time gets tight, this becomes a few still pictures
 
@@ -123,7 +123,7 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
 
 **Names:** Bolter (rabbit, starter), Zipfang (fox, `fast_wild`), Bulwark (tortoise, `slow_wild`), Siegeback (boss), Eye-less Roach (gang leader), Liver (enforcer). Files keep their old role names.
 
-**Still open:** the final dialogue.
+**Still open:** the final dialogue (first draft written for beats 2 and 3).
 
 **Done when:** the demo plays from the theft to the ending, and the developer feels the peak works.
 
@@ -328,7 +328,7 @@ Starting values, with every Scrapture's `base_energy` 4:
 | Story | **Decided 2026-12-28:** the [story brief](docs/story-demo-brief.md), built in milestone 3c. Zetz's motive for the theft is never shown or hinted at |
 | The stolen module | **Decided 2026-12-28:** lost in the struggle, brought back by the rabbit, and used as the core of the new arm. The gang returns for it |
 | The arm in battle | **Decided 2026-12-28:** one help per battle, chosen by the module in the arm |
-| Salvaging | **Decided 2026-12-28:** hold E for one second on a glowing prop. Seven spots placed by hand, never random: the three modules and four repair parts. Heavy things need the junk arm (`has_arm` in `main.gd`, on until step 6 sets it) |
+| Salvaging | **Decided 2026-12-28:** hold E for one second on a glowing prop. Seven spots placed by hand, never random: the three modules and four repair parts. Heavy things need the junk arm (`has_arm` in `main.gd`, switched by the story) |
 | Repair parts | **Decided 2026-12-28:** each repairs 8 Health from the inventory screen, never in battle. The repair station costs one part and repairs the whole party |
 | Electricity | **Decided 2026-12-28:** keep Battle Energy instead of the brief's hard power budget |
 | Map size | **Decided 2026-12-28:** a short street and one scrapyard |

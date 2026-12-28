@@ -66,6 +66,7 @@ func check_truth(when: String) -> void:
 
 func run() -> void:
 	var main = MAIN.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	battle = main.battle
 	check_clips()

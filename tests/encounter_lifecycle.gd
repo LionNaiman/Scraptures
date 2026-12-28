@@ -20,6 +20,7 @@ func check(condition: bool, message: String) -> void:
 
 func _run() -> void:
 	var main: MainController = MAIN_SCENE.instantiate()
+	main.get_node("Story").skip_intro = true
 	root.add_child(main)
 	var first: EncounterTrigger = main.get_node("EncounterTrigger")
 	var other: EncounterTrigger = main.get_node("WorldSort/SlowWildEncounter")
