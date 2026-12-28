@@ -6,7 +6,8 @@ const DIRECTIONS := {
 	"move_up": Vector2.UP, "move_down": Vector2.DOWN,
 	"move_left": Vector2.LEFT, "move_right": Vector2.RIGHT,
 }
-const GROUND := Rect2(32, 32, 1280, 672)
+const GROUND := Rect2(0, 0, 1536, 1024)
+const EXIT_YARD := Rect2(1040, 0, 496, 336) # Behind the gate.
 const CELL := 32.0
 var main: Node
 var player: Player
@@ -97,6 +98,7 @@ func watch() -> void:
 
 # Attacks with the strongest affordable move and blocks announced heavy hits, using the number keys.
 func fight() -> void:
+	Engine.time_scale = 4.0 # The animations still play in full, only sooner.
 	await watch()
 	check(battle.is_active(), "Contact did not start a battle")
 	for turn in 40:
@@ -119,6 +121,7 @@ func fight() -> void:
 				damage = moves[i].damage
 		press(key)
 		await watch()
+	Engine.time_scale = 1.0
 
 
 func run() -> void:
@@ -131,6 +134,9 @@ func run() -> void:
 	var encounters := main.find_children("*", "EncounterTrigger", true, false)
 	for encounter: EncounterTrigger in encounters:
 		encounter.wander_enabled = false
+	for encounter: EncounterTrigger in encounters:
+		while encounter.is_moving: # A hop may have started before wandering was turned off.
+			await process_frame
 	await physics_frame
 	await physics_frame
 
@@ -145,9 +151,19 @@ func run() -> void:
 		check(reaches(closed, area), "%s cannot be reached" % area.name)
 	check(not reaches(closed, boss), "The boss can be reached while the gate is closed")
 	check(closed.keys().all(func(cell: Vector2) -> bool: return GROUND.has_point(cell)), "The player can leave the ground")
-	check(closed.keys().all(func(cell: Vector2) -> bool: return cell.x < gate.global_position.x), "There is a way around the gate")
-	for spot: Vector2 in [Vector2(512, 80), Vector2(448, 512), Vector2(96, 544), Vector2(624, 208), Vector2(360, 112), Vector2(840, 496)]:
-		check(player.is_position_blocked_by_map(spot), "Water, ruins, car or building is walkable at %s" % spot)
+	check(closed.keys().all(func(cell: Vector2) -> bool: return not EXIT_YARD.has_point(cell)), "There is a way around the gate")
+	# Everything standing in the yard is solid, and nobody can hide behind it.
+	var objects := main.get_node("WorldSort/WorldMap/Objects")
+	check(objects.get_child_count() > 150, "Props: %d" % objects.get_child_count())
+	for prop: Prop in objects.get_children():
+		check(player.is_position_blocked_by_map(prop.global_position + Vector2(0, -16)), "%s is not solid" % prop.name)
+		var picture: Sprite2D = prop.get_node("Visual")
+		var half_width := picture.texture.get_width() / 2.0 - 4.0
+		var top := prop.global_position.y + 4.0 - picture.texture.get_height()
+		for cell: Vector2 in closed:
+			var feet := cell.y + 12.0
+			if cell.y < prop.global_position.y and absf(cell.x - prop.global_position.x) < half_width:
+				check(top > feet - 30.0, "%s hides the player at %s" % [prop.name, cell])
 	gate.collision_shape.disabled = true
 	await physics_frame
 	await physics_frame
@@ -161,7 +177,7 @@ func run() -> void:
 	check(root.get_camera_2d() == camera, "Another camera took over")
 	check(Rect2(camera.limit_left, camera.limit_top, camera.limit_right - camera.limit_left, camera.limit_bottom - camera.limit_top) == GROUND, "Camera limits do not match the ground")
 
-	# Play the whole route. Faster steps only keep the test short.
+	# Play the whole route. Faster steps keep the test short, but one slow frame must never cover a whole tile.
 	player.move_duration = 0.06
 	await walk_to(main.get_node("Scrap"))
 	check(main.module_inventory.get_count() == 1, "Engine not collected")

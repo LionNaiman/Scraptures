@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_xjtax"]
+[ext_resource type="Texture2D" path="res://art/world/props/washing_machine.png" id="2_u185v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p7gyf"]
+size = Vector2(28, 28)
+
+[node name="WashingMachine" type="StaticBody2D" unique_id=1925380862]
+script = ExtResource("1_xjtax")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=906477250 groups=["casts_shadow"]]
+texture = ExtResource("2_u185v")
+offset = Vector2(0.5, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=219157182]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_p7gyf")

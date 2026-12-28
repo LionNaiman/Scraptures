@@ -9,8 +9,11 @@ uniform vec3 shadow_color : source_color = vec3(0.16, 0.12, 0.3);
 uniform vec3 sun_color : source_color = vec3(1.0, 0.72, 0.35);
 varying vec2 world;
 
+// Without sin(): its rounding differs between neighboring cells on some graphics cards, which drew square cloud edges.
 float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+	vec3 q = fract(vec3(p.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
 }
 
 float noise(vec2 p) {

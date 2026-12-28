@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_oeauy"]
+[ext_resource type="Texture2D" path="res://art/world/props/metal_sheets.png" id="2_5up48"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unu35"]
+size = Vector2(60, 28)
+
+[node name="MetalSheets" type="StaticBody2D" unique_id=143680061]
+script = ExtResource("1_oeauy")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=459860580 groups=["casts_shadow"]]
+texture = ExtResource("2_5up48")
+offset = Vector2(0, -21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2063966292]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_unu35")

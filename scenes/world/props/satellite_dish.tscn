@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_4gt0x"]
+[ext_resource type="Texture2D" path="res://art/world/props/satellite_dish.png" id="2_ygti2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpn0k"]
+size = Vector2(60, 28)
+
+[node name="SatelliteDish" type="StaticBody2D" unique_id=1749443788]
+script = ExtResource("1_4gt0x")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1629918316 groups=["casts_shadow"]]
+texture = ExtResource("2_ygti2")
+offset = Vector2(0.5, -23.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352248534]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_jpn0k")

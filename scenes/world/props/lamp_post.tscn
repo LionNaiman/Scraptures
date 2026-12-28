@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_pwl00"]
+[ext_resource type="Texture2D" path="res://art/world/props/lamp_post.png" id="2_e6gyr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fs6ko"]
+size = Vector2(28, 28)
+
+[node name="LampPost" type="StaticBody2D" unique_id=1717171058]
+script = ExtResource("1_pwl00")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=599906823 groups=["casts_shadow"]]
+texture = ExtResource("2_e6gyr")
+offset = Vector2(0.5, -27)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1895614208]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_fs6ko")

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_2uko3"]
+[ext_resource type="Texture2D" path="res://art/world/props/lantern_post.png" id="2_wsk06"]
+[ext_resource type="Texture2D" path="res://resources/world/light_glow.tres" id="3_wlrd4"]
+[ext_resource type="Script" path="res://scripts/world/flicker.gd" id="4_cr55n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w1q6"]
+size = Vector2(28, 28)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3pkjv"]
+blend_mode = 1
+
+[node name="LanternPost" type="StaticBody2D" unique_id=2102293126]
+script = ExtResource("1_2uko3")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1390670192 groups=["casts_shadow"]]
+texture = ExtResource("2_wsk06")
+offset = Vector2(0.5, -26.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2128239157]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_1w1q6")
+
+[node name="Light" type="Sprite2D" parent="." unique_id=1825286917]
+modulate = Color(1, 0.72, 0.35, 0.85)
+material = SubResource("CanvasItemMaterial_3pkjv")
+position = Vector2(11, -38)
+texture = ExtResource("3_wlrd4")
+script = ExtResource("4_cr55n")
+amount = 0.12
+speed = 2.0

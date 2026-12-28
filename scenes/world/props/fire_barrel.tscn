@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_jhep6"]
+[ext_resource type="Texture2D" path="res://art/world/props/fire_barrel.png" id="2_iekcj"]
+[ext_resource type="Texture2D" path="res://resources/world/light_glow.tres" id="3_8b8pn"]
+[ext_resource type="Script" path="res://scripts/world/flicker.gd" id="4_vsilc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wo44w"]
+size = Vector2(28, 28)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yryfv"]
+blend_mode = 1
+
+[node name="FireBarrel" type="StaticBody2D" unique_id=288952770]
+script = ExtResource("1_jhep6")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1418569550 groups=["casts_shadow"]]
+texture = ExtResource("2_iekcj")
+offset = Vector2(0.5, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963073073]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_wo44w")
+
+[node name="Light" type="Sprite2D" parent="." unique_id=1978172137]
+modulate = Color(1, 0.55, 0.2, 0.9)
+material = SubResource("CanvasItemMaterial_yryfv")
+position = Vector2(0, -50)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_8b8pn")
+script = ExtResource("4_vsilc")
+amount = 0.45
+speed = 9.0

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_ddbsi"]
+[ext_resource type="Texture2D" path="res://art/world/props/tyre_heap.png" id="2_2ha0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2e7q"]
+size = Vector2(60, 28)
+
+[node name="TyreHeap" type="StaticBody2D" unique_id=862434699]
+script = ExtResource("1_ddbsi")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=672079687 groups=["casts_shadow"]]
+texture = ExtResource("2_2ha0x")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465534095]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_x2e7q")

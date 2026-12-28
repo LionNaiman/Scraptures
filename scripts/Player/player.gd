@@ -105,6 +105,15 @@ func get_input_direction() -> Vector2:
 	return Vector2.ZERO if held_actions.is_empty() else MOVE_ACTIONS[held_actions.back()]
 
 
+# Keeps the camera inside the current map.
+func set_camera_limits(area: Rect2) -> void:
+	camera.limit_left = roundi(area.position.x)
+	camera.limit_top = roundi(area.position.y)
+	camera.limit_right = roundi(area.end.x)
+	camera.limit_bottom = roundi(area.end.y)
+	camera.reset_smoothing()
+
+
 func return_to_start(start_position: Vector2) -> void:
 	is_moving = false
 	global_position = start_position

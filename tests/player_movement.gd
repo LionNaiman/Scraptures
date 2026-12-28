@@ -85,10 +85,15 @@ func run() -> void:
 	# The map edge stops the player on the last free tile.
 	player.return_to_start(spawn)
 	Input.action_press("move_left")
-	await create_timer(0.7).timeout
-	check(player.position == Vector2(64, 224) and not player.is_moving, "The map edge did not stop the player: %s" % player.position)
+	var last_free := spawn
+	while not player.is_position_blocked_by_map(player.global_position + last_free - spawn + Vector2.LEFT * 32):
+		last_free.x -= 32
+	await create_timer((spawn.x - last_free.x) / 32 * player.move_duration + 0.4).timeout
+	check(player.position == last_free and last_free != spawn and not player.is_moving, "The map edge did not stop the player: %s" % player.position)
 	check(player.animated_sprite.animation == "idle_left", "Walks on the spot against a wall")
 	Input.action_release("move_left")
+
+	player.return_to_start(spawn)
 
 	# Losing control in the middle of a step still ends on a tile.
 	Input.action_press("move_right")
@@ -97,7 +102,7 @@ func run() -> void:
 	player.set_movement_enabled(false)
 	await create_timer(0.4).timeout
 	Input.action_release("move_right")
-	check(player.position == Vector2(96, 224) and not player.is_moving, "Stopped between tiles at %s" % player.position)
+	check(player.position == spawn + Vector2(32, 0) and not player.is_moving, "Stopped between tiles at %s" % player.position)
 	if not failed:
 		print("PASS: continuous walking, running, turning and stopping on the grid")
 	quit(1 if failed else 0)

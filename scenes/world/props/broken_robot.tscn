@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_dfo2t"]
+[ext_resource type="Texture2D" path="res://art/world/props/broken_robot.png" id="2_hyq7r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suu1k"]
+size = Vector2(60, 28)
+
+[node name="BrokenRobot" type="StaticBody2D" unique_id=71745621]
+script = ExtResource("1_dfo2t")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=49666225 groups=["casts_shadow"]]
+texture = ExtResource("2_hyq7r")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1924759541]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_suu1k")

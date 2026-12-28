@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_t2c0h"]
+[ext_resource type="Texture2D" path="res://art/world/props/bus.png" id="2_s5en7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6vtn"]
+size = Vector2(124, 60)
+
+[node name="Bus" type="StaticBody2D" unique_id=958857262]
+script = ExtResource("1_t2c0h")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=838235479 groups=["casts_shadow"]]
+texture = ExtResource("2_s5en7")
+offset = Vector2(0, -43.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=931310027]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_s6vtn")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_bopvy"]
+[ext_resource type="Texture2D" path="res://art/world/props/cable_coil.png" id="2_jjflc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfalb"]
+size = Vector2(60, 28)
+
+[node name="CableCoil" type="StaticBody2D" unique_id=1722557488]
+script = ExtResource("1_bopvy")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=450384019 groups=["casts_shadow"]]
+texture = ExtResource("2_jjflc")
+offset = Vector2(0, -19.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1336627013]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_sfalb")

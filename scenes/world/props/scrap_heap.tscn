@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_x7qvk"]
+[ext_resource type="Texture2D" path="res://art/world/props/scrap_heap.png" id="2_x165b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4huee"]
+size = Vector2(124, 92)
+
+[node name="ScrapHeap" type="StaticBody2D" unique_id=1472420074]
+script = ExtResource("1_x7qvk")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1619242520 groups=["casts_shadow"]]
+texture = ExtResource("2_x165b")
+offset = Vector2(0.5, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1826171852]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_4huee")

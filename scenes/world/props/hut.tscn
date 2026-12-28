@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_45655"]
+[ext_resource type="Texture2D" path="res://art/world/props/hut.png" id="2_yyslt"]
+[ext_resource type="Texture2D" path="res://resources/world/light_glow.tres" id="3_o31jj"]
+[ext_resource type="Script" path="res://scripts/world/flicker.gd" id="4_n2jvl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_au8x7"]
+size = Vector2(124, 92)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xhkuv"]
+blend_mode = 1
+
+[node name="Hut" type="StaticBody2D" unique_id=44019840]
+script = ExtResource("1_45655")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1818416017 groups=["casts_shadow"]]
+texture = ExtResource("2_yyslt")
+offset = Vector2(0, -49.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954886072]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_au8x7")
+
+[node name="Light" type="Sprite2D" parent="." unique_id=1376317823]
+modulate = Color(1, 0.66, 0.28, 0.7)
+material = SubResource("CanvasItemMaterial_xhkuv")
+position = Vector2(23, -24)
+texture = ExtResource("3_o31jj")
+script = ExtResource("4_n2jvl")
+amount = 0.1
+speed = 1.5

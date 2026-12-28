@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_5jy7h"]
+[ext_resource type="Texture2D" path="res://art/world/props/scrap_ridge.png" id="2_7e1ec"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3p1bc"]
+size = Vector2(124, 28)
+
+[node name="ScrapRidge" type="StaticBody2D" unique_id=406896916]
+script = ExtResource("1_5jy7h")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=2068899791 groups=["casts_shadow"]]
+texture = ExtResource("2_7e1ec")
+offset = Vector2(0, -27.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292656985]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_3p1bc")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_bqccu"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_stack.png" id="2_ilvij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mu5wj"]
+size = Vector2(92, 92)
+
+[node name="CarStack" type="StaticBody2D" unique_id=1098424246]
+script = ExtResource("1_bqccu")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=2048562094 groups=["casts_shadow"]]
+texture = ExtResource("2_ilvij")
+offset = Vector2(0.5, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802702147]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_mu5wj")

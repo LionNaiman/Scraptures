@@ -5,10 +5,13 @@ extends StaticBody2D
 @export var required_wins: int = 2
 
 const OPEN_DURATION: float = 0.7
+const OPEN_DOOR_WIDTH: float = 0.16
 const REVEAL_DISTANCE: float = 170.0
 
 var is_open: bool = false
+var doors_opened: bool = false # True once the player has seen it happen.
 
+@onready var lamps: Node2D = $Lamps
 @onready var label: Label = $Label
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -26,13 +29,13 @@ func _process(_delta: float) -> void:
 	if global_position.distance_to(player.global_position) > REVEAL_DISTANCE:
 		return
 	set_process(false)
-	Burst.spawn(get_parent(), position + Vector2(0, 28), Color(0.75, 0.6, 0.42))
-	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	for part: Node2D in [$Visual, $Bars]:
-		# Sinks into the ground: the foot stays in place.
-		tween.parallel().tween_property(part, "scale:y", 0.0, OPEN_DURATION)
-		tween.parallel().tween_property(part, "position:y", 32.0, OPEN_DURATION)
-	tween.tween_callback(hide)
+	Burst.spawn(get_parent(), position + Vector2(0, 10), Color(0.75, 0.6, 0.42))
+	lamps.show()
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for door: Node2D in [$LeftDoor, $RightDoor]:
+		# Swings open on its hinges, seen from the front.
+		tween.tween_property(door, "scale:x", OPEN_DOOR_WIDTH, OPEN_DURATION)
+	tween.chain().tween_callback(func() -> void: doors_opened = true)
 
 
 func update_progress(battles_won: int) -> void:

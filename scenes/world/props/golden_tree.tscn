@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_f1ex1"]
+[ext_resource type="Material" path="res://resources/world/sway.tres" id="2_7b146"]
+[ext_resource type="Texture2D" path="res://art/world/props/golden_tree.png" id="3_pvxk4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nsjo5"]
+size = Vector2(60, 28)
+
+[node name="GoldenTree" type="StaticBody2D" unique_id=2067058182]
+script = ExtResource("1_f1ex1")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1240075970 groups=["casts_shadow"]]
+material = ExtResource("2_7b146")
+texture = ExtResource("3_pvxk4")
+offset = Vector2(0, -52.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=601857146]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_nsjo5")

@@ -8,8 +8,13 @@ signal collected(module: ModuleDefinition)
 
 var float_time: float = randf() * TAU
 
-@onready var visual: Node2D = $Visual
+@onready var visual: Sprite2D = $Visual
 @onready var glow: Sprite2D = $Glow
+
+
+func _ready() -> void:
+	if module_definition != null:
+		visual.texture = module_definition.icon
 
 
 func _process(delta: float) -> void:

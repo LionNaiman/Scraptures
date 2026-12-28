@@ -6,3 +6,7 @@ Older assets still have to be added.
 | Asset | Source | AI-generated | Notes |
 | --- | --- | --- | --- |
 | `art/player/` (Zetz, three looks) | PixelLab, 2026-12-28 | Yes | Hands in the walk frames corrected by script; the walk without a hand is made from the prosthesis walk |
+| `art/world/tiles/scrapyard_*.png` | PixelLab, 2026-12-28 | Yes | Litter tiles lightened by script |
+| `art/world/props/`, `art/world/details/` | PixelLab, 2026-12-28 | Yes | Cut to size; the ends of the scrap ridge reshaped by script |
+| `art/world/interactables/gate_*.png` | PixelLab, 2026-12-28 | Yes | One picture split into posts, two doors and the ground |
+| `art/modules/` | PixelLab, 2026-12-28 | Yes | |

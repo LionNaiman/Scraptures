@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_fgccd"]
+[ext_resource type="Texture2D" path="res://art/world/props/shopping_cart.png" id="2_ucnti"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smfbj"]
+size = Vector2(60, 28)
+
+[node name="ShoppingCart" type="StaticBody2D" unique_id=368630760]
+script = ExtResource("1_fgccd")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=292043062 groups=["casts_shadow"]]
+texture = ExtResource("2_ucnti")
+offset = Vector2(0.5, -26.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=712016117]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_smfbj")

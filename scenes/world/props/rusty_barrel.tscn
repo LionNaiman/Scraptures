@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_w0pd8"]
+[ext_resource type="Texture2D" path="res://art/world/props/rusty_barrel.png" id="2_owjxq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lilvx"]
+size = Vector2(28, 28)
+
+[node name="RustyBarrel" type="StaticBody2D" unique_id=1406825527]
+script = ExtResource("1_w0pd8")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=196429020 groups=["casts_shadow"]]
+texture = ExtResource("2_owjxq")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1011109882]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_lilvx")

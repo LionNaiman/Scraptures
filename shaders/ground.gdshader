@@ -3,6 +3,7 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 
 uniform float water_motion = 1.0;
+uniform float grass_green = 1.2; // How much greener than red a grass pixel is at least.
 uniform vec3 glint_color : source_color = vec3(1.0, 0.93, 0.7);
 varying vec2 world;
 
@@ -18,7 +19,7 @@ void fragment() {
 	vec4 base = COLOR; // Already contains the texture.
 	vec2 pixel = floor(world);
 	bool is_water = base.g > base.r * 1.8 && base.b > base.r * 1.8;
-	bool is_grass = base.g > base.r * 1.2 && base.g > base.b * 1.4;
+	bool is_grass = base.g > base.r * grass_green && base.g > base.b * 1.4;
 	if (is_water) {
 		float ripple = sin(pixel.y * 0.55 + 2.2 * sin(pixel.x * 0.07 + TIME * 0.7) + TIME * 1.1);
 		ripple += 0.6 * sin(pixel.x * 0.16 - pixel.y * 0.21 - TIME * 0.9);

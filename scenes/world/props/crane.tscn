@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_u0wus"]
+[ext_resource type="Texture2D" path="res://art/world/props/crane.png" id="2_wav4q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feyg6"]
+size = Vector2(220, 188)
+
+[node name="Crane" type="StaticBody2D" unique_id=285181084]
+script = ExtResource("1_u0wus")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=331720784 groups=["casts_shadow"]]
+texture = ExtResource("2_wav4q")
+offset = Vector2(0, -117)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085920212]
+position = Vector2(0, -96)
+shape = SubResource("RectangleShape2D_feyg6")

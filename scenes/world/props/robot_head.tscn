@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_r0yqq"]
+[ext_resource type="Texture2D" path="res://art/world/props/robot_head.png" id="2_e87kc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bgqj"]
+size = Vector2(124, 92)
+
+[node name="RobotHead" type="StaticBody2D" unique_id=1454509839]
+script = ExtResource("1_r0yqq")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1753714108 groups=["casts_shadow"]]
+texture = ExtResource("2_e87kc")
+offset = Vector2(0, -51.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764065002]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_1bgqj")

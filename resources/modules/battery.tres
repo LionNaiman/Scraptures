@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ModuleDefinition" format=3 uid="uid://b52gfnih0jcfd"]
 
+[ext_resource type="Texture2D" path="res://art/modules/battery.png" id="icon"]
 [ext_resource type="Resource" uid="uid://dhyhwwxo00q8k" path="res://resources/moves/battery_arc.tres" id="1_37i7f"]
 [ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="1_m6s5u"]
 
 [resource]
 script = ExtResource("1_m6s5u")
+icon = ExtResource("icon")
 display_name = "Battery"
 weight = 1
 power = 3

@@ -28,6 +28,9 @@ var boss_defeated: bool = false
 
 
 func _ready() -> void: 
+	var world_map: WorldArea = $WorldSort/WorldMap
+	player.set_camera_limits(world_map.bounds)
+	$Atmosphere.cover(world_map.bounds)
 	connect_module_pickup_signals() #connect the module pickup signals
 	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_n83t4"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_door.png" id="2_3cdqe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxg11"]
+size = Vector2(60, 28)
+
+[node name="CarDoor" type="StaticBody2D" unique_id=883011276]
+script = ExtResource("1_n83t4")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1592127252 groups=["casts_shadow"]]
+texture = ExtResource("2_3cdqe")
+offset = Vector2(0, -19.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=857027001]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_wxg11")

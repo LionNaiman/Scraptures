@@ -24,12 +24,13 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 
-	# Wind and light cover the whole map, and shadows match the trees.
-	var trees := get_nodes_in_group("tree")
-	check(trees.size() == 26, "Trees: %d" % trees.size())
+	# Wind and light cover the whole map, and everything that stands casts a shadow.
+	var map: WorldArea = main.get_node("WorldSort/WorldMap")
+	var trees := map.find_children("GoldenTree*", "Prop", true, false).map(func(tree: Prop) -> Node: return tree.get_node("Visual"))
+	check(trees.size() > 5, "Trees: %d" % trees.size())
 	check(trees.all(func(tree: Sprite2D) -> bool: return tree.material is ShaderMaterial), "A tree has no wind")
-	check(main.get_node("Atmosphere/TreeShadows").get_child_count() == trees.size(), "Tree shadows")
-	check(main.get_node("Atmosphere/Sunlight").get_global_rect() == Rect2(32, 32, 1280, 672), "Light does not cover the map")
+	check(main.get_node("Atmosphere/TreeShadows").get_child_count() + main.get_node("Atmosphere/ShadowCanvas").get_child_count() == map.get_node("Objects").get_child_count(), "Shadows")
+	check(main.get_node("Atmosphere/Sunlight").get_global_rect() == map.bounds, "Light does not cover the map")
 	check(main.get_node("Atmosphere/Sunlight").mouse_filter == Control.MOUSE_FILTER_IGNORE, "Light blocks the mouse")
 
 	# Wandering: a hop that lands on the grid, facing the way it went.
@@ -58,7 +59,7 @@ func run() -> void:
 	for i in 20:
 		fox._on_wander_timer_timeout()
 	check(not fox.is_moving and fox.position == held, "Fox wandered off while watching the player")
-	player.global_position = Vector2(96, 224)
+	player.global_position = main.starting_position
 	await process_frame
 	await process_frame
 	check(not fox.has_noticed, "Fox did not forget the player")

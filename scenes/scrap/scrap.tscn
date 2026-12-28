@@ -52,9 +52,8 @@ initial_velocity_min = 5.0
 initial_velocity_max = 11.0
 color_ramp = SubResource("Gradient_spark")
 
-[node name="Visual" type="Polygon2D" parent="." unique_id=1430405910]
-color = Color(0.76959157, 0.32452708, 0.50081575, 1)
-polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="Visual" type="Sprite2D" parent="." unique_id=1430405910]
+offset = Vector2(0, -4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=706970273]
 shape = SubResource("RectangleShape2D_0lt3y")

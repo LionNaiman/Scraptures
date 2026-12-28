@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_dnqfg"]
+[ext_resource type="Texture2D" path="res://art/world/props/television.png" id="2_013a1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tn2"]
+size = Vector2(28, 28)
+
+[node name="Television" type="StaticBody2D" unique_id=1132026706]
+script = ExtResource("1_dnqfg")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1239648639 groups=["casts_shadow"]]
+texture = ExtResource("2_013a1")
+offset = Vector2(0, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415737218]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_l4tn2")

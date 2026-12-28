@@ -11,7 +11,8 @@ All new visuals go here. The old art in `animations/`, `sprites/`, `tiles/` and 
 | `scraptures/<name>/overworld/` | Map sprite and its animations | 32x32 |
 | `modules/` | Engine, Battery and Armor Plate; used as pickups and menu icons | 32x32 |
 | `world/tiles/` | Ground, paths, water, cliffs | 32x32 per tile |
-| `world/props/` | Trees, rocks, wrecks, fences | Multiples of 32 |
+| `world/props/` | Scrap heaps, wrecks, trees, fences. Each has a scene in `scenes/world/props/` to drag onto a map | Cut to the drawing, up to 240 |
+| `world/details/` | Small flat things on the ground, not solid | Up to 32x32 |
 | `world/interactables/` | Repair station, gate, signs | Multiples of 32 |
 | `battle/backgrounds/` | Battle backgrounds | 480x270 |
 | `battle/effects/` | Hit sparks, electric arc, guard shield | 32x32 or 64x64 |

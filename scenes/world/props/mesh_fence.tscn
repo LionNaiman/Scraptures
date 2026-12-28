@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_hnxmh"]
+[ext_resource type="Texture2D" path="res://art/world/props/mesh_fence.png" id="2_tcego"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2dxu"]
+size = Vector2(60, 28)
+
+[node name="MeshFence" type="StaticBody2D" unique_id=207686805]
+script = ExtResource("1_hnxmh")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=361722204 groups=["casts_shadow"]]
+texture = ExtResource("2_tcego")
+offset = Vector2(0.5, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=115615819]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_u2dxu")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_b67cb"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_seat.png" id="2_utras"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yupd"]
+size = Vector2(28, 28)
+
+[node name="CarSeat" type="StaticBody2D" unique_id=127738960]
+script = ExtResource("1_b67cb")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1641424883 groups=["casts_shadow"]]
+texture = ExtResource("2_utras")
+offset = Vector2(0.5, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1897590097]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_8yupd")

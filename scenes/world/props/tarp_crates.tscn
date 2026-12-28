@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_xtvgp"]
+[ext_resource type="Texture2D" path="res://art/world/props/tarp_crates.png" id="2_wyli8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6677c"]
+size = Vector2(60, 28)
+
+[node name="TarpCrates" type="StaticBody2D" unique_id=1732501136]
+script = ExtResource("1_xtvgp")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1713648885 groups=["casts_shadow"]]
+texture = ExtResource("2_wyli8")
+offset = Vector2(0, -24.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1707322587]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_6677c")

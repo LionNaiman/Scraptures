@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_dpsdq"]
+[ext_resource type="Texture2D" path="res://art/world/props/repair_bench.png" id="2_a14l3"]
+[ext_resource type="Texture2D" path="res://resources/world/light_glow.tres" id="3_7xq8j"]
+[ext_resource type="Script" path="res://scripts/world/flicker.gd" id="4_fp5bx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b03eq"]
+size = Vector2(60, 28)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i6iwv"]
+blend_mode = 1
+
+[node name="RepairBench" type="StaticBody2D" unique_id=2024629548]
+script = ExtResource("1_dpsdq")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1784780675 groups=["casts_shadow"]]
+texture = ExtResource("2_a14l3")
+offset = Vector2(0.5, -24.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555893001]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_b03eq")
+
+[node name="Light" type="Sprite2D" parent="." unique_id=2067873837]
+modulate = Color(0.35, 0.95, 0.9, 0.7)
+material = SubResource("CanvasItemMaterial_i6iwv")
+position = Vector2(-9, -38)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_7xq8j")
+script = ExtResource("4_fp5bx")
+amount = 0.15
+speed = 2.5

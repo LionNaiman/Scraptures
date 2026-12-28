@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree_sway.gdshader" id="1_nv7vj"]
+
+[resource]
+shader = ExtResource("1_nv7vj")
+shader_parameter/lean_pixels = null

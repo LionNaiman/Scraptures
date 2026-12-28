@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_v8nlj"]
+[ext_resource type="Texture2D" path="res://art/world/props/tyre_planter.png" id="2_p8v5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3ros"]
+size = Vector2(28, 28)
+
+[node name="TyrePlanter" type="StaticBody2D" unique_id=519670009]
+script = ExtResource("1_v8nlj")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=561314970 groups=["casts_shadow"]]
+texture = ExtResource("2_p8v5g")
+offset = Vector2(0.5, -26.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1273001422]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_o3ros")

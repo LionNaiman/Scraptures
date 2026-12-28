@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_6n4ux"]
+[ext_resource type="Texture2D" path="res://art/world/props/tyre_stack.png" id="2_vwe5c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3qxu"]
+size = Vector2(60, 28)
+
+[node name="TyreStack" type="StaticBody2D" unique_id=991365392]
+script = ExtResource("1_6n4ux")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=585042163 groups=["casts_shadow"]]
+texture = ExtResource("2_vwe5c")
+offset = Vector2(0.5, -27)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=808661448]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_h3qxu")

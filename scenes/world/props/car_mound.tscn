@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_2eowc"]
+[ext_resource type="Texture2D" path="res://art/world/props/car_mound.png" id="2_l2352"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwfuj"]
+size = Vector2(92, 92)
+
+[node name="CarMound" type="StaticBody2D" unique_id=235771402]
+script = ExtResource("1_2eowc")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1648479951 groups=["casts_shadow"]]
+texture = ExtResource("2_l2352")
+offset = Vector2(0, -46.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=681315919]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_gwfuj")
