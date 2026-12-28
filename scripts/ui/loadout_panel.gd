@@ -5,6 +5,7 @@ extends PanelContainer
 @onready var name_label: Label = $Content/NameLabel
 @onready var health_label: Label = $Content/HealthLabel
 @onready var speed_label: Label = $Content/SpeedLabel
+@onready var energy_label: Label = $Content/EnergyLabel
 @onready var capacity_label: Label = $Content/CapacityLabel
 @onready var equipped_modules_label: Label = $Content/EquippedModulesLabel
 
@@ -23,6 +24,8 @@ func display_scrapture(scrapture: ScraptureRuntime) -> void:
 		"Speed: "
 		+ str(scrapture.get_final_speed())
 	)
+
+	energy_label.text = "Max Energy: %d" % scrapture.get_max_energy()
 
 	capacity_label.text = (
 		"Capacity: "

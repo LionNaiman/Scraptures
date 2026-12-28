@@ -11,10 +11,12 @@ enum EnemyAction {
 @export var display_name: String = ""
 @export var base_max_health: int = 10
 @export var base_speed: int = 5
+@export var base_energy: int = 4
 @export var attachment_capacity: int = 3
 @export var overworld_texture: Texture2D 
 @export var battle_texture: Texture2D
 @export var battle_sprite_frames: SpriteFrames
+@export var battle_sprite_scale: float = 1.5 # new 128x128 art uses 2; old art stays at 1.5
 
 # Actions a wild Scrapture repeats in order. Empty means it always attacks.
 @export var enemy_pattern: Array[EnemyAction] = []

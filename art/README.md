@@ -6,7 +6,8 @@ All new visuals go here. The old art in `animations/`, `sprites/`, `tiles/` and 
 | --- | --- | --- |
 | `style_test/` | The first three images, used to agree on the style | See below |
 | `player/` | Player `idle` and `walk`, one folder per direction | 32x32 |
-| `scraptures/<name>/battle/` | Battle sprite and its animations | 128x128 |
+| `scraptures/<name>/battle/back/` | Battle animations seen from behind, facing up and right: your own Scrapture | 128x128 |
+| `scraptures/<name>/battle/front/` | Battle animations seen from the front, facing down and left: the enemy | 128x128 |
 | `scraptures/<name>/overworld/` | Map sprite and its animations | 32x32 |
 | `modules/` | Engine, Battery and Armor Plate; used as pickups and menu icons | 32x32 |
 | `world/tiles/` | Ground, paths, water, cliffs | 32x32 per tile |
@@ -21,9 +22,10 @@ The sizes are proposed until the style test is approved.
 
 ## Animations
 
-- An animation is a folder of numbered frames: `battle/idle/frame_000.png`, `frame_001.png`, and so on.
+- An animation is a folder of numbered frames: `battle/back/idle/frame_000.png`, `frame_001.png`, and so on.
 - Every frame of a character has the same canvas size, with the feet in the same place.
 - The Godot `SpriteFrames` file (`.tres`) that plays the frames sits next to them, for example `scraptures/starter/battle/starter_battle_frames.tres`.
+- Every Scrapture the player can own needs both `back` and `front`, as two animations named `back_idle` and `front_idle` in one `SpriteFrames` file. Until both exist, the game mirrors the one it has. The boss only needs `front`.
 - `idle` comes first for every Scrapture. `attack` and `hit` are optional, because simple movement and flashes can be done in Godot.
 
 ## Naming

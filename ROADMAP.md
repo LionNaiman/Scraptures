@@ -30,7 +30,7 @@ No full manual playthrough has been done.
 | # | Problem | Evidence |
 | --- | --- | --- |
 | 1 | **Capacity fixed in 2.6a; Weight follows in 2.6d.** No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
-| 2 | **Brace fixed in 2.6a; Battery follows in 2.6b.** Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
+| 2 | **Fixed in 2.6a and 2.6b.** Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
 | 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
 | 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
 | 5 | Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
@@ -52,7 +52,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
 - [x] 2.5 Enemy patterns with announced heavy hits, and a repair station (problems 3 and 4). Tests pass; needs a manual playtest
 - [ ] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
   - [x] 2.6a Capacity costs, a stronger block for Brace, no duplicate modules on one Scrapture, and a slower Fast Wild. Tests pass; needs a manual playtest
-  - [ ] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power))
+  - [x] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power)). Tests pass; needs a manual playtest
   - [ ] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory))
   - [ ] 2.6d Module Weight ([details](#26d-module-weight))
 - [ ] 2.7 Make Fast Wild visible in battle (problem 5)
@@ -129,7 +129,7 @@ Target **decided 2026-12-28** for both. Details are under [Feature designs](#fea
 
 ## Feature designs
 
-Added 2026-12-28 from the developer's design brief and checked against the code. Nothing here is implemented yet.
+Added 2026-12-28 from the developer's design brief and checked against the code. 2.6b is implemented; the rest is not.
 
 - **Decided:** confirmed by the developer.
 - **Proposed:** still needs the developer's approval. The demo and after-demo targets were decided on 2026-12-28; the build order is still Proposed.
@@ -145,7 +145,7 @@ Added 2026-12-28 from the developer's design brief and checked against the code.
 - Guard and Brace are free and restore 2 Energy.
 - The Saw is not in the demo for now (2026-12-28). Its values below are kept for later.
 
-**Proposed**
+Approved and built 2026-12-28:
 
 - `max_energy = max(1, base_energy + sum of equipped module Power)`
 - Energy starts full in every battle. Health still persists between battles.
@@ -154,7 +154,7 @@ Added 2026-12-28 from the developer's design brief and checked against the code.
 - Enemies ignore Energy in the demo.
 - Use "Energy" in code and UI, to avoid confusion with Attachment Capacity.
 
-Proposed starting values, with Starter `base_energy` 4:
+Starting values, with every Scrapture's `base_energy` 4:
 
 | Module | Power |
 | --- | --- |
@@ -166,30 +166,26 @@ Proposed starting values, with Starter `base_energy` 4:
 | Move | Energy cost | Damage |
 | --- | --- | --- |
 | Basic Attack | 1 | 4 |
-| Arc Pulse | 2 | 5 |
-| Engine Ram | 3 | 6 |
+| Arc Pulse | 2 | 6 |
+| Engine Ram | 3 | 8 |
 | Saw attack (later) | 4 | 9 |
 | Guard / Brace | 0 | None; restores 2 Energy |
 
-**Code check**
+**Notes**
 
-- Enemies now also use Heavy Attack (6 damage, added in 2.5). Ignoring Energy still works for them.
-- With these values, a Starter with only the Saw has 2 maximum Energy, so it can never use the 4-cost Saw attack. It would need the Battery too (maximum 5). Fix this before adding the Saw.
-- Basic Attack gives the most damage per Energy (4, against 2.5 for Arc Pulse and 2 for Engine Ram). Check in testing that module moves are still worth using.
-- Captured Scraptures can fight, so Fast Wild and Slow Wild also need a `base_energy`.
-- Brace blocks 75% since 2.6a and Guard 50%. If both also restore 2 Energy, Brace is always the better one; that is the reward for equipping Armor Plate.
+- Engine Ram went from 6 to 8 damage and Arc Pulse from 5 to 6. In a simulation of perfect play with the first values, the Engine alone was no better than no modules against Slow Wild.
+- A Starter with only the Saw would have 2 maximum Energy, so it could never use the 4-cost Saw attack. Fix this before adding the Saw.
+- Brace blocks 75% and Guard 50%, and both restore 2 Energy. Brace is always the better one; that is the reward for equipping Armor Plate.
 
 **Acceptance criteria**
 
-- [ ] Equipping and unequipping modules updates maximum Energy correctly
-- [ ] Attacks spend the right amount, and unaffordable attacks cannot be used by button or by keyboard
-- [ ] Guard and Brace restore Energy up to the maximum
-- [ ] A player at 0 Energy can always recover, so there is no dead end
-- [ ] The battle UI shows current and maximum Energy and each move's cost
+- [x] Equipping and unequipping modules updates maximum Energy correctly
+- [x] Attacks spend the right amount, and unaffordable attacks cannot be used by button or by keyboard
+- [x] Guard and Brace restore Energy up to the maximum
+- [x] A player at 0 Energy can always recover, so there is no dead end
+- [x] The battle UI shows current and maximum Energy and each move's cost
 
-**Depends on:** 2.6a.
-
-**Affected files:** `scrapture_definition.gd`, `scrapture_runtime.gd`, `module_definition.gd`, `move_definition.gd`, `battle.gd`, `Battle.tscn`, `loadout_panel.gd`, the `.tres` files for modules, moves and Scraptures, a new Energy test, and existing battle tests that repeat attacks.
+**Evidence:** `tests/battle_energy.gd`.
 
 ### 2.6c Capture or Salvage after victory
 

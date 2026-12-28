@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/style_test/starter_battle.png" id="1_new"]
+[ext_resource type="SpriteFrames" path="res://resources/scraptures/starter_battle_frames.tres" id="2_old"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite frames/slow_wild_battle_frames.tres" id="3_turtle"]
+
+[node name="StyleTest" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.36, 0.4, 0.34, 1)
+
+[node name="NewStarter" type="Sprite2D" parent="."]
+position = Vector2(200, 370)
+scale = Vector2(2, 2)
+texture = ExtResource("1_new")
+
+[node name="NewLabel" type="Label" parent="."]
+offset_left = 120.0
+offset_top = 500.0
+offset_right = 320.0
+offset_bottom = 526.0
+text = "New rabbit (2x)"
+
+[node name="OldStarter" type="AnimatedSprite2D" parent="."]
+position = Vector2(470, 380)
+scale = Vector2(1.4107141, 1.4226189)
+sprite_frames = ExtResource("2_old")
+animation = &"battle_idle"
+autoplay = "battle_idle"
+
+[node name="OldLabel" type="Label" parent="."]
+offset_left = 410.0
+offset_top = 500.0
+offset_right = 610.0
+offset_bottom = 526.0
+text = "Old rabbit"
+
+[node name="Turtle" type="AnimatedSprite2D" parent="."]
+position = Vector2(780, 140)
+scale = Vector2(1.5, 1.5892857)
+sprite_frames = ExtResource("3_turtle")
+animation = &"front_idle"
+autoplay = "front_idle"
+
+[node name="TurtleLabel" type="Label" parent="."]
+offset_left = 720.0
+offset_top = 250.0
+offset_right = 920.0
+offset_bottom = 276.0
+text = "Current turtle"

@@ -30,6 +30,7 @@ func run() -> void:
 			var label := "%s turn %d" % [enemy.definition.display_name, turn + 1]
 			enemy.current_health = floori(enemy.get_final_max_health() / 2.0)
 			starter.current_health = starter.get_final_max_health()
+			starter.current_energy = starter.get_max_energy()
 			check(battle.result_label.text.contains("heavy hit") == (damage == 6), label + " warning")
 			battle.perform_capture_attempt()
 			check(battle.result_label.text.contains("heavy hit") == (damage == 6), label + " warning after failed capture")

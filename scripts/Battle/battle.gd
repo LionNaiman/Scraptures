@@ -22,6 +22,8 @@ enum BattleAction {
 const BASIC_ATTACK_DAMAGE: int = 4
 const HEAVY_ATTACK_DAMAGE: int = 6
 const GUARD_BLOCK_RATIO: float = 0.5
+const BASIC_ATTACK_ENERGY_COST: int = 1
+const GUARD_ENERGY_RESTORE: int = 2
 
 var current_state: BattleState = BattleState.INACTIVE
 var player_scrapture: ScraptureRuntime
@@ -29,6 +31,10 @@ var enemy_scrapture: ScraptureRuntime
 var enemy_turn: int = 0
 @onready var player_health_label: Label = (
 	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerHealthLabel
+)
+
+@onready var player_energy_label: Label = (
+	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerEnergyLabel
 )
 
 @onready var enemy_health_label: Label = (
@@ -51,6 +57,7 @@ var module_move_buttons: Array[Button] = []
 @onready var action_menu: VBoxContainer = (
 	$BattleUI/BattleScreen/ActionMenu
 )
+@onready var basic_attack_button: Button = $BattleUI/BattleScreen/ActionMenu/BasicAttackButton
 @onready var player_health_bar: ProgressBar = (
 	$BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox/PlayerHealthBar
 )
@@ -64,11 +71,13 @@ var module_move_buttons: Array[Button] = []
 
 func _ready() -> void:  #godot calls this func auto once battle.tcn enters the scene tree
 	battle_ui.visible = false
+	basic_attack_button.text = _get_action_text("Basic Attack", BASIC_ATTACK_ENERGY_COST)
 	battle_ended.connect(_disconnect_combatants)
 
 
 func _disconnect_combatants() -> void:
 	player_scrapture.changed.disconnect(update_module_move_buttons)
+	player_scrapture.energy_changed.disconnect(update_energy_display)
 	for member: ScraptureRuntime in [player_scrapture, enemy_scrapture]:
 		member.changed.disconnect(update_health_display)
 		member.health_changed.disconnect(update_health_display)
@@ -83,13 +92,15 @@ func initialize(
 	action_menu.visible = true
 	player_scrapture = player
 	player_scrapture.changed.connect(update_module_move_buttons)
+	player_scrapture.current_energy = player_scrapture.get_max_energy()
+	player_scrapture.energy_changed.connect(update_energy_display)
 	enemy_scrapture = enemy
 	enemy_turn = 0
 	for member: ScraptureRuntime in [player, enemy]:
 		member.changed.connect(update_health_display)
 		member.health_changed.connect(update_health_display)
-	_set_battle_sprite(player_battle_sprite, player.definition.battle_sprite_frames)
-	_set_battle_sprite(enemy_battle_sprite, enemy.definition.battle_sprite_frames)
+	_set_battle_sprite(player_battle_sprite, player.definition, "back", "front")
+	_set_battle_sprite(enemy_battle_sprite, enemy.definition, "front", "back")
 	
 	update_module_move_buttons()
 	battle_ui.visible = true
@@ -114,10 +125,25 @@ func initialize(
 
 
 
-func _set_battle_sprite(sprite: AnimatedSprite2D, frames: SpriteFrames) -> void:
+# The player's Scrapture is seen from the back and the enemy from the front.
+# If a creature has only the other view, that one is mirrored so it still faces its opponent.
+func _set_battle_sprite(
+	sprite: AnimatedSprite2D,
+	definition: ScraptureDefinition,
+	view: String,
+	other_view: String
+) -> void:
+	var frames := definition.battle_sprite_frames
 	sprite.sprite_frames = frames
-	if frames != null and frames.has_animation("battle_idle"):
-		sprite.play("battle_idle")
+	sprite.scale = Vector2.ONE * definition.battle_sprite_scale
+	sprite.flip_h = false
+	if frames == null:
+		return
+	if frames.has_animation(view + "_idle"):
+		sprite.play(view + "_idle")
+	elif frames.has_animation(other_view + "_idle"):
+		sprite.flip_h = true
+		sprite.play(other_view + "_idle")
 
 
 func is_active() -> bool:
@@ -204,6 +230,12 @@ func perform_basic_attack(
 		)
 		end_battle(defender)
 
+func get_energy_cost(action: BattleAction, move: MoveDefinition = null) -> int:
+	if move != null:
+		return move.energy_cost
+	return BASIC_ATTACK_ENERGY_COST if action == BattleAction.BASIC_ATTACK else 0
+
+
 func get_guarded_damage(damage: int, block_ratio: float = GUARD_BLOCK_RATIO) -> int:
 	return maxi(1, int(damage * (1.0 - block_ratio)))
 
@@ -272,8 +304,22 @@ func perform_round(
 	):
 		return
 
+	var energy_cost := get_energy_cost(player_action, selected_move)
+	if energy_cost > player_scrapture.current_energy:
+		result_label.text = "Not enough Energy for %s." % (
+			selected_move.display_name if selected_move != null else "Basic Attack"
+		)
+		_show_enemy_intent()
+		return
+
 	result_label.text = ""
 	current_state = BattleState.RESOLVING
+
+	var energy_before := player_scrapture.current_energy
+	player_scrapture.current_energy -= energy_cost
+	if player_action == BattleAction.GUARD:
+		player_scrapture.current_energy += GUARD_ENERGY_RESTORE
+	var energy_restored := player_scrapture.current_energy - energy_before
 
 	var enemy_action := choose_enemy_action()
 	var enemy_damage := get_enemy_damage(enemy_action)
@@ -306,6 +352,9 @@ func perform_round(
 				player_scrapture.definition.display_name
 				+ " guards."
 			)
+
+		if energy_restored > 0:
+			result_label.text += " +%d Energy." % energy_restored
 
 
 	# Enemy Guard message
@@ -612,11 +661,28 @@ func update_module_move_buttons() -> void:
 	for move in player_scrapture.get_granted_moves():
 		var button := Button.new()
 		button.name = "ModuleMove%dButton" % (module_move_buttons.size() + 1)
-		button.text = move.display_name
+		button.text = _get_action_text(move.display_name, move.energy_cost)
 		button.add_theme_font_size_override("font_size", 8)
 		button.pressed.connect(perform_granted_move_round.bind(move))
 		action_menu.add_child(button)
 		module_move_buttons.append(button)
+	update_energy_display()
+
+
+func _get_action_text(action_name: String, energy_cost: int) -> String:
+	return "%s (%d)" % [action_name, energy_cost] if energy_cost > 0 else action_name
+
+
+# Shows current Energy and disables the attacks it cannot pay for.
+func update_energy_display() -> void:
+	var energy := player_scrapture.current_energy
+	player_energy_label.text = "Energy: %d / %d" % [energy, player_scrapture.get_max_energy()]
+	basic_attack_button.disabled = energy < BASIC_ATTACK_ENERGY_COST
+	var moves := player_scrapture.get_granted_moves()
+	for i in module_move_buttons.size():
+		# Unequipping changes Energy just before the buttons are rebuilt.
+		if i < moves.size():
+			module_move_buttons[i].disabled = energy < moves[i].energy_cost
 
 func _on_basic_attack_button_pressed() -> void:
 	perform_basic_attack_round()

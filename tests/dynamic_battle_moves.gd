@@ -25,7 +25,7 @@ func check_menu(modules: Array) -> void:
 		check(battle.action_menu.get_node(action).is_visible_in_tree(), action)
 	for i in modules.size():
 		var button := battle.action_menu.get_node_or_null("ModuleMove%dButton" % (i + 1)) as Button
-		check(button != null and button.text == modules[i].granted_move.display_name, "Wrong move at slot %d" % i)
+		check(button != null and button.text.begins_with(modules[i].granted_move.display_name), "Wrong move at slot %d" % i)
 
 
 func press_six() -> void:

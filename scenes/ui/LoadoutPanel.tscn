@@ -23,6 +23,10 @@ layout_mode = 2
 text = "Speed: 5
 "
 
+[node name="EnergyLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "Max Energy: 4"
+
 [node name="CapacityLabel" type="Label" parent="Content" unique_id=1559772477]
 layout_mode = 2
 text = "Capacity: 0 / 3

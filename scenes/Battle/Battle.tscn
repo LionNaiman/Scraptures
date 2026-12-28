@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vhnwojw7hj31"]
 
 [ext_resource type="Script" uid="uid://uiar5m73p27e" path="res://scripts/Battle/battle.gd" id="1_os6yq"]
-[ext_resource type="SpriteFrames" uid="uid://3wi5inseq7d" path="res://resources/scraptures/starter_battle_frames.tres" id="2_k0i46"]
+[ext_resource type="SpriteFrames" path="res://art/scraptures/starter/battle/starter_battle_frames.tres" id="2_k0i46"]
 [ext_resource type="Texture2D" uid="uid://c3sqjf4d8ej6u" path="res://animations/slow_wild/battle slow/Idle/animations/Idle/west/frame_000.png" id="3_k0i46"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xkmjw"]
@@ -39,14 +39,14 @@ color = Color(0.29954746, 0.29954746, 0.29954743, 1)
 
 [node name="PlayerBattleSprite" type="AnimatedSprite2D" parent="BattleUI/BattleScreen" unique_id=2016902845]
 z_index = 10
-position = Vector2(147.5, 400.5)
-scale = Vector2(1.4107141, 1.4226189)
+position = Vector2(150, 396)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_k0i46")
-animation = &"battle_idle"
+animation = &"back_idle"
 
 [node name="EnemyBattleSprite" type="AnimatedSprite2D" parent="BattleUI/BattleScreen" unique_id=852611788]
 position = Vector2(824, 118.00001)
-scale = Vector2(1.5, 1.5892857)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_xkmjw")
 
 [node name="ActionMenu" type="VBoxContainer" parent="BattleUI/BattleScreen" unique_id=455589243]
@@ -130,6 +130,10 @@ theme_override_font_sizes/font_size = 8
 custom_minimum_size = Vector2(180, 18)
 layout_mode = 2
 show_percentage = false
+
+[node name="PlayerEnergyLabel" type="Label" parent="BattleUI/BattleScreen/PlayerInfo/PlayerInfoBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
 
 [connection signal="pressed" from="BattleUI/BattleScreen/ContinueButton" to="." method="acknowledge_result"]
 [connection signal="pressed" from="BattleUI/BattleScreen/RecoverButton" to="." method="_on_recover_button_pressed"]

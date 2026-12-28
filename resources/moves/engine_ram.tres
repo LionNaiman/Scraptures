@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_mr8hj")
 display_name = "Engine Ram"
-damage = 6
+damage = 8
+energy_cost = 3

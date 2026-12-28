@@ -24,6 +24,7 @@ func check_panel(member: ScraptureRuntime) -> void:
 	check(panel.health_label.text == health, "Expected %s, displayed %s" % [health, panel.health_label.text])
 	check(panel.name_label.text == member.definition.display_name, "Selected name")
 	check(panel.speed_label.text == "Speed: %d" % member.get_final_speed(), "Selected speed")
+	check(panel.energy_label.text == "Max Energy: %d" % member.get_max_energy(), "Selected Energy")
 	check(panel.capacity_label.text == "Capacity: %d / %d" % [
 		member.get_used_capacity(), member.definition.attachment_capacity], "Selected capacity")
 	check(screen.equipped_modules_option_button.item_count == member.equipped_modules.size(), "Equipment count")

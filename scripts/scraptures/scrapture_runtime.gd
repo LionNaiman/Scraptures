@@ -2,6 +2,7 @@ class_name ScraptureRuntime
 extends Resource
 
 signal health_changed
+signal energy_changed
 
 
 var definition: ScraptureDefinition
@@ -10,11 +11,19 @@ var current_health: int = 0:
 		if current_health != value:
 			current_health = value
 			health_changed.emit()
+# Only spent in battle; Battle refills it when a fight starts.
+var current_energy: int = 0:
+	set(value):
+		value = clampi(value, 0, get_max_energy())
+		if current_energy != value:
+			current_energy = value
+			energy_changed.emit()
 var equipped_modules: Array[ModuleDefinition] = [] #this is the array that will be used to store the equipped modules
 
 func initialize(scrapture_definition: ScraptureDefinition) -> void:
 	definition = scrapture_definition
 	current_health = definition.base_max_health #this is the command that will be sent to the current health variable
+	current_energy = get_max_energy()
 
 func equip_module(module: ModuleDefinition) -> bool:
 	if not can_equip_module(module):
@@ -48,6 +57,7 @@ func unequip_module(module: ModuleDefinition) -> bool: #this is the function tha
 
 	equipped_modules.erase(module)
 	current_health = min(current_health, get_final_max_health()) #this is the command that will be sent to the current health variable
+	current_energy = mini(current_energy, get_max_energy())
 	emit_changed()
 	return true 
 
@@ -66,6 +76,14 @@ func get_final_max_health() -> int:
 		final_max_health += module.max_health_bonus
 
 	return final_max_health 
+
+func get_max_energy() -> int:
+	var max_energy: int = definition.base_energy
+
+	for module: ModuleDefinition in equipped_modules:
+		max_energy += module.power
+
+	return maxi(1, max_energy)
 
 func take_damage(amount: int) -> void: #lose health during battle function 
 	if amount <= 0:

@@ -39,8 +39,9 @@ func run() -> void:
 		battle.perform_guard_round()
 		check(battle.result_label.text.contains("guards") and battle.result_label.text.contains("2 damage"), "Guard feedback")
 		battle.perform_granted_move_at_index(0)
-		check(battle.result_label.text.contains(ENGINE.granted_move.display_name) and battle.result_label.text.contains("6 damage"), "Move feedback")
+		check(battle.result_label.text.contains(ENGINE.granted_move.display_name) and battle.result_label.text.contains("%d damage" % ENGINE.granted_move.damage), "Move feedback")
 		enemy.current_health = 1
+		starter.current_energy = starter.get_max_energy()
 		if capture:
 			battle.perform_capture_attempt()
 		else:

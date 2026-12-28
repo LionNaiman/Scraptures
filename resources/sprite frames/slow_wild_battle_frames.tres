@@ -37,7 +37,7 @@ animations = [{
 "texture": ExtResource("8_glrqk")
 }],
 "loop": 1,
-"name": &"battle_idle",
+"name": &"front_idle",
 "speed": 8.0
 }, {
 "frames": [],
