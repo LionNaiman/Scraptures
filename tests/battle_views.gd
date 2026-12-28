@@ -3,6 +3,7 @@ extends SceneTree
 const BattleHelper = preload("res://tests/support/battle_helper.gd")
 const MAIN = preload("res://scenes/main.tscn")
 const STARTER = preload("res://resources/scraptures/starter_scrapture.tres")
+const FAST = preload("res://resources/scraptures/fast_wild_scrapture.tres")
 const SLOW = preload("res://resources/scraptures/slow_wild_scrapture.tres")
 var failed := false
 
@@ -30,6 +31,16 @@ func run() -> void:
 	var turtle := battle.enemy_scrapture
 	check_view(battle.player_battle_sprite, "back_idle", false, "Own Starter")
 	check_view(battle.enemy_battle_sprite, "front_idle", false, "Wild Slow Wild")
+	finish(battle)
+
+	main.start_battle(FAST)
+	var fox := battle.enemy_scrapture
+	check_view(battle.enemy_battle_sprite, "front_idle", false, "Wild Fast Wild")
+	finish(battle)
+	main._on_scrapture_selected(fox)
+	main.start_battle(SLOW)
+	var fox_view := "back_idle" if FAST.battle_sprite_frames.has_animation("back_idle") else "front_idle"
+	check_view(battle.player_battle_sprite, fox_view, fox_view == "front_idle", "Own Fast Wild")
 	finish(battle)
 
 	# With only one view, the creature is mirrored to face its opponent.

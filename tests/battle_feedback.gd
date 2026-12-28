@@ -29,6 +29,7 @@ func run() -> void:
 	battle.scrapture_captured.connect(func(_member): captures += 1)
 	for capture in [true, false]:
 		check(main.start_battle(wild), "New battle accepted")
+		check(not main.goal_label.visible, "Goal text overlaps the battle")
 		check(battle.result_label.text.is_empty(), "Old feedback survived entry")
 		var enemy := battle.enemy_scrapture
 		battle.perform_basic_attack_round()
@@ -76,6 +77,7 @@ func run() -> void:
 				key.pressed = pressed
 				root.push_input(key, true)
 		check(not battle.is_active() and main.player.movement_enabled, "Acknowledgment failed")
+		check(main.goal_label.visible, "Goal text should return after battle")
 		check(ended == (1 if capture else 2), "Unexpected battle end count")
 		starter.current_health = starter.get_final_max_health()
 	if not failed:

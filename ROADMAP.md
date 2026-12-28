@@ -33,7 +33,7 @@ No full manual playthrough has been done.
 | 2 | **Fixed in 2.6a and 2.6b.** Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
 | 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
 | 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
-| 5 | Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
+| 5 | **Fixed in 2.7.** Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
 | 6 | The active map is flat grass with no paths, objects, collisions or boundaries; the player can walk off it | `WorldMap.tscn` |
 | 7 | The camera limits (768x512) are smaller than the view (960x540), so empty space shows | `player.tscn` |
 | 8 | The final encounter is a normal Slow Wild and nothing happens after it: no ending, no restart | `main.tscn`, `main.gd` |
@@ -55,7 +55,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
   - [x] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power)). Tests pass; needs a manual playtest
   - [x] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory)). Tests pass; needs a manual playtest
   - [ ] 2.6d Module Weight ([details](#26d-module-weight))
-- [ ] 2.7 Make Fast Wild visible in battle (problem 5)
+- [x] 2.7 Make Fast Wild visible in battle (problem 5), with its new front view. The back view is still missing, so a captured one is mirrored
 - [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
 
 **Done when:** the player can go from start to ending and restart, no single loadout is best in every fight, and a new test covers the full route.

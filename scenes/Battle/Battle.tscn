@@ -45,7 +45,7 @@ sprite_frames = ExtResource("2_k0i46")
 animation = &"back_idle"
 
 [node name="EnemyBattleSprite" type="AnimatedSprite2D" parent="BattleUI/BattleScreen" unique_id=852611788]
-position = Vector2(824, 118.00001)
+position = Vector2(840, 160)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_xkmjw")
 
@@ -124,9 +124,9 @@ show_percentage = false
 
 [node name="PlayerInfo" type="PanelContainer" parent="BattleUI/BattleScreen" unique_id=1686538705]
 layout_mode = 0
-offset_left = 240.0
+offset_left = 290.0
 offset_top = 293.0
-offset_right = 420.0
+offset_right = 470.0
 offset_bottom = 337.0
 
 [node name="PlayerInfoBox" type="VBoxContainer" parent="BattleUI/BattleScreen/PlayerInfo" unique_id=989196956]

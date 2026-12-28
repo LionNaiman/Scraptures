@@ -61,6 +61,7 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 func _on_battle_ended() -> void:
 	retry_scene = null
 	retry_parent = null
+	goal_label.show()
 	inventory_screen.display_scrapture(selected_scrapture)
 	player.set_movement_enabled(true)
 	print_party()
@@ -322,6 +323,7 @@ func start_battle(
 	var accepted := battle.is_active()
 	if accepted:
 		inventory_screen.visible = false
+		goal_label.hide() # It would overlap the battle messages.
 		player.set_movement_enabled(false)
 	_starting_battle = false
 	return accepted
