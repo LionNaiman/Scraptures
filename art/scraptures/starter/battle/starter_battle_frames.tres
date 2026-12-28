@@ -9,6 +9,22 @@
 [ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_006.png" id="back_idle_6"]
 [ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_007.png" id="back_idle_7"]
 [ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_008.png" id="back_idle_8"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_000.png" id="back_attack_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_001.png" id="back_attack_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_002.png" id="back_attack_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_003.png" id="back_attack_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_004.png" id="back_attack_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_005.png" id="back_attack_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_006.png" id="back_attack_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_007.png" id="back_attack_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_000.png" id="back_hit_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_001.png" id="back_hit_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_002.png" id="back_hit_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_003.png" id="back_hit_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_004.png" id="back_hit_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_005.png" id="back_hit_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_006.png" id="back_hit_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_007.png" id="back_hit_7"]
 
 [resource]
 animations = [{
@@ -43,4 +59,62 @@ animations = [{
 "loop": 1,
 "name": &"back_idle",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("back_attack_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_7")
+}],
+"loop": 0,
+"name": &"back_attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("back_hit_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_7")
+}],
+"loop": 0,
+"name": &"back_hit",
+"speed": 11.0
 }]

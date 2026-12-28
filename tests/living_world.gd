@@ -33,19 +33,18 @@ func run() -> void:
 	check(main.get_node("Atmosphere/Sunlight").get_global_rect() == map.bounds, "Light does not cover the map")
 	check(main.get_node("Atmosphere/Sunlight").mouse_filter == Control.MOUSE_FILTER_IGNORE, "Light blocks the mouse")
 
-	# Wandering: a hop that lands on the grid, facing the way it went.
+	# Wandering: a walk that ends on the grid, facing the way it went.
 	check(not fox.has_noticed, "Noticed a player who is far away")
 	var give_up := Time.get_ticks_msec() + 5000
-	var highest := 0.0
 	var before := fox.position
 	while fox.position == before and Time.get_ticks_msec() < give_up:
 		fox._on_wander_timer_timeout()
 		await process_frame
 	while fox.is_moving and Time.get_ticks_msec() < give_up:
-		highest = maxf(highest, fox.hop_height)
+		check(fox.scrapture_sprite.animation.begins_with("walk_"), "Fox slides without walking")
 		await process_frame
 	await process_frame
-	check(highest > 4.0 and is_zero_approx(fox.hop_height), "Hop height %.1f, then %.1f" % [highest, fox.hop_height])
+	check(fox.position != before, "Fox never wandered")
 	check((fox.position - fox.spawn_position).posmod(32) == Vector2.ZERO, "Fox landed off the grid at %s" % fox.position)
 	var went := fox.position - before
 	var expected := ("right" if went.x > 0.0 else "left") if went.x != 0.0 else ("down" if went.y > 0.0 else "up")

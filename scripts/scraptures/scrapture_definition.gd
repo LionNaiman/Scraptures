@@ -15,7 +15,7 @@ enum EnemyAction {
 @export var attachment_capacity: int = 3
 @export var carry_limit: int = 3 # each point of module weight above this costs 1 Speed
 @export var is_boss: bool = false # beating a boss ends the game
-@export var overworld_frames: SpriteFrames # idle_down, idle_left, idle_right, idle_up; walk_ versions are optional
+@export var overworld_frames: SpriteFrames # idle_down, idle_left, idle_right, idle_up, and the same four for walk_
 @export var battle_sprite_frames: SpriteFrames
 @export var battle_sprite_scale: float = 2.0
 

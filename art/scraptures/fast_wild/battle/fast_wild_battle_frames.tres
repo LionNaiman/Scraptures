@@ -1,14 +1,5 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_000.png" id="front_idle_0"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_001.png" id="front_idle_1"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_002.png" id="front_idle_2"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_003.png" id="front_idle_3"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_004.png" id="front_idle_4"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_005.png" id="front_idle_5"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_006.png" id="front_idle_6"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_007.png" id="front_idle_7"]
-[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_008.png" id="front_idle_8"]
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_000.png" id="back_idle_0"]
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_001.png" id="back_idle_1"]
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_002.png" id="back_idle_2"]
@@ -18,6 +9,43 @@
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_006.png" id="back_idle_6"]
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_007.png" id="back_idle_7"]
 [ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/idle/frame_008.png" id="back_idle_8"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_000.png" id="back_attack_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_001.png" id="back_attack_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_002.png" id="back_attack_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_003.png" id="back_attack_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_004.png" id="back_attack_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_005.png" id="back_attack_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/attack/frame_006.png" id="back_attack_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_000.png" id="back_hit_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_001.png" id="back_hit_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_002.png" id="back_hit_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_003.png" id="back_hit_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_004.png" id="back_hit_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/back/hit/frame_005.png" id="back_hit_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_000.png" id="front_idle_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_001.png" id="front_idle_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_002.png" id="front_idle_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_003.png" id="front_idle_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_004.png" id="front_idle_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_005.png" id="front_idle_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_006.png" id="front_idle_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_007.png" id="front_idle_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/idle/frame_008.png" id="front_idle_8"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_000.png" id="front_attack_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_001.png" id="front_attack_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_002.png" id="front_attack_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_003.png" id="front_attack_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_004.png" id="front_attack_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_005.png" id="front_attack_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_006.png" id="front_attack_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/attack/frame_007.png" id="front_attack_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_000.png" id="front_hit_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_001.png" id="front_hit_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_002.png" id="front_hit_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_003.png" id="front_hit_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_004.png" id="front_hit_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_005.png" id="front_hit_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/fast_wild/battle/front/hit/frame_006.png" id="front_hit_6"]
 
 [resource]
 animations = [{
@@ -91,6 +119,55 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("back_attack_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_attack_6")
+}],
+"loop": 0,
+"name": &"back_attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("back_hit_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_hit_5")
+}],
+"loop": 0,
+"name": &"back_hit",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("front_idle_0")
 }, {
 "duration": 1.0,
@@ -156,4 +233,59 @@ animations = [{
 "loop": 1,
 "name": &"front_idle",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("front_attack_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_attack_7")
+}],
+"loop": 0,
+"name": &"front_attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("front_hit_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_hit_6")
+}],
+"loop": 0,
+"name": &"front_hit",
+"speed": 11.0
 }]

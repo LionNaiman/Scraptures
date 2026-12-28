@@ -10,5 +10,5 @@ Older assets still have to be added.
 | `art/world/props/`, `art/world/details/` | PixelLab, 2026-12-28 | Yes | Cut to size; the ends of the scrap ridge reshaped by script |
 | `art/world/interactables/gate_*.png` | PixelLab, 2026-12-28 | Yes | One picture split into posts, two doors and the ground |
 | `art/scraptures/*/overworld/` | PixelLab, 2026-12-28 | Yes | |
-| `art/scraptures/*/battle/` | PixelLab, 2026-12 | Yes | Rabbit, fox and tortoise designed by the developer in PixelLab; the boss is made from the tortoise |
+| `art/scraptures/*/battle/` | PixelLab, 2026-12 | Yes | Rabbit, fox and tortoise designed by the developer in PixelLab; the boss is made from the tortoise. Loose specks removed from the clips by script |
 | `art/modules/` | PixelLab, 2026-12-28 | Yes | |

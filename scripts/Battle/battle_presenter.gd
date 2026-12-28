@@ -32,6 +32,7 @@ var home: Dictionary[AnimatedSprite2D, Vector2] = {}
 func _ready() -> void:
 	for sprite: AnimatedSprite2D in [player_sprite, enemy_sprite]:
 		home[sprite] = sprite.position
+		sprite.animation_finished.connect(_return_to_idle.bind(sprite))
 
 
 func _process(delta: float) -> void:
@@ -55,6 +56,7 @@ func reset() -> void:
 	for sprite: AnimatedSprite2D in home:
 		sprite.position = home[sprite]
 		sprite.rotation = 0.0
+		sprite.speed_scale = 1.0
 		set_flash(sprite, 0.0)
 
 
@@ -70,6 +72,9 @@ func hurry() -> void:
 	for tween in running_tweens:
 		if tween.is_valid():
 			tween.set_speed_scale(speed)
+	for sprite: AnimatedSprite2D in home:
+		if not sprite.animation.ends_with("_idle"):
+			sprite.speed_scale = speed
 
 
 func play_intro(enemy_name: String) -> void:
@@ -100,6 +105,7 @@ func play_round(events: Array[Dictionary]) -> void:
 func play_capture(message: String) -> void:
 	_begin()
 	step_label.text = message
+	_return_to_idle(enemy_sprite)
 	_burst(enemy_sprite.position, CYAN)
 	var tween := _tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(enemy_sprite, "rotation", 0.0, 0.35)
@@ -177,7 +183,8 @@ func _show_attack(event: Dictionary) -> void:
 	var move: MoveDefinition = event.move
 	var is_pulse: bool = move != null and move.effect == MoveDefinition.Effect.ARC
 	var is_strong: bool = event.is_heavy or (move != null and move.effect == MoveDefinition.Effect.RAM)
-	_play_pose(attacker, "attack")
+	# A strong attack winds up longer, so its clip runs slower to land with the lunge.
+	_play_pose(attacker, "attack", 0.65 if is_strong else 1.0)
 
 	# Wind up, then strike.
 	var tween := _tween()
@@ -259,16 +266,21 @@ static func set_bar(bar: ProgressBar, value: float) -> void:
 
 
 # Uses the view the creature is shown in, for example back_attack, when that art exists.
-func _play_pose(sprite: AnimatedSprite2D, pose: String) -> void:
-	var frames := sprite.sprite_frames
-	if frames == null:
+func _play_pose(sprite: AnimatedSprite2D, pose: String, pace: float = 1.0) -> void:
+	var pose_name := sprite.animation.get_slice("_", 0) + "_" + pose
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(pose_name):
 		return
-	var idle := sprite.animation
-	var pose_name := idle.replace("_idle", "_" + pose)
-	if pose_name == idle or not frames.has_animation(pose_name):
-		return
+	sprite.stop() # Starts over even if the same pose is still playing.
+	sprite.speed_scale = speed * pace
 	sprite.play(pose_name)
-	sprite.animation_finished.connect(func(): sprite.play(idle), CONNECT_ONE_SHOT)
+
+
+func _return_to_idle(sprite: AnimatedSprite2D) -> void:
+	var idle := sprite.animation.get_slice("_", 0) + "_idle"
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(idle):
+		return
+	sprite.speed_scale = 1.0
+	sprite.play(idle)
 
 
 func _pop_text(text: String, at: Vector2, color: Color, font_size: int) -> void:

@@ -24,11 +24,11 @@ The sizes are proposed until the style test is approved.
 ## Animations
 
 - An animation is a folder of numbered frames: `battle/back/idle/frame_000.png`, `frame_001.png`, and so on.
-- Every frame of a character has the same canvas size, with the feet in the same place.
+- Every frame keeps the character in the same place, measured from the middle of the canvas. Clips that need more room can have a bigger canvas.
 - The Godot `SpriteFrames` file (`.tres`) that plays the frames sits next to them, for example `scraptures/starter/battle/starter_battle_frames.tres`.
 - Every Scrapture the player can own needs both `back` and `front`, as two animations named `back_idle` and `front_idle` in one `SpriteFrames` file. Until both exist, the game mirrors the one it has. The boss only needs `front`.
-- On the map a Scrapture needs `idle_down`, `idle_left`, `idle_right` and `idle_up`. `walk_` versions are used when they exist.
-- `idle` comes first for every Scrapture. `attack` and `hit` are optional, because simple movement and flashes can be done in Godot.
+- On the map a Scrapture needs `idle_` and `walk_` for `down`, `left`, `right` and `up`.
+- `idle` comes first for every Scrapture. `attack` and `hit` play once. The lunge, flash and sparks are added in Godot, so keep them out of the art.
 
 ## Naming
 

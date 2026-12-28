@@ -40,6 +40,20 @@ func watch(fast: bool = true) -> float:
 	return (Time.get_ticks_msec() - started) / 1000.0
 
 
+# Every species has its own clip for each view it is shown in, and it plays once.
+func check_clips() -> void:
+	var views := {"starter": ["back"], "fast_wild": ["back", "front"], "slow_wild": ["back", "front"], "boss": ["front"]}
+	for species: String in views:
+		var definition: ScraptureDefinition = load("res://resources/scraptures/%s_scrapture.tres" % species)
+		for view: String in views[species]:
+			for pose in ["attack", "hit"]:
+				var clip := "%s_%s" % [view, pose]
+				check(definition.battle_sprite_frames.has_animation(clip) and not definition.battle_sprite_frames.get_animation_loop(clip), "%s: %s" % [species, clip])
+		for direction in ["down", "left", "right", "up"]:
+			for pose in ["idle_", "walk_"]:
+				check(definition.overworld_frames.has_animation(pose + direction), "%s: %s" % [species, pose + direction])
+
+
 func check_truth(when: String) -> void:
 	check(is_equal_approx(battle.enemy_health_bar.value, battle.enemy_scrapture.current_health), when + ": enemy bar")
 	check(is_equal_approx(battle.player_health_bar.value, battle.player_scrapture.current_health), when + ": player bar")
@@ -54,6 +68,7 @@ func run() -> void:
 	var main = MAIN.instantiate()
 	root.add_child(main)
 	battle = main.battle
+	check_clips()
 	var starter: ScraptureRuntime = main.starter_scrapture
 	starter.equip_module(ENGINE)
 	starter.equip_module(BATTERY)
@@ -73,7 +88,14 @@ func run() -> void:
 	battle.perform_basic_attack_round()
 	check(battle.enemy_scrapture.current_health == health, "Acted during the animation")
 	check(battle.round_events.size() == 2, "Events: %d" % battle.round_events.size())
+	var seen := {}
+	battle.player_battle_sprite.animation_changed.connect(func(): seen[battle.player_battle_sprite.animation] = true)
+	battle.enemy_battle_sprite.animation_changed.connect(func(): seen[battle.enemy_battle_sprite.animation] = true)
+	seen[battle.player_battle_sprite.animation] = true
+	seen[battle.enemy_battle_sprite.animation] = true
 	var seconds := await watch(false)
+	for clip: StringName in [&"back_attack", &"back_hit", &"front_attack", &"front_hit"]:
+		check(seen.has(clip), "%s was not shown" % clip)
 	check(seconds > 0.8 and seconds < 2.2, "A normal round took %.2f s" % seconds)
 	check_truth("Round")
 
@@ -110,6 +132,7 @@ func run() -> void:
 	main.start_battle(BOSS)
 	await watch()
 	check(battle.enemy_battle_sprite.rotation == 0.0 and battle.enemy_battle_sprite.self_modulate == Color.WHITE, "Enemy still looks beaten")
+	check(battle.enemy_battle_sprite.animation == &"front_idle" and battle.enemy_battle_sprite.speed_scale == 1.0, "Enemy is not back to idle")
 	check(not battle.presenter.is_enemy_threatening, "Threat without a heavy hit")
 	press(KEY_2)
 	await watch()

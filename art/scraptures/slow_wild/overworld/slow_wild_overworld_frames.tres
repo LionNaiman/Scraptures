@@ -1,41 +1,301 @@
 [gd_resource type="SpriteFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_000.png" id="idle_down_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_001.png" id="idle_down_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_002.png" id="idle_down_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_003.png" id="idle_down_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_004.png" id="idle_down_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_005.png" id="idle_down_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_006.png" id="idle_down_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/down/frame_007.png" id="idle_down_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_000.png" id="walk_down_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_001.png" id="walk_down_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_002.png" id="walk_down_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_003.png" id="walk_down_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_004.png" id="walk_down_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_005.png" id="walk_down_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_006.png" id="walk_down_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/down/frame_007.png" id="walk_down_7"]
 [ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_000.png" id="idle_left_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_001.png" id="idle_left_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_002.png" id="idle_left_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_003.png" id="idle_left_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_004.png" id="idle_left_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_005.png" id="idle_left_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_006.png" id="idle_left_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/left/frame_007.png" id="idle_left_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_000.png" id="walk_left_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_001.png" id="walk_left_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_002.png" id="walk_left_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_003.png" id="walk_left_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_004.png" id="walk_left_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_005.png" id="walk_left_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_006.png" id="walk_left_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/left/frame_007.png" id="walk_left_7"]
 [ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_000.png" id="idle_right_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_001.png" id="idle_right_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_002.png" id="idle_right_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_003.png" id="idle_right_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_004.png" id="idle_right_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_005.png" id="idle_right_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_006.png" id="idle_right_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/right/frame_007.png" id="idle_right_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_000.png" id="walk_right_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_001.png" id="walk_right_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_002.png" id="walk_right_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_003.png" id="walk_right_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_004.png" id="walk_right_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_005.png" id="walk_right_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_006.png" id="walk_right_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/right/frame_007.png" id="walk_right_7"]
 [ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_000.png" id="idle_up_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_001.png" id="idle_up_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_002.png" id="idle_up_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_003.png" id="idle_up_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_004.png" id="idle_up_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_005.png" id="idle_up_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_006.png" id="idle_up_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/idle/up/frame_007.png" id="idle_up_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_000.png" id="walk_up_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_001.png" id="walk_up_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_002.png" id="walk_up_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_003.png" id="walk_up_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_004.png" id="walk_up_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_005.png" id="walk_up_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_006.png" id="walk_up_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/overworld/walk/up/frame_007.png" id="walk_up_7"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("idle_down_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_down_7")
 }],
 "loop": 1,
 "name": &"idle_down",
-"speed": 8.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_down_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_down_7")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("idle_left_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_left_7")
 }],
 "loop": 1,
 "name": &"idle_left",
-"speed": 8.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_left_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_left_7")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("idle_right_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_right_7")
 }],
 "loop": 1,
 "name": &"idle_right",
-"speed": 8.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_right_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_right_7")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("idle_up_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_up_7")
 }],
 "loop": 1,
 "name": &"idle_up",
-"speed": 8.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_up_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_up_7")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 7.0
 }]

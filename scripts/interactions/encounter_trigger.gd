@@ -9,10 +9,8 @@ signal encounter_triggered(encounter: EncounterTrigger)
 @export var wander_radius_tiles: int = 1
 
 const GRID_SIZE: float = 32.0
-const WANDER_MOVE_DURATION: float = 0.35
+const WALK_TIME_AT_SPEED_1: float = 3.6 # seconds per tile; a faster species needs less
 const HOP_HEIGHT: float = 7.0
-const BREATH_SPEED: float = 2.4
-const BREATH_AMOUNT: float = 0.045
 const NOTICE_DISTANCE: float = 88.0
 const FORGET_DISTANCE: float = 130.0
 const FEET_Y: float = 13.0
@@ -22,7 +20,6 @@ var spawn_position: Vector2
 var is_moving: bool = false
 var has_noticed: bool = false
 var hop_height: float = 0.0
-var breath_time: float = randf() * TAU
 var facing: String = "left"
 
 @onready var scrapture_sprite: AnimatedSprite2D = $ScraptureSprite
@@ -44,20 +41,17 @@ func _ready() -> void:
 		image.decompress()
 	var drawn := image.get_used_rect()
 	# Every creature stands on the same line of its tile, whatever its size.
-	# Drawing it above the node keeps the feet in place while the body breathes.
 	scrapture_sprite.position.y = FEET_Y
+	scrapture_sprite.frame = randi() % 8 # so creatures do not breathe in step
 	scrapture_sprite.offset.y = image.get_height() / 2.0 - drawn.end.y
 	shadow.position.y = FEET_Y - 1.0
 	shadow.scale = Vector2(0.9, 0.3) * drawn.size.x / 26.0
 	notice_label.position.y = FEET_Y - drawn.size.y - NOTICE_GAP
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if scrapture_definition == null:
 		return
-	breath_time += delta * BREATH_SPEED * (1.6 if has_noticed else 1.0)
-	var breath := sin(breath_time) * BREATH_AMOUNT
-	scrapture_sprite.scale = Vector2(1.0 - breath * 0.5, 1.0 + breath)
 	scrapture_sprite.position.y = FEET_Y - hop_height
 	update_notice()
 
@@ -98,13 +92,8 @@ func face(direction: Vector2) -> void:
 	show_pose("walk" if is_moving else "idle")
 
 
-# Falls back to standing when a creature has no walk art yet.
 func show_pose(pose: String) -> void:
-	var animation := pose + "_" + facing
-	if not scrapture_sprite.sprite_frames.has_animation(animation):
-		animation = "idle_" + facing
-	if scrapture_sprite.animation != animation or not scrapture_sprite.is_playing():
-		scrapture_sprite.play(animation)
+	scrapture_sprite.play(pose + "_" + facing)
 
 
 func set_hop(progress: float) -> void:
@@ -186,14 +175,12 @@ func _on_wander_timer_timeout() -> void:
 	is_moving = true
 	face(direction)
 
-	var tween: Tween = create_tween().set_parallel()
-	tween.tween_method(set_hop, 0.0, 1.0, WANDER_MOVE_DURATION)
-
+	var tween: Tween = create_tween()
 	tween.tween_property(
 		self,
 		"position",
 		target_position,
-		WANDER_MOVE_DURATION
+		WALK_TIME_AT_SPEED_1 / scrapture_definition.base_speed
 	)
 
 	await tween.finished
