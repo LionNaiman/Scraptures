@@ -65,7 +65,7 @@ func walk_to(area: Node2D) -> void:
 
 
 # The direction from which a cell faces the spot, or zero.
-func get_facing(cell: Vector2, spot: SalvageSpot) -> Vector2:
+func get_facing(cell: Vector2, spot: Interactable) -> Vector2:
 	for direction: Vector2 in DIRECTIONS.values():
 		if player.get_solid_at(cell + direction * CELL) == spot.body:
 			return direction
@@ -73,7 +73,9 @@ func get_facing(cell: Vector2, spot: SalvageSpot) -> Vector2:
 
 
 # Walks up to the spot, turns to it and holds the key, like a player.
-func search(spot: SalvageSpot) -> void:
+func search(spot: Interactable) -> void:
+	var done := [false]
+	spot.completed.connect(func(_spot: Interactable) -> void: done[0] = true, CONNECT_ONE_SHOT)
 	await walk_where(func(cell: Vector2) -> bool: return get_facing(cell, spot) != Vector2.ZERO, spot)
 	var action: String = DIRECTIONS.find_key(get_facing(player.global_position, spot))
 	Input.action_press(action)
@@ -83,12 +85,12 @@ func search(spot: SalvageSpot) -> void:
 	Input.action_press("interact")
 	Engine.time_scale = 4.0
 	for frame in 600:
-		if spot.is_searched:
+		if done[0]:
 			break
 		await process_frame
 	Engine.time_scale = 1.0
 	Input.action_release("interact")
-	check(spot.is_searched, "%s was not searched" % spot.name)
+	check(done[0], "%s was not used" % spot.name)
 	await process_frame
 
 
@@ -179,13 +181,14 @@ func run() -> void:
 	var station: RepairStation = main.get_node("RepairStation")
 	var gate: Gate = main.get_node("Gate")
 	var closed := explore()
-	for area: Node2D in [fox, turtle, station]:
+	for area: Node2D in [fox, turtle]:
 		check(reaches(closed, area), "%s cannot be reached" % area.name)
 	var spots := {}
 	for spot: SalvageSpot in main.get_salvage_spots():
 		spots[spot.name] = spot
 		check(closed.keys().any(func(cell: Vector2) -> bool: return get_facing(cell, spot) != Vector2.ZERO), "%s cannot be searched" % spot.name)
 	check(spots.size() == 7, "Salvage spots: %d" % spots.size())
+	check(closed.keys().any(func(cell: Vector2) -> bool: return get_facing(cell, station) != Vector2.ZERO), "The repair station cannot be used")
 	check(not reaches(closed, boss), "The boss can be reached while the gate is closed")
 	check(closed.keys().all(func(cell: Vector2) -> bool: return GROUND.has_point(cell)), "The player can leave the ground")
 	check(closed.keys().all(func(cell: Vector2) -> bool: return not EXIT_YARD.has_point(cell)), "There is a way around the gate")
@@ -238,7 +241,8 @@ func run() -> void:
 	for spot_name: String in ["Fridge", "ScrapHeap", "TarpCrates", "WashingMachine"]:
 		await search(spots[spot_name])
 	check(main.repair_parts == 4, "Repair parts found: %d" % main.repair_parts)
-	await walk_to(station)
+	await search(station)
+	check(main.repair_parts == 3, "The station did not cost a part")
 	for member: ScraptureRuntime in main.scrapture_party:
 		check(member.current_health == member.get_final_max_health(), "Station did not heal the party")
 	await walk_to(boss)

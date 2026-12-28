@@ -30,6 +30,7 @@ var boss_defeated: bool = false
 @onready var end_screen: EndScreen = $EndScreen
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
+@onready var repair_station: RepairStation = $RepairStation
 @onready var transition: ScreenTransition = $ScreenTransition
 
 
@@ -40,6 +41,8 @@ func _ready() -> void:
 	for spot: SalvageSpot in get_salvage_spots():
 		spot.completed.connect(_on_salvage_spot_searched)
 	_update_salvage_spots()
+	repair_station.find_problem = find_station_problem
+	repair_station.completed.connect(_on_repair_station_used.unbind(1))
 	create_starter_scrapture() #create the starter scrapture
 	battle.battle_ended.connect(_on_battle_ended) #battle ended signal connection
 	battle.recovery_requested.connect(_on_recovery_requested)
@@ -131,13 +134,21 @@ func heal_party() -> bool:
 	return healed
 
 
-func _on_repair_requested(station: RepairStation) -> void:
-	if battle.is_active():
+func find_station_problem() -> String:
+	if scrapture_party.all(func(member: ScraptureRuntime) -> bool: return member.current_health >= member.get_final_max_health()):
+		return "Party is at full Health"
+	return "" if repair_parts > 0 else "You need a repair part"
+
+
+# One part repairs everyone, which is a better deal than using it in the inventory.
+func _on_repair_station_used() -> void:
+	if battle.is_active() or find_station_problem() != "":
 		return
-	var healed := heal_party()
-	if healed:
-		station.play_repair_effect()
-	station.show_message("Party repaired!" if healed else "Party is at full health.")
+	repair_parts -= 1
+	inventory_screen.display_repair_parts(repair_parts)
+	heal_party()
+	repair_station.play_repair_effect()
+	repair_station.show_message("Party repaired!")
 
 
 func _on_module_salvaged(module: ModuleDefinition) -> void:

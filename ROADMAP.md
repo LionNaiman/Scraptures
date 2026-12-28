@@ -329,7 +329,7 @@ Starting values, with every Scrapture's `base_energy` 4:
 | The stolen module | **Decided 2026-12-28:** lost in the struggle, brought back by the rabbit, and used as the core of the new arm. The gang returns for it |
 | The arm in battle | **Decided 2026-12-28:** one help per battle, chosen by the module in the arm |
 | Salvaging | **Decided 2026-12-28:** hold E for one second on a glowing prop. Seven spots placed by hand, never random: the three modules and four repair parts. Heavy things need the junk arm (`has_arm` in `main.gd`, on until step 6 sets it) |
-| Repair parts | **Decided 2026-12-28:** each repairs 8 Health from the inventory screen, never in battle |
+| Repair parts | **Decided 2026-12-28:** each repairs 8 Health from the inventory screen, never in battle. The repair station costs one part and repairs the whole party |
 | Electricity | **Decided 2026-12-28:** keep Battle Energy instead of the brief's hard power budget |
 | Map size | **Decided 2026-12-28:** a short street and one scrapyard |
 | Save system | None for the friends build; reconsider for Steam |

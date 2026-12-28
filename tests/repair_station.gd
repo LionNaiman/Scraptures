@@ -18,15 +18,12 @@ func check(ok: bool, message: String) -> void:
 		failed = true
 
 
-func walk(action: String, player: Player) -> void:
-	Input.action_press(action)
-	while not player.is_moving:
-		await process_frame
-	Input.action_release(action)
-	while player.is_moving:
-		await physics_frame
-	for tick in 3:
-		await physics_frame
+func hold() -> void:
+	Input.action_press("interact")
+	await create_timer(1.0).timeout
+	Input.action_release("interact")
+	await process_frame
+	await process_frame
 
 
 func run() -> void:
@@ -43,33 +40,36 @@ func run() -> void:
 	starter.equip_module(ARMOR)
 	starter.current_health = 1
 
-	# Start a few steps away, on the grid the player walks from the spawn point.
-	var start := station.global_position + Vector2(-1, 2) * player.cell_size
-	check((start - player.global_position).posmod(player.cell_size) == Vector2.ZERO, "Station is off the spawn's grid")
-	player.global_position = start
+	# Stand on the station's tile, facing the bench.
+	check((station.global_position - player.global_position).posmod(player.cell_size) == Vector2.ZERO, "Station is off the spawn's grid")
+	player.global_position = station.global_position
+	player.facing_direction = Vector2.UP
 	await physics_frame
-	await physics_frame
-	# Walk there with real input to prove the station sits on the movement grid.
-	await walk("move_right", player)
-	await walk("move_up", player)
-	check(starter.current_health == 1, "Healed before reaching the station")
-	await walk("move_up", player)
-	check(player.global_position == station.global_position, "Station is off the movement grid")
+	await process_frame
+	await process_frame
+	var interactor: Interactor = player.get_node("Interactor")
+	check(interactor.target == station, "The bench is not offered")
+	await hold()
+	check(starter.current_health == 1 and interactor.label.text == "You need a repair part", "Repaired without a part")
+
+	main.repair_parts = 2
+	check(starter.current_health == 1, "Repaired before the key was held")
+	await hold()
 	for member: ScraptureRuntime in main.scrapture_party:
 		check(member.current_health == member.get_final_max_health(), "Party member not healed")
 	check(starter.current_health == 30, "Armor bonus not included")
+	check(main.repair_parts == 1, "Parts left: %d" % main.repair_parts)
 	check(station.label.text == "Party repaired!", "Missing repair message")
 	check(player.movement_enabled, "Station locked movement")
-
-	station.body_entered.emit(player)
-	check(station.label.text == "Party is at full health.", "Missing full-health message")
+	await hold()
+	check(main.repair_parts == 1 and interactor.label.text == "Party is at full Health", "Paid at full Health")
 	station.message_timer.timeout.emit()
 	check(station.label.text == RepairStation.IDLE_TEXT, "Message did not reset")
 
 	main.start_battle(FAST)
 	starter.current_health = 1
-	station.body_entered.emit(player)
-	check(starter.current_health == 1, "Station healed during battle")
+	station.complete()
+	check(starter.current_health == 1 and main.repair_parts == 1, "Station healed during battle")
 	if not failed:
-		print("PASS: repair station heals the party outside battle")
+		print("PASS: repair station repairs the party for one part")
 	quit(1 if failed else 0)
