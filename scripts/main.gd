@@ -22,6 +22,7 @@ var battles_won: int = 0
 var boss_defeated: bool = false
 @onready var battle: Battle = $Battle 
 @onready var end_screen: EndScreen = $EndScreen
+@onready var pause_menu: PauseMenu = $PauseMenu
 @onready var inventory_screen: InventoryScreen = $HUD/InventoryScreen
 
 
@@ -33,6 +34,8 @@ func _ready() -> void:
 	battle.battle_won.connect(_on_battle_won)
 	end_screen.restart_requested.connect(restart_game)
 	end_screen.quit_requested.connect(quit_game)
+	pause_menu.restart_requested.connect(restart_game)
+	pause_menu.quit_requested.connect(quit_game)
 	battle.scrapture_captured.connect(_on_scrapture_captured) #scrapture captured signal connection
 	battle.module_salvaged.connect(_on_module_salvaged)
 	
@@ -66,6 +69,7 @@ func _on_unequip_requested(module: ModuleDefinition) -> void:
 
 func _on_battle_won(enemy: ScraptureRuntime) -> void:
 	battles_won += 1
+	get_tree().call_group("gate", "update_progress", battles_won)
 	if enemy.definition.is_boss:
 		boss_defeated = true
 
@@ -216,6 +220,14 @@ func _unhandled_input(event: InputEvent) -> void: #this is the function that wil
 	if battle.current_state == Battle.BattleState.AWAITING_CONTINUE and event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		battle.acknowledge_result()
+		return
+	if event.is_action_pressed("ui_cancel") and not end_screen.visible:
+		get_viewport().set_input_as_handled()
+		if inventory_screen.visible:
+			inventory_screen.visible = false
+			player.set_movement_enabled(true)
+		else:
+			pause_menu.open()
 		return
 	if event.is_action_pressed("inventory"):
 		if battle.is_active() or end_screen.visible:

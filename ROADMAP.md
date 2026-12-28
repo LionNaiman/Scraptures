@@ -57,6 +57,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
   - [x] 2.6d Module Weight ([details](#26d-module-weight)). Tests pass; needs a manual playtest
 - [x] 2.7 Make Fast Wild visible in battle (problem 5), with its new front view. The back view is still missing, so a captured one is mirrored
 - [x] 2.8 Final encounter: a boss (Armored Giant), a win state, a plain ending screen, restart. The text, name and art are placeholders until the story is decided
+- [x] 2.9 A gate that opens after a set number of won battles (2 for now, one inspector setting), and a pause menu on Esc: resume, restart, fullscreen, quit. The gate condition is a placeholder until the objectives are decided
 
 **Done when:** the player can go from start to ending and restart, no single loadout is best in every fight, and a new test covers the full route.
 
@@ -85,7 +86,7 @@ Proposed route:
 - [ ] 4.2 Battle background, hit reactions, short turn pauses, battle transition
 - [ ] 4.3 Module icons and pickup art; final names for all Scraptures
 - [ ] 4.4 Music and sound effects, with sources and licenses recorded in `CREDITS.md`
-- [ ] 4.5 Title screen, pause menu, volume, windowed/fullscreen, quit
+- [ ] 4.5 Title screen and volume (pause menu, fullscreen and quit are done in 2.9)
 - [ ] 4.6 Remove debug prints and unused prototype files
 
 **Done when:** no placeholder is visible anywhere on the route. After this, only fixes go in.
