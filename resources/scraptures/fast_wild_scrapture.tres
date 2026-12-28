@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="ScraptureDefinition" format=3 uid="uid://be473nlrwwkk"]
 
-[ext_resource type="SpriteFrames" path="res://art/scraptures/fast_wild/battle/fast_wild_battle_frames.tres" id="battle_frames"]
+[ext_resource type="Script" uid="uid://b3q0tcykcnyer" path="res://scripts/scraptures/scrapture_definition.gd" id="1_x7mvh"]
+[ext_resource type="SpriteFrames" uid="uid://c8jfks3voxu8k" path="res://art/scraptures/fast_wild/battle/fast_wild_battle_frames.tres" id="battle_frames"]
 [ext_resource type="SpriteFrames" path="res://art/scraptures/fast_wild/overworld/fast_wild_overworld_frames.tres" id="overworld_frames"]
 [ext_resource type="Resource" uid="uid://cx1w0b7c0nuw" path="res://resources/modules/engine.tres" id="salvage"]
-[ext_resource type="Script" uid="uid://b3q0tcykcnyer" path="res://scripts/scraptures/scrapture_definition.gd" id="1_x7mvh"]
 
 [resource]
 script = ExtResource("1_x7mvh")
 display_name = "Zipfang"
-overworld_frames = ExtResource("overworld_frames")
-battle_sprite_frames = ExtResource("battle_frames")
-battle_sprite_scale = 2.0
 base_max_health = 15
 base_speed = 6
 attachment_capacity = 2
 carry_limit = 2
+overworld_frames = ExtResource("overworld_frames")
+battle_sprite_frames = ExtResource("battle_frames")
 salvage_module = ExtResource("salvage")
 enemy_pattern = Array[int]([0, 0, 2])
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

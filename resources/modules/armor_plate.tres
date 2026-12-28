@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="ModuleDefinition" format=3 uid="uid://ceq3d6m8ybcja"]
 
-[ext_resource type="Texture2D" path="res://art/modules/armor_plate.png" id="icon"]
 [ext_resource type="Resource" uid="uid://1mvj3opof7ae" path="res://resources/moves/brace.tres" id="1_iwemt"]
 [ext_resource type="Script" uid="uid://c7n34hvsqloye" path="res://scripts/modules/module_definition.gd" id="1_owhxt"]
+[ext_resource type="Texture2D" uid="uid://c34n220rgc8ym" path="res://art/modules/armor_plate.png" id="icon"]
 
 [resource]
 script = ExtResource("1_owhxt")
-icon = ExtResource("icon")
 display_name = "Armor Plate"
+icon = ExtResource("icon")
 max_health_bonus = 10
 weight = 3
 granted_move = ExtResource("1_iwemt")

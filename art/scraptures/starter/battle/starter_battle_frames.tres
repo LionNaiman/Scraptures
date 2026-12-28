@@ -1,65 +1,33 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bcqsk6yq3s4cx"]
 
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_000.png" id="back_idle_0"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_001.png" id="back_idle_1"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_002.png" id="back_idle_2"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_003.png" id="back_idle_3"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_004.png" id="back_idle_4"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_005.png" id="back_idle_5"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_006.png" id="back_idle_6"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_007.png" id="back_idle_7"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/idle/frame_008.png" id="back_idle_8"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_000.png" id="back_attack_0"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_001.png" id="back_attack_1"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_002.png" id="back_attack_2"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_003.png" id="back_attack_3"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_004.png" id="back_attack_4"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_005.png" id="back_attack_5"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_006.png" id="back_attack_6"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/attack/frame_007.png" id="back_attack_7"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_000.png" id="back_hit_0"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_001.png" id="back_hit_1"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_002.png" id="back_hit_2"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_003.png" id="back_hit_3"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_004.png" id="back_hit_4"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_005.png" id="back_hit_5"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_006.png" id="back_hit_6"]
-[ext_resource type="Texture2D" path="res://art/scraptures/starter/battle/back/hit/frame_007.png" id="back_hit_7"]
+[ext_resource type="Texture2D" uid="uid://cco50tfnphjfs" path="res://art/scraptures/starter/battle/back/attack/frame_000.png" id="back_attack_0"]
+[ext_resource type="Texture2D" uid="uid://22jwagi0va0j" path="res://art/scraptures/starter/battle/back/attack/frame_001.png" id="back_attack_1"]
+[ext_resource type="Texture2D" uid="uid://c1kakbn6kh1bj" path="res://art/scraptures/starter/battle/back/attack/frame_002.png" id="back_attack_2"]
+[ext_resource type="Texture2D" uid="uid://bkxuuek6asmlj" path="res://art/scraptures/starter/battle/back/attack/frame_003.png" id="back_attack_3"]
+[ext_resource type="Texture2D" uid="uid://br5fqf0r7s1nm" path="res://art/scraptures/starter/battle/back/attack/frame_004.png" id="back_attack_4"]
+[ext_resource type="Texture2D" uid="uid://fjtvvnjo5pr3" path="res://art/scraptures/starter/battle/back/attack/frame_005.png" id="back_attack_5"]
+[ext_resource type="Texture2D" uid="uid://ddgc6b77pfehd" path="res://art/scraptures/starter/battle/back/attack/frame_006.png" id="back_attack_6"]
+[ext_resource type="Texture2D" uid="uid://cv0sg74r7qyjg" path="res://art/scraptures/starter/battle/back/attack/frame_007.png" id="back_attack_7"]
+[ext_resource type="Texture2D" uid="uid://wom81co58ma4" path="res://art/scraptures/starter/battle/back/hit/frame_000.png" id="back_hit_0"]
+[ext_resource type="Texture2D" uid="uid://dw1on7fir7oex" path="res://art/scraptures/starter/battle/back/hit/frame_001.png" id="back_hit_1"]
+[ext_resource type="Texture2D" uid="uid://c1281adeerlv3" path="res://art/scraptures/starter/battle/back/hit/frame_002.png" id="back_hit_2"]
+[ext_resource type="Texture2D" uid="uid://d2bjuwcjyneao" path="res://art/scraptures/starter/battle/back/hit/frame_003.png" id="back_hit_3"]
+[ext_resource type="Texture2D" uid="uid://cwp0d61b60u7c" path="res://art/scraptures/starter/battle/back/hit/frame_004.png" id="back_hit_4"]
+[ext_resource type="Texture2D" uid="uid://m8qc7j7xkdqw" path="res://art/scraptures/starter/battle/back/hit/frame_005.png" id="back_hit_5"]
+[ext_resource type="Texture2D" uid="uid://cceaeqawl2bs7" path="res://art/scraptures/starter/battle/back/hit/frame_006.png" id="back_hit_6"]
+[ext_resource type="Texture2D" uid="uid://bkn0xw8gor58o" path="res://art/scraptures/starter/battle/back/hit/frame_007.png" id="back_hit_7"]
+[ext_resource type="Texture2D" uid="uid://dkp1wlrgj6dfs" path="res://art/scraptures/starter/battle/back/idle/frame_000.png" id="back_idle_0"]
+[ext_resource type="Texture2D" uid="uid://bkuaye4o6fhjv" path="res://art/scraptures/starter/battle/back/idle/frame_001.png" id="back_idle_1"]
+[ext_resource type="Texture2D" uid="uid://0bhcq0g41mnh" path="res://art/scraptures/starter/battle/back/idle/frame_002.png" id="back_idle_2"]
+[ext_resource type="Texture2D" uid="uid://b10rjq1hq5f06" path="res://art/scraptures/starter/battle/back/idle/frame_003.png" id="back_idle_3"]
+[ext_resource type="Texture2D" uid="uid://c8i4wui5f5hj3" path="res://art/scraptures/starter/battle/back/idle/frame_004.png" id="back_idle_4"]
+[ext_resource type="Texture2D" uid="uid://b5swieiakfsxj" path="res://art/scraptures/starter/battle/back/idle/frame_005.png" id="back_idle_5"]
+[ext_resource type="Texture2D" uid="uid://sk4kqo763sjv" path="res://art/scraptures/starter/battle/back/idle/frame_006.png" id="back_idle_6"]
+[ext_resource type="Texture2D" uid="uid://dqv7rvk3esgfr" path="res://art/scraptures/starter/battle/back/idle/frame_007.png" id="back_idle_7"]
+[ext_resource type="Texture2D" uid="uid://bjlvb6w87nm6j" path="res://art/scraptures/starter/battle/back/idle/frame_008.png" id="back_idle_8"]
 
 [resource]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("back_idle_0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("back_idle_8")
-}],
-"loop": 1,
-"name": &"back_idle",
-"speed": 8.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("back_attack_0")
@@ -117,4 +85,36 @@ animations = [{
 "loop": 0,
 "name": &"back_hit",
 "speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("back_idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_8")
+}],
+"loop": 1,
+"name": &"back_idle",
+"speed": 8.0
 }]

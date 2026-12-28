@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://dvi0te1cofmqk"]
 
-[ext_resource type="Texture2D" path="res://art/world/tiles/scrapyard_grass.png" id="1_2fom5"]
-[ext_resource type="Texture2D" path="res://art/world/tiles/scrapyard_litter.png" id="2_fpixw"]
-[ext_resource type="Texture2D" path="res://art/world/tiles/scrapyard_metal.png" id="3_wkhpd"]
+[ext_resource type="Texture2D" uid="uid://b8p0xuc55ktlo" path="res://art/world/tiles/scrapyard_grass.png" id="1_2fom5"]
+[ext_resource type="Texture2D" uid="uid://cqg2f7lsbb8lr" path="res://art/world/tiles/scrapyard_litter.png" id="2_fpixw"]
+[ext_resource type="Texture2D" uid="uid://dk8adld8da3ea" path="res://art/world/tiles/scrapyard_metal.png" id="3_wkhpd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jrhg3"]
 texture = ExtResource("1_2fom5")
