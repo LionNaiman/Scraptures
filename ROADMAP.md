@@ -29,8 +29,8 @@ No full manual playthrough has been done.
 
 | # | Problem | Evidence |
 | --- | --- | --- |
-| 1 | No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
-| 2 | Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
+| 1 | **Capacity fixed in 2.6a; Weight follows in 2.6d.** No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
+| 2 | **Brace fixed in 2.6a; Battery follows in 2.6b.** Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
 | 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
 | 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
 | 5 | Fast Wild is invisible in battle: it has no `battle_sprite_frames` | `fast_wild_scrapture.tres` |
@@ -51,7 +51,7 @@ Each step is one branch and one reviewable change. A milestone is done only when
 - [x] 2.4 Battle feedback
 - [x] 2.5 Enemy patterns with announced heavy hits, and a repair station (problems 3 and 4). Tests pass; needs a manual playtest
 - [ ] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
-  - [ ] 2.6a New capacity costs (reopened, see open question 1), module stats, a distinct effect for Brace, and no duplicate modules on one Scrapture
+  - [x] 2.6a Capacity costs, a stronger block for Brace, no duplicate modules on one Scrapture, and a slower Fast Wild. Tests pass; needs a manual playtest
   - [ ] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power))
   - [ ] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory))
   - [ ] 2.6d Module Weight ([details](#26d-module-weight))
@@ -177,7 +177,7 @@ Proposed starting values, with Starter `base_energy` 4:
 - With these values, a Starter with only the Saw has 2 maximum Energy, so it can never use the 4-cost Saw attack. It would need the Battery too (maximum 5). Fix this before adding the Saw.
 - Basic Attack gives the most damage per Energy (4, against 2.5 for Arc Pulse and 2 for Engine Ram). Check in testing that module moves are still worth using.
 - Captured Scraptures can fight, so Fast Wild and Slow Wild also need a `base_energy`.
-- Guard and Brace would still be identical. Brace gets its distinct effect in 2.6a.
+- Brace blocks 75% since 2.6a and Guard 50%. If both also restore 2 Energy, Brace is always the better one; that is the reward for equipping Armor Plate.
 
 **Acceptance criteria**
 
@@ -211,7 +211,7 @@ Proposed starting values, with Starter `base_energy` 4:
 
 - Wild Scraptures carry no modules today, so each species needs a defined salvage reward.
 - A beaten enemy has 0 Health, and a Scrapture with 0 Health cannot be selected to fight. Capture must set its Health to at least 1.
-- Salvage can give duplicate modules, and nothing in the code stops equipping two of the same kind yet. 2.6a adds that rule; spare copies can go on other Scraptures.
+- Salvage can give duplicate modules, and 2.6a stops equipping two of the same kind on one Scrapture; spare copies can go on other Scraptures.
 - Replacing mid-battle capture removes the Capture button and its key, and changes most battle tests.
 
 **Acceptance criteria**
@@ -242,9 +242,9 @@ Proposed starting values, with Starter `base_energy` 4:
 
 **Code check**
 
-- The capacity costs are reopened so that they work together with Weight (open question 1).
+- Since 2.6a the Starter fits two of the three modules, so Weight separates the pairs.
 - With the proposed values, Engine + Armor Plate weighs 5, so the penalty (-2) cancels the Engine's whole Speed bonus (+2).
-- Speed only decides who acts first. The Starter's Speed would range from 4 to 7, always between Slow Wild (3) and Fast Wild (8), so Weight would not change any current Starter fight. Lowering Fast Wild to 6 would fix this: with the Engine alone or Engine + Battery (7) the Starter acts first, but with Engine + Armor Plate (5) it acts second.
+- Speed only decides who acts first. The Starter's Speed would range from 4 to 7, and Fast Wild has Speed 6 since 2.6a, so Weight decides that fight: with the Engine alone or Engine + Battery (7) the Starter acts first, but with Engine + Armor Plate (5) it acts second.
 - Fast Wild and Slow Wild also need a `carry_limit`.
 
 **Acceptance criteria**
@@ -291,17 +291,14 @@ Proposed starting values, with Starter `base_energy` 4:
 
 **Why later:** the demo has only a Starter and two wild species. Every result needs its own art, so the recipe list must stay small.
 
-### Open questions
-
-1. What are the new capacity costs? **Proposed:** every module costs 1 and the Starter's capacity drops from 3 to 2, so the player picks two of three and Weight separates the pairs.
-2. Should Fast Wild's Speed drop from 8 to 6, so Weight can change who acts first? **Proposed:** yes.
-
 ## Design decisions
 
 | Decision | Recommendation (open unless marked decided) |
 | --- | --- |
-| Module costs | **Reopened 2026-12-28.** Previously decided 2026-12-27: Engine 2, Battery 2, Armor Plate 1, starter capacity 3. See open question 1 |
-| Module identity | Engine: act first and hit hard. Battery: ignores guard. Armor Plate: Brace blocks more than Guard |
+| Module costs | **Decided 2026-12-28:** every module costs 1 and the Starter's capacity is 2, so it carries two of the three. Replaces the 2026-12-27 costs |
+| Guard and Brace | **Decided 2026-12-28:** Guard blocks 50% of the damage, Brace 75% |
+| Fast Wild Speed | **Decided 2026-12-28:** 6 instead of 8, so modules can change who acts first |
+| Module identity | Engine: act first and hit hard. Battery: ignores guard. Armor Plate: Brace blocks more than Guard (done in 2.6a) |
 | Enemy behavior | **Decided 2026-12-27:** each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
 | Healing | **Decided 2026-12-27:** a repair station on the route, which also teaches loadout changes |
 | Boss | A larger, modified Scrapture with its own equipped modules, showing the main idea of the game |

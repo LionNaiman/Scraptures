@@ -8,6 +8,7 @@
 script = ExtResource("1_ca7rg")
 display_name = "Starter"
 base_max_health = 20
+attachment_capacity = 2
 battle_texture = ExtResource("1_qnuoa")
 battle_sprite_frames = ExtResource("1_7whp3")
 metadata/_custom_type_script = "uid://b3q0tcykcnyer"

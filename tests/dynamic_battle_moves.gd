@@ -51,6 +51,7 @@ func run() -> void:
 	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
 	battle = main.battle
 	var player: ScraptureRuntime = main.selected_scrapture
+	player.definition.attachment_capacity = 3 # Room for three moves in the menu.
 	var encounter: EncounterTrigger = main.get_node("FinalEncounter")
 	check(main.start_battle(encounter.scrapture_definition), "Start battle")
 	var enemy := battle.enemy_scrapture
@@ -64,7 +65,7 @@ func run() -> void:
 	check(player.equip_module(BATTERY), "Equip Battery")
 	check_menu([ENGINE, BATTERY])
 	check(player.equip_module(ARMOR), "Equip Armor Plate")
-	check(not player.equip_module(ENGINE), "Capacity exceeded")
+	check(player.get_remaining_capacity() == 0 and not player.equip_module(ENGINE.duplicate()), "Capacity exceeded")
 	check_menu([ENGINE, BATTERY, ARMOR])
 	await process_frame
 	await process_frame
@@ -82,7 +83,7 @@ func run() -> void:
 			click(third)
 		else:
 			press_six()
-		check(player.current_health == hp - battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE), "Brace damage reduction")
+		check(player.current_health == hp - battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE, ARMOR.granted_move.block_ratio), "Brace damage reduction")
 		check(battle.result_label.text.contains(ARMOR.granted_move.display_name), "Expected Brace")
 		check(enemy.current_health == enemy.get_final_max_health(), "Brace damaged the enemy")
 	check(player.unequip_module(ENGINE), "Remove Engine")

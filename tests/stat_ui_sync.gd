@@ -35,6 +35,8 @@ func run() -> void:
 	main.get_node("FinalEncounter").scrapture_definition.enemy_pattern.clear() # Always attacks.
 	screen = main.inventory_screen
 	var starter: ScraptureRuntime = main.selected_scrapture
+	starter.definition.attachment_capacity = 3 # Room for all three modules.
+	screen.display_scrapture(starter)
 	var battle: Battle = main.battle
 	var encounter: EncounterTrigger = main.get_node("FinalEncounter")
 	check_panel(starter)

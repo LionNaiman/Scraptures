@@ -37,6 +37,9 @@ func get_remaining_capacity() -> int:
 	return definition.attachment_capacity - get_used_capacity() #this is the command that will be sent to the remaining capacity function
 
 func can_equip_module(module: ModuleDefinition) -> bool:
+	if equipped_modules.has(module): # only one of each module per Scrapture
+		return false
+
 	return module.capacity_cost <= get_remaining_capacity() #this is the command that will be sent to the can equip module function
 
 func unequip_module(module: ModuleDefinition) -> bool: #this is the function that will be called to unequip a module

@@ -144,9 +144,10 @@ func _on_equip_requested(module: ModuleDefinition) -> void:
 	var equipped_successfully: bool = try_equip_module_from_inventory(module)
 
 	if not equipped_successfully:
-		inventory_screen.show_feedback(
-			"Not enough Attachment Capacity."
-		)
+		if selected_scrapture != null and selected_scrapture.equipped_modules.has(module):
+			inventory_screen.show_feedback("%s is already equipped." % module.display_name)
+		else:
+			inventory_screen.show_feedback("Not enough Attachment Capacity.")
 		return
 
 	inventory_screen.show_feedback("")

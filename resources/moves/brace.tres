@@ -6,4 +6,5 @@
 script = ExtResource("1_775vk")
 display_name = "Brace"
 move_kind = 1
+block_ratio = 0.75
 metadata/_custom_type_script = "uid://c8p2yw6s5nq3b"

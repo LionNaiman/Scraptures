@@ -21,7 +21,7 @@ enum BattleAction {
 
 const BASIC_ATTACK_DAMAGE: int = 4
 const HEAVY_ATTACK_DAMAGE: int = 6
-const GUARDED_DAMAGE: int = 2
+const GUARD_BLOCK_RATIO: float = 0.5
 
 var current_state: BattleState = BattleState.INACTIVE
 var player_scrapture: ScraptureRuntime
@@ -204,8 +204,8 @@ func perform_basic_attack(
 		)
 		end_battle(defender)
 
-func get_guarded_damage(damage: int) -> int:
-	return maxi(1, int(damage * 0.5))
+func get_guarded_damage(damage: int, block_ratio: float = GUARD_BLOCK_RATIO) -> int:
+	return maxi(1, int(damage * (1.0 - block_ratio)))
 
 
 
@@ -375,10 +375,11 @@ func perform_round(
 		player_action == BattleAction.GUARD
 		and enemy_action != ScraptureDefinition.EnemyAction.GUARD
 	):
+		var block_ratio := selected_move.block_ratio if selected_move != null else GUARD_BLOCK_RATIO
 		perform_basic_attack(
 			enemy_scrapture,
 			player_scrapture,
-			get_guarded_damage(enemy_damage)
+			get_guarded_damage(enemy_damage, block_ratio)
 		)
 
 
