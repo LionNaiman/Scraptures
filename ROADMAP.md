@@ -13,8 +13,7 @@ The vision, scope limits and coding standards in `AGENTS.md` still apply.
 
 ## Where the game stands
 
-Checked on branch `milestone/2.4-battle-feedback`, including its uncommitted changes, with Godot 4.7.1.
-All 7 scripts in `tests/` pass. The main scene was also run and screenshotted.
+First checked on 2026-12-27 with Godot 4.7.1. The table below marks what has been fixed since. All 19 scripts in `tests/` pass.
 No full manual playthrough has been done.
 
 ### Working
@@ -66,19 +65,8 @@ Each step is one branch and one reviewable change. A milestone is done only when
 - [x] 3.1 Technical base (problems 6 and 7): the PixelLab map is active, with map edges, water, ruins, car, building and trees solid. The camera is zoomed 2x and stops at the map edges. `WorldMap.tscn` is no longer used
 - [ ] 3.2 Greybox the route using existing PixelLab tiles (done, tests pass); playtest pacing before decorating
 - [x] 3.3 Place pickups, encounters, the repair station and the gate to the final area. A line of trees closes the rest of the way. Positions can change once the story and objectives are decided together. `tests/map_route.gd` plays the full route
-- [ ] 3.4 Introduction, current objective and control hints (problem 9)
-- [ ] 3.5 Decorate, set Y-sorting, check for places to get stuck or skip ahead
 
-Proposed route:
-
-1. **Camp:** meet the starter, learn movement
-2. **Scrap field:** find the Engine, learn to equip
-3. **Fast Wild meadow:** first battle and capture
-4. **Fork:** Battery on one side, Armor Plate on the other; Slow Wild nearby
-5. **Repair station:** heal and change the loadout
-6. **Gate and boss:** a fight that rewards a considered loadout
-
-**Done when:** a new player finishes the route without help in roughly 15-20 minutes.
+This map is a stand-in. Milestone 3c replaces it with the scrapyard and the street, so 3.2 and the old 3.4 and 3.5 moved there.
 
 ### 3b. Game feel (decided 2026-12-28)
 
@@ -87,10 +75,51 @@ Smooth, breathing pixel art with a warm golden hour mood. Movement stays on the 
 - [x] 3b.1 Continuous walking with no stop between tiles, newest direction key wins, Shift to run, gliding camera, dust and shadow
 - [x] 3b.2 Living world: wind, water, golden hour light, particles, breathing Scraptures, animated pickups, station and gate. Tests pass; needs a manual playtest
 - [ ] Playtest and tune 3b.1 and 3b.2 with the developer before continuing
-- [ ] 3b.3 Transitions into and out of battles and menus
-- [ ] 3b.4 Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
+- [ ] 3b.3 Transitions into and out of battles and menus. Done as step 5 of 3c
+- [ ] 3b.4 Step 5 of 3c. Battles played step by step: lunges, hits, effects, sliding bars, readable text, a background. This covers 4.2
 
 **Done when:** the developer has played it and likes how it moves.
+
+### 3c. Zetz's story (decided 2026-12-28)
+
+The demo follows the [story brief](docs/story-demo-brief.md), from the theft to the peak.
+
+| Beat | What the player does |
+| --- | --- |
+| 1. Theft | Steals the module on the street and runs. Every route ends with the gang |
+| 2. The fall | The leader tears off the prosthesis and leaves Zetz in the scrapyard |
+| 3. The rabbit | It brings two wrong parts, then the core. The player builds the arm |
+| 4. Survival | The rabbit joins and follows. First battles, first Reboot or Dismantle |
+| 5. The gang returns | The enforcer and his robot come for the core |
+| 6. The peak | The rabbit's core breaks. The player takes the arm apart to save it |
+| 7. After | The rabbit gives a part of itself. The arm lights up, changed |
+
+Steps, in this order. Step 5 does not need new art, so it can move ahead of steps 2 to 4.
+
+- [x] 1. Roadmap and brief
+- [ ] 2. Connect PixelLab and make samples of Zetz and the scrapyard. The developer chooses the look
+- [ ] 3. Zetz: with prosthesis, without a hand, with the junk arm. Idle and walk in 4 directions, left and right drawn separately
+- [ ] 4. Scrapyard map, about 48x32 tiles, with one gated exit. The developer walks through it before the story goes in
+- [ ] 5. Battles with weight and transitions (3b.3 and 3b.4)
+- [ ] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3)
+- [ ] 7. One arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
+- [ ] 8. Boss, peak and ending (beats 5 to 7), balanced again by simulation
+- [ ] 9. Street and theft (beat 1). If time gets tight, this becomes a few still pictures
+
+**The arm** holds the core and one more module, which then cannot be on a Scrapture:
+
+| In the arm | Help, once per battle |
+| --- | --- |
+| Core only | Repair some Health |
+| + Battery | Restore Energy |
+| + Armor Plate | Block one hit completely |
+| + Engine | The next attack hits harder |
+
+**Rules for the peak:** it cannot be skipped or failed. The boss fight always uses the rabbit. Losing the last phase restarts only that phase. The rabbit's gift comes after the victory.
+
+**Still open:** names for the rabbit, the leader and the enforcer; the final dialogue; which hand is missing.
+
+**Done when:** the demo plays from the theft to the ending, and the developer feels the peak works.
 
 ### 4. Polish, then lock scope
 
@@ -290,12 +319,16 @@ Starting values, with every Scrapture's `base_energy` 4:
 | Enemy behavior | **Decided 2026-12-27:** each species gets a readable pattern: Fast Wild attacks often, Slow Wild alternates guard and heavy hits |
 | Healing | **Decided 2026-12-27:** a repair station on the route, which also teaches loadout changes |
 | Boss | **Decided 2026-12-28:** a giant armored turtle. 28 Health, Speed 3, repeats attack, guard, announced heavy hit. In simulation every module pair wins by blocking heavy hits, and a Starter without modules cannot win. Careless attacking loses with Engine + Battery; Armor Plate pairs survive it |
-| Story and objectives | **Decided 2026-12-28:** the developer and the AI work these out together before introduction and objective text (3.4) are built |
+| Story | **Decided 2026-12-28:** the [story brief](docs/story-demo-brief.md), built in milestone 3c. Zetz's motive for the theft is never shown or hinted at |
+| The stolen module | **Decided 2026-12-28:** lost in the struggle, brought back by the rabbit, and used as the core of the new arm. The gang returns for it |
+| The arm in battle | **Decided 2026-12-28:** one help per battle, chosen by the module in the arm |
+| Electricity | **Decided 2026-12-28:** keep Battle Energy instead of the brief's hard power budget |
+| Map size | **Decided 2026-12-28:** a short street and one scrapyard |
 | Save system | None for the friends build; reconsider for Steam |
 
 ## Out of scope for the demo
 
-Multiplayer, breeding, procedural maps, type charts, leveling, shops, more than one area, more than three regular species plus the boss. Also after the demo: module durability, Scrapture fusion and the Saw.
+Multiplayer, breeding, procedural maps, type charts, leveling, shops, areas beyond the street and the scrapyard, more than three regular species plus the boss. Also after the demo: module durability, Scrapture fusion and the Saw.
 
 ## Working with AI
 
