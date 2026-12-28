@@ -32,6 +32,10 @@ layout_mode = 2
 text = "Capacity: 0 / 3
 "
 
+[node name="WeightLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "Weight: 0 / 3"
+
 [node name="EquippedModulesLabel" type="Label" parent="Content" unique_id=38899585]
 layout_mode = 2
 text = "Equipped Modules:

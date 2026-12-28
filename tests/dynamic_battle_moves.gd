@@ -29,10 +29,10 @@ func check_menu(modules: Array) -> void:
 		check(button != null and button.text.begins_with(modules[i].granted_move.display_name), "Wrong move at slot %d" % i)
 
 
-func press_six() -> void:
+func press_five() -> void:
 	for pressed in [true, false]:
 		var event := InputEventKey.new()
-		event.physical_keycode = KEY_6
+		event.physical_keycode = KEY_5
 		event.pressed = pressed
 		root.push_input(event, true)
 
@@ -75,7 +75,7 @@ func run() -> void:
 	player.current_health = player.get_final_max_health()
 	battle.current_state = Battle.BattleState.RESOLVING
 	click(third)
-	press_six()
+	press_five()
 	check(player.current_health == player.get_final_max_health(), "Move ran during resolution")
 	battle.current_state = Battle.BattleState.WAITING_FOR_PLAYER_ACTION
 	for mouse in [true, false]:
@@ -83,14 +83,14 @@ func run() -> void:
 		if mouse:
 			click(third)
 		else:
-			press_six()
+			press_five()
 		check(player.current_health == hp - battle.get_guarded_damage(Battle.BASIC_ATTACK_DAMAGE, ARMOR.granted_move.block_ratio), "Brace damage reduction")
 		check(battle.result_label.text.contains(ARMOR.granted_move.display_name), "Expected Brace")
 		check(enemy.current_health == enemy.get_final_max_health(), "Brace damaged the enemy")
 	check(player.unequip_module(ENGINE), "Remove Engine")
 	check_menu([BATTERY, ARMOR])
 	var hp := player.current_health
-	press_six()
+	press_five()
 	check(player.current_health == hp, "Removed slot still active")
 	BattleHelper.capture(battle)
 	main.inventory_screen.scrapture_selected.emit(enemy)

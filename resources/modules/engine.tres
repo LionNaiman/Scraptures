@@ -8,6 +8,7 @@ resource_name = "Engine"
 script = ExtResource("1_n2snp")
 display_name = "Engine"
 speed_bonus = 2
+weight = 2
 power = -1
 granted_move = ExtResource("1_a4gn2")
 metadata/_custom_type_script = "uid://c7n34hvsqloye"

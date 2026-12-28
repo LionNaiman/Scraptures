@@ -7,6 +7,7 @@ extends PanelContainer
 @onready var speed_label: Label = $Content/SpeedLabel
 @onready var energy_label: Label = $Content/EnergyLabel
 @onready var capacity_label: Label = $Content/CapacityLabel
+@onready var weight_label: Label = $Content/WeightLabel
 @onready var equipped_modules_label: Label = $Content/EquippedModulesLabel
 
 
@@ -33,6 +34,10 @@ func display_scrapture(scrapture: ScraptureRuntime) -> void:
 		+ " / "
 		+ str(scrapture.definition.attachment_capacity)
 	)
+
+	weight_label.text = "Weight: %d / %d" % [scrapture.get_total_weight(), scrapture.definition.carry_limit]
+	if scrapture.get_weight_penalty() > 0:
+		weight_label.text += " (-%d Speed)" % scrapture.get_weight_penalty()
 
 	equipped_modules_label.text = "Equipped Modules:"
 

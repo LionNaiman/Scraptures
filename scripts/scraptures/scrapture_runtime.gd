@@ -67,7 +67,18 @@ func get_final_speed() -> int: #this is the function that will be called to get 
 	for module: ModuleDefinition in equipped_modules:
 		final_speed += module.speed_bonus
 
-	return final_speed
+	return final_speed - get_weight_penalty()
+
+func get_total_weight() -> int:
+	var total: int = 0
+
+	for module: ModuleDefinition in equipped_modules:
+		total += module.weight
+
+	return total
+
+func get_weight_penalty() -> int: # Speed lost to weight above the carry limit
+	return maxi(0, get_total_weight() - definition.carry_limit)
 
 func get_final_max_health() -> int:
 	var final_max_health: int = definition.base_max_health

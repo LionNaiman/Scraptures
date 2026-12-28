@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_m6s5u")
 display_name = "Battery"
+weight = 1
 power = 3
 granted_move = ExtResource("1_37i7f")
 metadata/_custom_type_script = "uid://c7n34hvsqloye"

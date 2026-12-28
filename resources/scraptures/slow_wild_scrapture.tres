@@ -11,6 +11,7 @@ script = ExtResource("1_tqukt")
 display_name = "Slow Wild"
 base_max_health = 20
 base_speed = 3
+carry_limit = 5
 overworld_texture = ExtResource("3_tp1ny")
 battle_texture = ExtResource("1_j6dv8")
 battle_sprite_frames = ExtResource("1_b21fb")

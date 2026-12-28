@@ -7,5 +7,6 @@
 script = ExtResource("1_owhxt")
 display_name = "Armor Plate"
 max_health_bonus = 10
+weight = 3
 granted_move = ExtResource("1_iwemt")
 metadata/_custom_type_script = "uid://c7n34hvsqloye"

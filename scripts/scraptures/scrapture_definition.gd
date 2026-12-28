@@ -13,6 +13,7 @@ enum EnemyAction {
 @export var base_speed: int = 5
 @export var base_energy: int = 4
 @export var attachment_capacity: int = 3
+@export var carry_limit: int = 3 # each point of module weight above this costs 1 Speed
 @export var overworld_texture: Texture2D 
 @export var battle_texture: Texture2D
 @export var battle_sprite_frames: SpriteFrames

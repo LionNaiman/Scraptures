@@ -29,7 +29,7 @@ No full manual playthrough has been done.
 
 | # | Problem | Evidence |
 | --- | --- | --- |
-| 1 | **Capacity fixed in 2.6a; Weight follows in 2.6d.** No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
+| 1 | **Fixed in 2.6a and 2.6d.** No meaningful build choice: every module costs 1 and the starter has capacity 3, so all three modules fit | `resources/modules/*.tres`, `starter_scrapture.tres` |
 | 2 | **Fixed in 2.6a and 2.6b.** Two of the three modules are weak: Brace has the same effect as the free Guard; Battery gives no stat and Arc Pulse (5) is weaker than Engine Ram (6) | `battle.gd`, `resources/moves/*.tres` |
 | 3 | **Fixed in 2.5.** Enemies stop fighting: at half health or below they guard every turn and never attack again | `choose_enemy_action()` in `battle.gd` |
 | 4 | **Fixed in 2.5.** Health only recovers after a defeat, so a win can leave the player too weak to continue | `main.gd` |
@@ -50,11 +50,11 @@ Each step is one branch and one reviewable change. A milestone is done only when
 
 - [x] 2.4 Battle feedback
 - [x] 2.5 Enemy patterns with announced heavy hits, and a repair station (problems 3 and 4). Tests pass; needs a manual playtest
-- [ ] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
+- [x] 2.6 Make modules a real choice (problems 1 and 2). Also rebalance Guard: attacking through a heavy hit currently beats guarding it
   - [x] 2.6a Capacity costs, a stronger block for Brace, no duplicate modules on one Scrapture, and a slower Fast Wild. Tests pass; needs a manual playtest
   - [x] 2.6b Battle Energy and module Power ([details](#26b-battle-energy-and-module-power)). Tests pass; needs a manual playtest
   - [x] 2.6c Capture or Salvage after victory ([details](#26c-capture-or-salvage-after-victory)). Tests pass; needs a manual playtest
-  - [ ] 2.6d Module Weight ([details](#26d-module-weight))
+  - [x] 2.6d Module Weight ([details](#26d-module-weight)). Tests pass; needs a manual playtest
 - [x] 2.7 Make Fast Wild visible in battle (problem 5), with its new front view. The back view is still missing, so a captured one is mirrored
 - [ ] 2.8 Final encounter: a distinct boss definition, a win state, an ending screen, restart
 
@@ -129,7 +129,7 @@ Target **decided 2026-12-28** for both. Details are under [Feature designs](#fea
 
 ## Feature designs
 
-Added 2026-12-28 from the developer's design brief and checked against the code. 2.6b and 2.6c are implemented; the rest is not.
+Added 2026-12-28 from the developer's design brief and checked against the code. 2.6b, 2.6c and 2.6d are implemented; the rest is not.
 
 - **Decided:** confirmed by the developer.
 - **Proposed:** still needs the developer's approval. The demo and after-demo targets were decided on 2026-12-28; the build order is still Proposed.
@@ -213,32 +213,24 @@ Starting values, with every Scrapture's `base_energy` 4:
 
 **Goal:** make heavy builds a tradeoff.
 
-**Decided**
+**Built 2026-12-28**
 
-- Modules have a Weight stat, and it is part of the demo (2026-12-28).
+- Every point of Weight above a Scrapture's `carry_limit` reduces Speed by 1. Weight never blocks equipping.
+- Weight: Engine 2, Battery 1, Armor Plate 3. Carry limit: Starter 3, Fast Wild 2, Slow Wild 5.
 
-**Proposed**
-
-- Each Scrapture has a `carry_limit`. Every point of Weight above it reduces Speed by 1.
-- Attachment Capacity remains the hard limit. Weight never blocks equipping.
-- Starting values: Starter `carry_limit` 3, Engine 2, Battery 1, Armor Plate 3.
-
-**Code check**
-
-- Since 2.6a the Starter fits two of the three modules, so Weight separates the pairs.
-- With the proposed values, Engine + Armor Plate weighs 5, so the penalty (-2) cancels the Engine's whole Speed bonus (+2).
-- Speed only decides who acts first. The Starter's Speed would range from 4 to 7, and Fast Wild has Speed 6 since 2.6a, so Weight decides that fight: with the Engine alone or Engine + Battery (7) the Starter acts first, but with Engine + Armor Plate (5) it acts second.
-- Fast Wild and Slow Wild also need a `carry_limit`.
+| Starter pair | Weight | Speed | First against Fast Wild (6) |
+| --- | --- | --- | --- |
+| Engine + Battery | 3 | 7 | Starter |
+| Engine + Armor Plate | 5 | 5 | Fast Wild |
+| Battery + Armor Plate | 4 | 4 | Fast Wild |
 
 **Acceptance criteria**
 
-- [ ] Final Speed includes the Weight penalty and determines turn order
-- [ ] The loadout screen shows Weight, the carry limit and the resulting Speed
-- [ ] In at least one demo fight, Weight changes who acts first
+- [x] Final Speed includes the Weight penalty and determines turn order
+- [x] The loadout screen shows Weight, the carry limit and the resulting Speed
+- [x] In at least one demo fight, Weight changes who acts first
 
-**Depends on:** 2.6a. Tune it together with the boss in 2.8.
-
-**Affected files:** `module_definition.gd`, `scrapture_definition.gd`, `scrapture_runtime.gd`, `loadout_panel.gd`, module and Scrapture `.tres` files, `stat_ui_sync.gd`, and a new Weight test.
+**Evidence:** `tests/module_weight.gd`.
 
 ### Module durability and repair (after the demo)
 

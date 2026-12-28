@@ -28,6 +28,8 @@ func check_panel(member: ScraptureRuntime) -> void:
 	check(panel.energy_label.text == "Max Energy: %d" % member.get_max_energy(), "Selected Energy")
 	check(panel.capacity_label.text == "Capacity: %d / %d" % [
 		member.get_used_capacity(), member.definition.attachment_capacity], "Selected capacity")
+	check(panel.weight_label.text.begins_with("Weight: %d / %d" % [
+		member.get_total_weight(), member.definition.carry_limit]), "Selected weight")
 	check(screen.equipped_modules_option_button.item_count == member.equipped_modules.size(), "Equipment count")
 
 
