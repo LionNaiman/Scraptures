@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/scraptures/boss/battle/front/idle/frame_000.png" id="front_idle_0"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("front_idle_0")
+}],
+"loop": 1,
+"name": &"front_idle",
+"speed": 6.0
+}]

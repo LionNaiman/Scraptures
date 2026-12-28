@@ -15,15 +15,17 @@ const BREATH_SPEED: float = 2.4
 const BREATH_AMOUNT: float = 0.045
 const NOTICE_DISTANCE: float = 88.0
 const FORGET_DISTANCE: float = 130.0
+const FEET_Y: float = 13.0
+const NOTICE_GAP: float = 26.0
 
 var spawn_position: Vector2
 var is_moving: bool = false
 var has_noticed: bool = false
 var hop_height: float = 0.0
 var breath_time: float = randf() * TAU
-var feet_offset: float = 0.0
+var facing: String = "left"
 
-@onready var scrapture_sprite: Sprite2D = $ScraptureSprite
+@onready var scrapture_sprite: AnimatedSprite2D = $ScraptureSprite
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var shadow: Sprite2D = $Shadow
 @onready var notice_label: Label = $NoticeLabel
@@ -35,19 +37,19 @@ func _ready() -> void:
 	if scrapture_definition == null:
 		return
 
-	scrapture_sprite.texture = (
-		scrapture_definition.overworld_texture
-	)
-	scrapture_sprite.scale = Vector2.ONE * scrapture_definition.overworld_scale
-	scrapture_sprite.modulate = scrapture_definition.sprite_tint
-	var image := scrapture_sprite.texture.get_image()
+	scrapture_sprite.sprite_frames = scrapture_definition.overworld_frames
+	show_pose("idle")
+	var image := scrapture_sprite.sprite_frames.get_frame_texture("idle_left", 0).get_image()
 	if image.is_compressed():
 		image.decompress()
-	# The feet are at the lowest drawn pixel. They stay in place while the body breathes.
-	feet_offset = image.get_used_rect().end.y - image.get_height() / 2.0
-	shadow.position.y = feet_offset * scrapture_definition.overworld_scale
-	shadow.scale = Vector2(0.9, 0.3) * image.get_used_rect().size.x / 24.0 * scrapture_definition.overworld_scale
-	notice_label.position.y = -38.0 - 14.0 * (scrapture_definition.overworld_scale - 1.0)
+	var drawn := image.get_used_rect()
+	# Every creature stands on the same line of its tile, whatever its size.
+	# Drawing it above the node keeps the feet in place while the body breathes.
+	scrapture_sprite.position.y = FEET_Y
+	scrapture_sprite.offset.y = image.get_height() / 2.0 - drawn.end.y
+	shadow.position.y = FEET_Y - 1.0
+	shadow.scale = Vector2(0.9, 0.3) * drawn.size.x / 26.0
+	notice_label.position.y = FEET_Y - drawn.size.y - NOTICE_GAP
 
 
 func _process(delta: float) -> void:
@@ -55,9 +57,8 @@ func _process(delta: float) -> void:
 		return
 	breath_time += delta * BREATH_SPEED * (1.6 if has_noticed else 1.0)
 	var breath := sin(breath_time) * BREATH_AMOUNT
-	var size := scrapture_definition.overworld_scale
-	scrapture_sprite.scale = Vector2(1.0 - breath * 0.5, 1.0 + breath) * size
-	scrapture_sprite.position.y = -feet_offset * breath * size - hop_height
+	scrapture_sprite.scale = Vector2(1.0 - breath * 0.5, 1.0 + breath)
+	scrapture_sprite.position.y = FEET_Y - hop_height
 	update_notice()
 
 
@@ -69,7 +70,7 @@ func update_notice() -> void:
 	var distance := global_position.distance_to(player.global_position)
 	if has_noticed:
 		if not is_moving:
-			face(player.global_position.x - global_position.x)
+			face(player.global_position - global_position)
 		has_noticed = distance < FORGET_DISTANCE
 	elif distance < NOTICE_DISTANCE:
 		has_noticed = true
@@ -87,10 +88,23 @@ func show_notice() -> void:
 		create_tween().tween_method(set_hop, 0.0, 1.0, 0.25)
 
 
-# The overworld art faces left.
-func face(direction_x: float) -> void:
-	if not is_zero_approx(direction_x):
-		scrapture_sprite.flip_h = direction_x > 0.0
+func face(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
+	if absf(direction.x) >= absf(direction.y):
+		facing = "right" if direction.x > 0.0 else "left"
+	else:
+		facing = "down" if direction.y > 0.0 else "up"
+	show_pose("walk" if is_moving else "idle")
+
+
+# Falls back to standing when a creature has no walk art yet.
+func show_pose(pose: String) -> void:
+	var animation := pose + "_" + facing
+	if not scrapture_sprite.sprite_frames.has_animation(animation):
+		animation = "idle_" + facing
+	if scrapture_sprite.animation != animation or not scrapture_sprite.is_playing():
+		scrapture_sprite.play(animation)
 
 
 func set_hop(progress: float) -> void:
@@ -170,7 +184,7 @@ func _on_wander_timer_timeout() -> void:
 		return
 
 	is_moving = true
-	face(direction.x)
+	face(direction)
 
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_method(set_hop, 0.0, 1.0, WANDER_MOVE_DURATION)
@@ -185,3 +199,4 @@ func _on_wander_timer_timeout() -> void:
 	await tween.finished
 
 	is_moving = false
+	show_pose("idle")

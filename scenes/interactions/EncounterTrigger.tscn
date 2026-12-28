@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://s08wpii7loi5"]
 
 [ext_resource type="Script" uid="uid://c02k5s5k0y8a7" path="res://scripts/interactions/encounter_trigger.gd" id="1_wh713"]
-[ext_resource type="Texture2D" uid="uid://bmlekw6l8huvd" path="res://icon.svg" id="2_d2lv3"]
 [ext_resource type="Texture2D" path="res://resources/world/soft_shadow.tres" id="3_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wh713"]
@@ -15,8 +14,7 @@ script = ExtResource("1_wh713")
 scale = Vector2(0.9, 0.3)
 texture = ExtResource("3_shadow")
 
-[node name="ScraptureSprite" type="Sprite2D" parent="." unique_id=1056452530]
-texture = ExtResource("2_d2lv3")
+[node name="ScraptureSprite" type="AnimatedSprite2D" parent="." unique_id=1056452530]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042675267]
 shape = SubResource("RectangleShape2D_wh713")

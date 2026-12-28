@@ -157,7 +157,6 @@ func _set_battle_sprite(
 	var frames := definition.battle_sprite_frames
 	sprite.sprite_frames = frames
 	sprite.scale = Vector2.ONE * definition.battle_sprite_scale
-	sprite.modulate = definition.sprite_tint
 	sprite.self_modulate = Color.WHITE
 	sprite.flip_h = false
 	if frames == null:

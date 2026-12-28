@@ -1,0 +1,87 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_000.png" id="back_idle_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_001.png" id="back_idle_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_002.png" id="back_idle_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_003.png" id="back_idle_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_004.png" id="back_idle_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_005.png" id="back_idle_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_006.png" id="back_idle_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_007.png" id="back_idle_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/back/idle/frame_008.png" id="back_idle_8"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_000.png" id="front_idle_0"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_001.png" id="front_idle_1"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_002.png" id="front_idle_2"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_003.png" id="front_idle_3"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_004.png" id="front_idle_4"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_005.png" id="front_idle_5"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_006.png" id="front_idle_6"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_007.png" id="front_idle_7"]
+[ext_resource type="Texture2D" path="res://art/scraptures/slow_wild/battle/front/idle/frame_008.png" id="front_idle_8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("back_idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("back_idle_8")
+}],
+"loop": 1,
+"name": &"back_idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("front_idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("front_idle_8")
+}],
+"loop": 1,
+"name": &"front_idle",
+"speed": 6.0
+}]

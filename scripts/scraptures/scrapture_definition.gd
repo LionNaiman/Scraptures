@@ -15,12 +15,9 @@ enum EnemyAction {
 @export var attachment_capacity: int = 3
 @export var carry_limit: int = 3 # each point of module weight above this costs 1 Speed
 @export var is_boss: bool = false # beating a boss ends the game
-@export var overworld_texture: Texture2D 
-@export var overworld_scale: float = 1.0
-@export var sprite_tint: Color = Color.WHITE # recolors the overworld and battle sprites
-@export var battle_texture: Texture2D
+@export var overworld_frames: SpriteFrames # idle_down, idle_left, idle_right, idle_up; walk_ versions are optional
 @export var battle_sprite_frames: SpriteFrames
-@export var battle_sprite_scale: float = 1.5 # new 128x128 art uses 2; old art stays at 1.5
+@export var battle_sprite_scale: float = 2.0
 
 # Module the player gets for salvaging this Scrapture. Empty means no reward choice after a win.
 @export var salvage_module: ModuleDefinition

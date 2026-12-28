@@ -47,14 +47,15 @@ func run() -> void:
 	await process_frame
 	check(highest > 4.0 and is_zero_approx(fox.hop_height), "Hop height %.1f, then %.1f" % [highest, fox.hop_height])
 	check((fox.position - fox.spawn_position).posmod(32) == Vector2.ZERO, "Fox landed off the grid at %s" % fox.position)
-	if fox.position.x != before.x:
-		check(fox.scrapture_sprite.flip_h == (fox.position.x > before.x), "Fox faces away from where it went")
+	var went := fox.position - before
+	var expected := ("right" if went.x > 0.0 else "left") if went.x != 0.0 else ("down" if went.y > 0.0 else "up")
+	check(fox.scrapture_sprite.animation == "idle_" + expected, "Fox went %s but shows %s" % [expected, fox.scrapture_sprite.animation])
 
 	# Noticing: turns to the player, stands still, and forgets when they leave.
 	player.global_position = fox.global_position + Vector2(64, 0)
 	await process_frame
 	await process_frame
-	check(fox.has_noticed and fox.notice_label.visible and fox.scrapture_sprite.flip_h, "Fox did not notice the player")
+	check(fox.has_noticed and fox.notice_label.visible and fox.scrapture_sprite.animation == "idle_right", "Fox did not notice the player")
 	var held := fox.position
 	for i in 20:
 		fox._on_wander_timer_timeout()

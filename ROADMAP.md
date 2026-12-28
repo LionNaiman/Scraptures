@@ -99,8 +99,11 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
 - [x] 1. Roadmap and brief
 - [x] 2. Connect PixelLab and make samples of Zetz and the scrapyard. Chosen: cream hooded jacket with a light blue scarf, left hand missing; the scrapyard style is accepted for now
 - [x] 3. Zetz: with prosthesis, without a hand, with the junk arm. Idle and walk in 4 directions, left and right drawn separately. `Player.set_look()` swaps them; the junk arm is shown until the story sets it. Tests pass; needs a manual playtest
-- [ ] 4. Scrapyard map, 48x32 tiles, with one gated exit. Built and active: `scenes/world/Scrapyard.tscn`, made of prop scenes in `scenes/world/props/` and a paintable tileset. Tests pass, including the full route. **Waiting for the developer to walk through it before the story goes in**
+- [x] 4. Scrapyard map, 48x32 tiles, with one gated exit. Built and active: `scenes/world/Scrapyard.tscn`, made of prop scenes in `scenes/world/props/` and a paintable tileset. Tests pass, including the full route. Approved by the developer on 2026-12-28
 - [x] 5. Battles with weight and transitions (3b.3 and 3b.4). Tests pass; needs a manual playtest
+- [ ] 5b. New Scrapture art for the map and battles
+  - [x] New designs and names in the game. On the map they turn in 4 directions; in battle Zipfang and Bulwark have both views. Tests pass
+  - [ ] Animations: idle and walk on the map; attack and hit in battle; an idle for the boss, which is a still picture for now
 - [ ] 6. Dialogue, current objective, staged scenes, the arm, and the rabbit following Zetz (beats 2 and 3)
 - [ ] 7. One arm help per battle; Capture and Salvage are renamed Reboot and Dismantle
 - [ ] 8. Boss, peak and ending (beats 5 to 7), balanced again by simulation
@@ -117,7 +120,9 @@ Steps, in this order. Step 5 does not need new art, so it can move ahead of step
 
 **Rules for the peak:** it cannot be skipped or failed. The boss fight always uses the rabbit. Losing the last phase restarts only that phase. The rabbit's gift comes after the victory.
 
-**Still open:** names for the rabbit, the leader and the enforcer; the final dialogue.
+**Names:** Bolter (rabbit, starter), Zipfang (fox, `fast_wild`), Bulwark (tortoise, `slow_wild`), Siegeback (boss), Eye-less Roach (gang leader), Liver (enforcer). Files keep their old role names.
+
+**Still open:** the final dialogue.
 
 **Done when:** the demo plays from the theft to the ending, and the developer feels the peak works.
 

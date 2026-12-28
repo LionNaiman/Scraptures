@@ -8,7 +8,7 @@ All new visuals go here. The old art in `animations/`, `sprites/`, `tiles/` and 
 | `player/<look>/` | Zetz as `prosthesis`, `no_hand` and `junk_arm`: `idle` and `walk`, one folder per direction. His left hand is the missing one, so left and right are never mirrored | 56x56, about 38 tall |
 | `scraptures/<name>/battle/back/` | Battle animations seen from behind, facing up and right: your own Scrapture | 128x128 |
 | `scraptures/<name>/battle/front/` | Battle animations seen from the front, facing down and left: the enemy | 128x128 |
-| `scraptures/<name>/overworld/` | Map sprite and its animations | 32x32 |
+| `scraptures/<name>/overworld/` | Map sprite and its animations, one folder per direction | 48x48 to 84x84, by size |
 | `modules/` | Engine, Battery and Armor Plate; used as pickups and menu icons | 32x32 |
 | `world/tiles/` | Ground, paths, water, cliffs | 32x32 per tile |
 | `world/props/` | Scrap heaps, wrecks, trees, fences. Each has a scene in `scenes/world/props/` to drag onto a map | Cut to the drawing, up to 240 |
@@ -27,6 +27,7 @@ The sizes are proposed until the style test is approved.
 - Every frame of a character has the same canvas size, with the feet in the same place.
 - The Godot `SpriteFrames` file (`.tres`) that plays the frames sits next to them, for example `scraptures/starter/battle/starter_battle_frames.tres`.
 - Every Scrapture the player can own needs both `back` and `front`, as two animations named `back_idle` and `front_idle` in one `SpriteFrames` file. Until both exist, the game mirrors the one it has. The boss only needs `front`.
+- On the map a Scrapture needs `idle_down`, `idle_left`, `idle_right` and `idle_up`. `walk_` versions are used when they exist.
 - `idle` comes first for every Scrapture. `attack` and `hit` are optional, because simple movement and flashes can be done in Godot.
 
 ## Naming
